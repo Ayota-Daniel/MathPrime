@@ -7,6 +7,8 @@ import {
   SFX_IDS,
   VALIDATED_SFX,
   keySfx,
+  resultSfx,
+  isFeedbackSfx,
   rogueSoundCue,
   successSfx,
 } from "../src/sound";
@@ -146,4 +148,12 @@ test("Rogue cues for results, boss, survival, cards and the end of a run", () =>
 
   assert.equal(rogueSoundCue(view({ screen: "home" }), view({ screen: "result", result: result({}) })), null);
   assert.equal(rogueSoundCue(view({ hydrated: false }), view({ screen: "result", result: result({}) })), null);
+});
+
+test("a record replaces the success cue and gestures remain independent of feedback", () => {
+  assert.equal(resultSfx(true, 3, true), "record");
+  assert.deepEqual([1, 2, 3].map(stars => resultSfx(true, stars)), ["success1", "success", "success3"]);
+  assert.equal(resultSfx(false, 0, false, true), "timeup");
+  assert.equal(resultSfx(false), "fail");
+  assert.deepEqual(SFX_IDS.filter(sound => !isFeedbackSfx(sound)), ["select", "tick", "digit", "operator", "erase"]);
 });

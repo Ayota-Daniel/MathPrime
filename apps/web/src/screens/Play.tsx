@@ -60,14 +60,21 @@ export function Play() {
       if (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable=true]')) return;
       const at = s.selectedToken ?? undefined;
       const k = event.key;
-      if (/^\d$/.test(k) && s.rules.numbers.includes(Number(k))) press(k, at);
+      if (/^\d$/.test(k) && s.rules.numbers.includes(Number(k)) && !isOp(exprTokens(s.input)[at ?? -1])) {
+        audio.play('digit');
+        press(k, at);
+      }
       else if (['+', '-', '*', 'x', 'X'].includes(k)) {
         const op = k.toLowerCase() === 'x' ? '*' : k;
-        if (!s.rules.operations.some((allowed) => allowed === op)) return;
+        if (!s.rules.operations.some((allowed) => allowed === op) ||
+            (at !== undefined && !isOp(exprTokens(s.input)[at]))) return;
+        audio.play('operator');
         press(op, at);
       } else if (k === 'Enter' && !(event.target instanceof Element && event.target.closest('button,a,summary'))) submit();
-      else if (k === 'Backspace') del(at);
-      else if (k === 'Escape') clear();
+      else if (k === 'Backspace' || k === 'Escape') {
+        audio.play('erase');
+        if (k === 'Backspace') del(at); else clear();
+      }
       else return;
       event.preventDefault();
     }

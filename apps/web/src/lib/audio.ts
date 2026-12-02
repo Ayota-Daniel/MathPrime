@@ -2,7 +2,7 @@
  *  Bruitages : fichiers Crayon communs au Web et à Android (public/sfx/<id>.wav, voir tools/audio/build.py),
  *  joués par Web Audio. Tant qu'un fichier n'est pas chargé (ou s'il manque), un bip de secours répond.
  *  Musique : inchangée (/music.wav, /music-rogue.wav). Un échec audio ne bloque jamais le jeu. */
-import { SFX_IDS, type Sfx } from '@shortest/engine/sound';
+import { isFeedbackSfx, SFX_IDS, type Sfx } from '@shortest/engine/sound';
 
 export type { Sfx };
 
@@ -43,10 +43,10 @@ class AudioManager {
   private out: GainNode | null = null;
   private buffers = new Map<Sfx, AudioBuffer>();
   private loading: Promise<void> | null = null;
-  private voices: { id: Sfx; node: AudioScheduledSourceNode }[] = [];
+  private voices: { id: Sfx; nodes: AudioScheduledSourceNode[] }[] = [];
   private music: HTMLAudioElement | null = null;
   private hidden = false;
-  enabled = true;
+  private effectsEnabled = true;
   musicEnabled = true;
 
   constructor() {
@@ -81,15 +81,42 @@ class AudioManager {
     })).then(() => undefined);
   }
 
-  private track(id: Sfx, node: AudioScheduledSourceNode) {
-    const same = this.voices.filter((v) => v.id === id);
-    const drop = [...(same.length >= VOICES_PER_SOUND ? [same[0]] : []), ...(this.voices.length >= VOICES_TOTAL ? [this.voices[0]] : [])];
-    for (const v of drop) { try { v.node.stop(); } catch { /* déjà arrêtée */ } }
-    this.voices = [...this.voices.filter((v) => !drop.includes(v)), { id, node }];
-    node.onended = () => { this.voices = this.voices.filter((v) => v.node !== node); };
+  set enabled(value: boolean) {
+    this.effectsEnabled = value;
+    if (!value) this.stopEffects();
   }
 
-  private beep(id: Sfx, ac: AudioContext, [freq, dur, type, gain = 0.06, delay = 0]: Beep) {
+  private stopEffects(matches: (id: Sfx) => boolean = () => true) {
+    const stopped = this.voices.filter(voice => matches(voice.id));
+    this.voices = this.voices.filter(voice => !stopped.includes(voice));
+    for (const voice of stopped) this.stopVoice(voice);
+  }
+
+  private stopVoice(voice: { nodes: AudioScheduledSourceNode[] }) {
+    for (const node of voice.nodes) {
+      try { node.stop(); } catch { /* déjà arrêtée */ }
+    }
+  }
+
+  private track(id: Sfx, nodes: AudioScheduledSourceNode[]) {
+    const same = this.voices.filter(voice => voice.id === id);
+    const dropped = same.length >= VOICES_PER_SOUND ? same[0]
+      : this.voices.length >= VOICES_TOTAL ? this.voices[0] : undefined;
+    if (dropped) {
+      this.voices = this.voices.filter(voice => voice !== dropped);
+      this.stopVoice(dropped);
+    }
+    const voice = { id, nodes };
+    this.voices.push(voice);
+    for (const node of nodes) {
+      node.onended = () => {
+        voice.nodes = voice.nodes.filter(remaining => remaining !== node);
+        if (!voice.nodes.length) this.voices = this.voices.filter(active => active !== voice);
+      };
+    }
+  }
+
+  private beep(ac: AudioContext, [freq, dur, type, gain = 0.06, delay = 0]: Beep) {
     const at = ac.currentTime + delay / 1000;
     const osc = ac.createOscillator();
     const g = ac.createGain();
@@ -98,24 +125,26 @@ class AudioManager {
     g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
     osc.connect(g).connect(this.out ?? ac.destination);
     osc.start(at); osc.stop(at + dur);
-    this.track(id, osc);
+    return osc;
   }
 
   play(id: Sfx) {
-    if (!this.enabled || this.hidden) return;
+    if (this.hidden) return;
     try {
+      // Un geste peut autoriser la musique même si les bruitages sont désactivés.
+      if (this.musicEnabled && this.music?.paused) void this.music.play().catch(() => {});
+      if (!this.effectsEnabled) return;
       const ac = this.ac();
       if (!ac) return;
       if (ac.state === 'suspended') void ac.resume().catch(() => {});
-      // autoplay : une musique refusée avant le premier geste démarre au premier son joué
-      if (this.musicEnabled && this.music?.paused) void this.music.play().catch(() => {});
+      if (isFeedbackSfx(id)) this.stopEffects(isFeedbackSfx);
       const buffer = this.buffers.get(id);
-      if (!buffer) { FALLBACK[id].forEach((b) => this.beep(id, ac, b)); return; }
+      if (!buffer) { this.track(id, FALLBACK[id].map(beep => this.beep(ac, beep))); return; }
       const src = ac.createBufferSource();
       src.buffer = buffer;
       src.connect(this.out ?? ac.destination);
       src.start();
-      this.track(id, src);
+      this.track(id, [src]);
     } catch { /* le jeu continue sans son */ }
   }
 
@@ -123,8 +152,7 @@ class AudioManager {
   private visibility(hidden: boolean) {
     this.hidden = hidden;
     if (hidden) {
-      for (const v of this.voices) { try { v.node.stop(); } catch { /* déjà arrêtée */ } }
-      this.voices = [];
+      this.stopEffects();
       this.music?.pause();
       void this.ctx?.suspend().catch(() => {});
     } else {

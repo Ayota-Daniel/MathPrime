@@ -25,6 +25,18 @@ export function successSfx(stars: number | null | undefined): Sfx {
   return stars <= 1 ? 'success1' : 'success';
 }
 
+/** A record is the feedback for that result, so the two musical cues never overlap. */
+export function resultSfx(ok: boolean, stars?: number | null, record = false, timeout = false): Sfx {
+  if (ok) return record ? 'record' : successSfx(stars);
+  return timeout ? 'timeup' : 'fail';
+}
+
+/** Keep short gestures responsive while one result or milestone cue is playing. */
+export function isFeedbackSfx(sound: Sfx): boolean {
+  return sound !== 'select' && sound !== 'digit' && sound !== 'operator' &&
+    sound !== 'erase' && sound !== 'tick';
+}
+
 /** Keypad sound: digits and operators are told apart by pitch. */
 export function keySfx(kind: 'num' | 'op'): Sfx {
   return kind === 'num' ? 'digit' : 'operator';

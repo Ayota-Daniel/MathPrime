@@ -1,3 +1,4 @@
+import { audio } from '../../lib/audio';
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Check,
@@ -288,14 +289,23 @@ export function RogueExpressionInput({
             onEdit?.(displayed);
           }}
           onKeyDown={(event) => {
-            if (
-              ["+", "-", "*", "×", "−", "x", "X"].includes(event.key) &&
-              !event.ctrlKey &&
-              !event.metaKey &&
-              !event.altKey
-            ) {
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
+            const key = event.key.toLowerCase();
+            if (/^[357]$/.test(key) && rules.numbers.includes(Number(key))) {
+              audio.play('digit');
+            } else if (['+', '-', '*', '×', '−', 'x'].includes(key)) {
+              const token = key === 'x' || key === '×' ? '*' : key === '−' ? '-' : key;
               event.preventDefault();
-              edit({ type: "insert", token: event.key.toLowerCase() === "x" ? "*" : event.key });
+              if (rules.operations.some(operation => operation === token)) {
+                audio.play('operator');
+                edit({ type: "insert", token });
+              }
+            } else if (input && (key === 'backspace' || key === 'delete' || key === 'escape')) {
+              audio.play('erase');
+              if (key === 'escape') {
+                event.preventDefault();
+                edit({ type: "clear" });
+              }
             }
           }}
           placeholder="À vous de jouer…"
