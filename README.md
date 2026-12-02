@@ -84,14 +84,15 @@ le déblocage à trois étoiles : cette migration future n’est pas incluse dan
 
 ## Audio et identité
 
-Les SFX Web sont synthétisés par Web Audio ; les six WAV natifs existent déjà dans
-`apps/mobile/assets/sfx/`, lus par Expo Audio. `npm run assets` les régénère avec la musique ;
-cette commande réécrit des assets et n’est pas nécessaire au lancement.
+Les bruitages Web et Android sont les mêmes fichiers WAV, produits par `tools/audio/build.py`
+(pack Crayon, voir [tools/audio/README.md](tools/audio/README.md)) dans `apps/web/public/sfx/`
+et `apps/mobile/assets/sfx/`. Le Web les joue par Web Audio, avec un bip de secours tant qu’un
+fichier n’est pas chargé ; Android les lit par Expo Audio. `npm run sfx` les régénère.
+Le choix du son pour chaque transition Rogue vient du moteur (`@shortest/engine/sound`).
 
 `tools/gen-music.cjs` produit une boucle synthétique de 12 secondes. Les quatre fichiers
 musicaux main/Rogue Web/mobile sont actuellement identiques : ce sont des placeholders,
-pas les compositions originales finales. La feuille de production R4.3A prévoit musiques,
-couches Rogue adaptatives, SFX et sources artistiques aux jalons R4.4/R4.5.
+pas les compositions finales. `npm run assets` régénère bruitages et musique.
 `branding/` contient les concepts SVG historiques, wordmark et icône ; aucun modèle animal final.
 
 ## Services

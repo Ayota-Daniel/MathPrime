@@ -184,6 +184,7 @@ export function RogueRewards({
         <Button
           variant="primary"
           disabled={busy || selectedIndex < 0}
+          sound={null}
           onClick={() => choose(selectedIndex + 1)}
         >
           Choisir cette évolution

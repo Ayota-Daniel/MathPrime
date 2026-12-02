@@ -412,6 +412,7 @@ function NativeOffer({
             variant="primary"
             compact
             disabled={disabled}
+            sound={null}
             onPress={() => send({ type: "choose", index: index + 1 })}
           />
           {card.advanced && (

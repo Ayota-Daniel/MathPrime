@@ -2,7 +2,8 @@ import type { ReactNode, ButtonHTMLAttributes } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ChevronLeft, Heart, Star, Flame } from 'lucide-react';
 import { cahier } from '@shortest/tokens';
-import { audio } from '../lib/audio';
+import { keySfx } from '@shortest/engine/sound';
+import { audio, type Sfx } from '../lib/audio';
 
 /**
  * Bouton texte. `ink` = action principale, `line` = secondaire, `pen` = destructif.
@@ -12,10 +13,11 @@ const VARIANT = {
   ink: 'btn-ink press', line: 'btn-line', pen: 'btn-pen',
   primary: 'btn-ink press bg-pri', ghost: 'btn-line',
 } as const;
-type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof VARIANT; icon?: ReactNode };
-export function Button({ variant = 'line', icon, children, className = '', onClick, type = 'button', ...rest }: BtnProps) {
+/** `sound` : bruitage joué à l'appui (`select` par défaut, `null` = silencieux). */
+type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof VARIANT; icon?: ReactNode; sound?: Sfx | null };
+export function Button({ variant = 'line', icon, sound = 'select', children, className = '', onClick, type = 'button', ...rest }: BtnProps) {
   return (
-    <button {...rest} type={type} onClick={(e) => { audio.play('select'); onClick?.(e); }}
+    <button {...rest} type={type} onClick={(e) => { if (sound) audio.play(sound); onClick?.(e); }}
       className={`${VARIANT[variant]} ${className}`}>
       {icon}{children}
     </button>
@@ -30,7 +32,7 @@ export function Key({ label, aria, kind, required, onPress, disabled }:
     ? `h-[68px] text-[32px] bg-sheet ${required ? 'border-pen text-pen shadow-stamp-pen' : 'border-graphite text-graphite'}`
     : 'h-14 text-[28px] bg-ink-soft border-graphite text-ink';
   return (
-    <button type="button" aria-label={aria ?? label} disabled={disabled} onClick={() => { audio.play('select'); onPress(); }} className={`${base} ${look}`}>
+    <button type="button" aria-label={aria ?? label} disabled={disabled} onClick={() => { audio.play(keySfx(kind)); onPress(); }} className={`${base} ${look}`}>
       {label}
       {required && (
         <svg aria-hidden="true" width="70" height="56" viewBox="0 0 70 56" fill="none" stroke={cahier.pen} strokeWidth="2"

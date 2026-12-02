@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { Flag, Heart, Lightbulb, Star } from "lucide-react-native";
 import { rogue } from "@shortest/tokens";
-import { audio } from "../audio";
+import { audio, type Sfx } from "../audio";
 import { RC as c, themed } from "../theme";
 
 export function Button({
@@ -21,8 +21,11 @@ export function Button({
   accessibilityLabel,
   accessibilityHint,
   wide = false,
+  sound = "select",
 }: {
   label: string;
+  /** Bruitage joué à l'appui (`select` par défaut, `null` = silencieux). */
+  sound?: Sfx | null;
   /** Largeur minimale de cible tactile (44 px) pour un bouton court. */
   wide?: boolean;
   /** `danger` : action irréversible (abandon), `hint` : indice, `solidDanger` : confirmation d'abandon. */
@@ -46,7 +49,7 @@ export function Button({
       accessibilityState={{ disabled: Boolean(disabled) }}
       disabled={disabled}
       onPress={() => {
-        void audio.play("select");
+        if (sound) void audio.play(sound);
         onPress();
       }}
       android_ripple={{ color: "#ffffff33" }}
@@ -98,7 +101,7 @@ export function Tile({
       accessibilityState={{ disabled: Boolean(disabled) }}
       disabled={disabled}
       onPress={() => {
-        void audio.play("select");
+        void audio.play(kind === "num" ? "digit" : "operator");
         onPress();
       }}
       android_ripple={{ color: "#4a1c3233" }}

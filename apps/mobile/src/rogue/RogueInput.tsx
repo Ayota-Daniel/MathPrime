@@ -203,6 +203,7 @@ export function NativeExpressionInput({
           <Button
             compact
             label="Effacer"
+            sound="erase"
             disabled={busy || !text}
             onPress={() => edit({ type: "erase" })}
           />
@@ -211,6 +212,7 @@ export function NativeExpressionInput({
           <Button
             compact
             label="Vider"
+            sound="erase"
             disabled={busy || !text}
             onPress={() => edit({ type: "clear" })}
           />
@@ -252,6 +254,7 @@ export function RogueInput({
           accessibilityLabel={`Indice partiel · ${view.hints} restant(s)`}
           accessibilityHint="Moins 15 % au score de ce puzzle ; le temps continue."
           disabled={busy || view.hints === 0}
+          sound={null}
           onPress={onHint}
         />
       }

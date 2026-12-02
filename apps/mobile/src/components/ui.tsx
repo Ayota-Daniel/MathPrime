@@ -3,7 +3,8 @@ import { useState, type ReactNode } from 'react';
 import { View, Text as RNText, Pressable, StyleSheet, type ViewStyle, type StyleProp, type TextStyle, type TextProps } from 'react-native';
 import { Heart, Star, Flame, ChevronLeft } from 'lucide-react-native';
 import { C } from '../theme';
-import { audio } from '../audio';
+import { keySfx } from '@shortest/engine/sound';
+import { audio, type Sfx } from '../audio';
 
 export { C };
 /** Chiffres alignés (Recursive a des chiffres tabulaires). */
@@ -43,28 +44,31 @@ export function Sheet({ children, style, inner, shadow = C.graphite, border = C.
 }
 
 /** Feuille cliquable : s'enfonce à l'appui. */
-export function PressSheet({ children, onPress, style, inner, label, shadow, border, bg, disabled }: {
+export function PressSheet({ children, onPress, style, inner, label, shadow, border, bg, disabled, sound = 'select' }: {
   children: ReactNode; onPress: () => void; style?: StyleProp<ViewStyle>; inner?: StyleProp<ViewStyle>; label?: string;
   shadow?: string | null; border?: string; bg?: string; disabled?: boolean;
+  /** Bruitage joué à l'appui (`select` par défaut, `null` = silencieux). */
+  sound?: Sfx | null;
 }) {
   const [down, setDown] = useState(false);
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} style={[style, disabled && { opacity: 0.45 }]}
       onPressIn={() => setDown(true)} onPressOut={() => setDown(false)}
-      onPress={() => { void audio.play('select'); onPress(); }}>
+      onPress={() => { if (sound) void audio.play(sound); onPress(); }}>
       <Sheet pressed={down} inner={inner} shadow={shadow} border={border} bg={bg}>{children}</Sheet>
     </Pressable>
   );
 }
 
 /** Bouton texte. `ink` = action principale, `line` = secondaire, `pen` = destructif. */
-export function Button({ label, variant = 'line', onPress, disabled, icon, style, height = 52 }: {
+export function Button({ label, variant = 'line', onPress, disabled, icon, style, height = 52, sound }: {
   label: string; variant?: 'ink' | 'line' | 'pen' | 'primary' | 'ghost'; onPress: () => void; disabled?: boolean; icon?: ReactNode; style?: StyleProp<ViewStyle>; height?: number;
+  sound?: Sfx | null;
 }) {
   const ink = variant === 'ink' || variant === 'primary';
   const color = ink ? C.white : variant === 'pen' ? C.pen : C.graphite;
   return (
-    <PressSheet onPress={onPress} disabled={disabled} label={label} style={style}
+    <PressSheet onPress={onPress} disabled={disabled} label={label} style={style} sound={sound}
       shadow={ink ? C.graphite : null} border={ink ? C.ink : variant === 'pen' ? C.pen : C.graphite} bg={ink ? C.ink : C.white}
       inner={{ minHeight: height, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 10 }}>
       {icon}
@@ -77,7 +81,7 @@ export function Button({ label, variant = 'line', onPress, disabled, icon, style
 export function Key({ label, kind, onPress, required, aria, disabled }: { label: string; kind: 'num' | 'op'; onPress: () => void; required?: boolean; aria?: string; disabled?: boolean }) {
   const op = kind === 'op';
   return (
-    <PressSheet onPress={onPress} label={aria ?? label} style={{ flex: 1 }} disabled={disabled}
+    <PressSheet onPress={onPress} label={aria ?? label} style={{ flex: 1 }} disabled={disabled} sound={keySfx(kind)}
       shadow={required ? C.pen : C.graphite} border={required ? C.pen : C.graphite} bg={op ? C.inkSoft : C.white}
       inner={{ height: op ? 56 : 68, alignItems: 'center', justifyContent: 'center' }}>
       <Text style={[num, { fontSize: op ? 28 : 32, fontWeight: '800', color: required ? C.pen : op ? C.ink : C.graphite }]}>{label}</Text>

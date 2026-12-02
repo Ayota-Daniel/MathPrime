@@ -5,6 +5,7 @@ import { Trophy, Check } from 'lucide-react-native';
 import { exprTokens, type Feedback, type Mode } from '@shortest/engine';
 import { C, num, fmt, Button, Stars, Text } from './ui';
 import { liveValue, sym, isOp } from './Expression';
+import { successSfx } from '@shortest/engine/sound';
 import { audio } from '../audio';
 
 export const MODE_LABEL: Record<Mode, string> = {
@@ -54,7 +55,7 @@ export function FeedbackSheet({ fb, input, mode, difficulty, streak, level, onCo
   onContinue: () => void; onRetry: () => void; onMenu: () => void;
 }) {
   useEffect(() => {
-    void audio.play(fb.ok ? 'success' : fb.reason === 'timeout' ? 'timeup' : 'fail');
+    void audio.play(fb.ok ? successSfx(fb.stars) : fb.reason === 'timeout' ? 'timeup' : 'fail');
     if (fb.pr) setTimeout(() => void audio.play('record'), 260);
   }, [fb]);
 

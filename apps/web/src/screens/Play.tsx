@@ -152,9 +152,9 @@ export function Play() {
           {s.rules.operations.map((o) => <Key key={o} label={sym(o)} aria={OP_NAME[o]} kind="op" disabled={sel !== null && !selOp} onPress={() => press(o, sel ?? undefined)} />)}
         </div>
         <div className={`grid gap-3 ${allowHint ? 'grid-cols-3' : 'grid-cols-2'}`}>
-          {allowHint && <Button icon={<Lightbulb size={18} aria-hidden="true" />} className="min-h-12" onClick={hint} disabled={s.hintsUsed >= total}>Indice</Button>}
-          <Button icon={<Delete size={18} aria-hidden="true" />} className="min-h-12" onClick={() => del(sel ?? undefined)}>Effacer</Button>
-          <Button icon={<RotateCcw size={17} aria-hidden="true" />} className="min-h-12" onClick={clear}>Vider</Button>
+          {allowHint && <Button icon={<Lightbulb size={18} aria-hidden="true" />} className="min-h-12" sound="hint" onClick={hint} disabled={s.hintsUsed >= total}>Indice</Button>}
+          <Button icon={<Delete size={18} aria-hidden="true" />} className="min-h-12" sound="erase" onClick={() => del(sel ?? undefined)}>Effacer</Button>
+          <Button icon={<RotateCcw size={17} aria-hidden="true" />} className="min-h-12" sound="erase" onClick={clear}>Vider</Button>
         </div>
         <Button variant="ink" icon={<Check size={20} strokeWidth={2.6} aria-hidden="true" />} className="min-h-[58px] text-[17px]" onClick={submit} disabled={!s.input || s.dailySaving}>
           {s.dailySaving ? 'Enregistrement…' : 'Valider'}

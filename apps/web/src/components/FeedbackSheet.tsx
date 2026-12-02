@@ -4,6 +4,7 @@ import { exprTokens, type Feedback, type Mode } from '@shortest/engine';
 import { cahier } from '@shortest/tokens';
 import { Button, Stars, fmt } from './ui';
 import { liveValue } from './Expression';
+import { successSfx } from '@shortest/engine/sound';
 import { audio } from '../lib/audio';
 
 const sym = (o: string) => (o === '*' ? '×' : o === '-' ? '−' : '+');
@@ -46,7 +47,7 @@ export function FeedbackSheet({ fb, input, mode, difficulty, streak, level, onCo
 }) {
   const primary = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    audio.play(fb.ok ? 'success' : fb.reason === 'timeout' ? 'timeup' : 'fail');
+    audio.play(fb.ok ? successSfx(fb.stars) : fb.reason === 'timeout' ? 'timeup' : 'fail');
     if (fb.pr) setTimeout(() => audio.play('record'), 260);
     primary.current?.focus();
   }, [fb]);

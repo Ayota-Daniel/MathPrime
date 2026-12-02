@@ -151,6 +151,7 @@ function RogueKeypad({
           type="button"
           className="rogue-digit"
           disabled={busy}
+          sound="digit"
           onClick={() => insert(String(digit))}
         >
           {digit}
@@ -162,6 +163,7 @@ function RogueKeypad({
           type="button"
           className="rogue-operator"
           disabled={busy}
+          sound="operator"
           onClick={() => insert(op)}
         >
           {op === "*" ? "×" : op === "-" ? "−" : "+"}
@@ -236,6 +238,7 @@ export function RogueExpressionInput({
     <Button
       type="button"
       disabled={busy || !input}
+      sound="erase"
       onClick={() => edit({ type: "erase" })}
       icon={<Delete size={19} />}
     >
@@ -246,6 +249,7 @@ export function RogueExpressionInput({
     <Button
       type="button"
       disabled={busy || !input}
+      sound="erase"
       onClick={() => edit({ type: "clear" })}
       icon={<RotateCcw size={15} />}
     >
@@ -336,6 +340,7 @@ export function RogueExpressionInput({
               disabled={busy || game.view.hints === 0}
               icon={<Lightbulb size={20} />}
               aria-describedby="rogue-hint-cost"
+              sound={null}
               onClick={() => game.send({ type: "hint" })}
             >
               Indice
