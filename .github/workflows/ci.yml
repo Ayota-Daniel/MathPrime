@@ -6,6 +6,7 @@ on:
       - modernization
       - main
       - fix/r4-6-functional-reconciliation
+      - fix/r4-6-1-playtest-input-polish
   push:
     branches:
       - modernization
