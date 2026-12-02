@@ -7,6 +7,7 @@ on:
       - main
       - fix/r4-6-functional-reconciliation
       - fix/r4-6-1-playtest-input-polish
+      - feat/r4-6-2-sound-brand-integration
   push:
     branches:
       - modernization
