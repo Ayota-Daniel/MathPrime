@@ -6,6 +6,8 @@
   "include": [
     "scripts/playtest-rogue-v1.ts",
     "scripts/rogue-playtest-log.ts",
-    "scripts/compare-rogue-difficulty.ts"
+    "scripts/compare-rogue-difficulty.ts",
+    "scripts/audit-r4-6-1-classic.ts",
+    "scripts/audit-r4-6-1-rogue.ts"
   ]
 }
