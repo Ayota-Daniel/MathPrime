@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { View, ScrollView, Pressable } from 'react-native';
+import { View, ScrollView, Pressable, Image } from 'react-native';
 import { Timer, Swords, Star, ChevronRight } from 'lucide-react-native';
 import { featuredInfo } from '@shortest/tokens';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -53,7 +53,10 @@ export function Home({ navigation }: NativeStackScreenProps<RootStack, 'Home'>) 
   return (
     <Screen bottomInset={false}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 18, paddingBottom: 10 }}>
-        <Text style={{ fontSize: 26, fontWeight: '900', color: C.ink, letterSpacing: -0.3 }}>MathPrime</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <Image source={require('../../assets/logo.png')} accessibilityIgnoresInvertColors style={{ width: 36, height: 36, borderRadius: 9, borderWidth: 1.5, borderColor: C.graphite }} />
+          <Text style={{ fontSize: 26, fontWeight: '900', color: C.ink, letterSpacing: -0.3 }}>MathPrime</Text>
+        </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {streak > 0 && <StreakPill value={streak} />}
           <Pressable accessibilityRole="button" accessibilityLabel={`Rang ${rank}, voir mes statistiques`} onPress={() => navigation.navigate('Stats')}>

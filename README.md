@@ -93,7 +93,8 @@ Le choix du son pour chaque transition Rogue vient du moteur (`@shortest/engine/
 `tools/gen-music.cjs` produit une boucle synthétique de 12 secondes. Les quatre fichiers
 musicaux main/Rogue Web/mobile sont actuellement identiques : ce sont des placeholders,
 pas les compositions finales. `npm run assets` régénère bruitages et musique.
-`branding/` contient les concepts SVG historiques, wordmark et icône ; aucun modèle animal final.
+`branding/official/` contient le logo officiel ; `tools/brand/build_icons.py` en dérive les icônes
+Web et Android (voir [branding/README.md](branding/README.md)). Les concepts SVG historiques restent dans `branding/`.
 
 ## Services
 

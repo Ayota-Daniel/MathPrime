@@ -18,7 +18,7 @@
       "package": "com.shortest.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#12346C"
+        "backgroundColor": "#F4F8FD"
       }
     },
     "web": {
