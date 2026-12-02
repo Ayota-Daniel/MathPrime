@@ -5,6 +5,7 @@ on:
     branches:
       - modernization
       - main
+      - fix/r4-6-functional-reconciliation
   push:
     branches:
       - modernization
