@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { View, ScrollView } from 'react-native';
 import { Delete, Check, RotateCcw, Lightbulb } from 'lucide-react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -28,11 +28,7 @@ function subtitle(mode: Mode, s: Session): string {
 export function Play({ route, navigation }: NativeStackScreenProps<RootStack, 'Play'>) {
   const mode = route.params.mode as Mode;
   const niveau = route.params.niveau;
-  const { session, start, press, del, clear, submit, next, tick, hint, clearSoftFeedback, quit } = useGame();
-  // Élément touché dans l'expression : valable tant que l'expression n'a pas changé.
-  const [pick, setPick] = useState<{ at: number; input: string } | null>(null);
-  useEffect(() => setPick(null), [session?.input, session?.index]);
-
+  const { session, start, selectToken, press, del, clear, submit, next, tick, hint, clearSoftFeedback, quit } = useGame();
   useEffect(() => {
     if (mode === 'rogue') { navigation.replace('Rogue'); return; }
     start(mode, loadTable(mode), niveau === undefined ? undefined : niveau - 1);
@@ -60,9 +56,8 @@ export function Play({ route, navigation }: NativeStackScreenProps<RootStack, 'P
   const isBig = mode.startsWith('big');
   const allowHint = mode !== 'freeskill';
   const tokens = exprTokens(s.input);
-  const sel = pick && pick.input === s.input && pick.at < tokens.length ? pick.at : null;
+  const sel = s.selectedToken;
   const selOp = sel !== null && isOp(tokens[sel]);
-  const select = (at: number) => setPick(sel === at ? null : { at, input: s.input });
 
   return (
     <Screen>
@@ -96,7 +91,7 @@ export function Play({ route, navigation }: NativeStackScreenProps<RootStack, 'P
         </View>
 
         <View style={{ marginTop: 8 }}>
-          <ExpressionCells input={s.input} optimal={s.optimalOperands} selected={sel} onSelect={select} />
+          <ExpressionCells input={s.input} optimal={s.optimalOperands} selected={sel} onSelect={selectToken} />
           <ExpressionStatus input={s.input} target={p.target} optimal={s.optimalOperands} required={s.rules.required} />
           {sel !== null && (
             <Text accessibilityLiveRegion="polite" style={{ marginTop: 8, fontSize: 14, color: C.ink, fontWeight: '700' }}>

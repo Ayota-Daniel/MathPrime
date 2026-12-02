@@ -1,3 +1,4 @@
+import { isExpressionOperator, operatorInsertionStart } from "../game-engine";
 import type { Rules } from "./model";
 type Operation = Rules["operations"][number];
 
@@ -12,7 +13,6 @@ export interface ExpressionEdit {
 export type ExpressionAction =
   { type: "insert"; token: string } | { type: "erase" } | { type: "clear" };
 const normalize = (text: string) => text.replace(/−/g, "-").replace(/×/g, "*");
-const operator = (text: string) => ["+", "-", "*"].includes(text);
 
 /** With a caret, replace an adjacent operator; a selection never consumes unselected text. */
 export function editExpression(
@@ -38,13 +38,17 @@ export function editExpression(
   } else {
     if (
       !/^[1-9+*\-]$/.test(token) ||
-      (operator(token) && !allowed.includes(token as Operation))
+      (isExpressionOperator(token) && !allowed.includes(token))
     )
       return unchanged;
-    if (operator(token) && start === end) {
-      if (start === 0) return unchanged;
-      if (operator(normalize(text[start - 1]))) start--;
-      else if (operator(normalize(text[start] ?? ""))) end++;
+    if (isExpressionOperator(token)) {
+      const normalized = normalize(text);
+      if (start === end && start > 0) {
+        start = operatorInsertionStart(normalized, start);
+        if (start === end && isExpressionOperator(normalized[end])) end++;
+      }
+      if (start === 0 || isExpressionOperator(normalized[start - 1]) ||
+          isExpressionOperator(normalized[end])) return unchanged;
     }
   }
   const next = text.slice(0, start) + token + text.slice(end);

@@ -133,6 +133,15 @@ export function applyModifier(run: RogueRun, mod: RogueModifier): RogueRun {
 /* ---------- HINTS ---------- */
 export const exprTokens = (expr: string): string[] => expr.match(/\d+|[+\-*]/g) ?? [];
 
+export function isExpressionOperator(token: string | undefined): token is Op {
+  return token === '+' || token === '-' || token === '*';
+}
+
+/** The left edge of an operator insertion, including any operator it replaces. */
+export function operatorInsertionStart(input: string, cursor: number): number {
+  return isExpressionOperator(input[cursor - 1]) ? cursor - 1 : cursor;
+}
+
 /**
  * Modifie l'élément `at` de l'expression sans tout effacer.
  * `tok` remplace un nombre par un chiffre, ou un opérateur par un opérateur (sinon rien ne change).
@@ -143,11 +152,10 @@ export const exprTokens = (expr: string): string[] => expr.match(/\d+|[+\-*]/g) 
 export function editExpression(input: string, at: number, tok: string | null): string {
   const tokens = exprTokens(input);
   if (!Number.isInteger(at) || at < 0 || at >= tokens.length) return input;
-  const op = (t: string) => t === '+' || t === '-' || t === '*';
   if (tok !== null) {
-    if (op(tok) !== op(tokens[at]) || !/^(\d|[+\-*])$/.test(tok)) return input;
+    if (isExpressionOperator(tok) !== isExpressionOperator(tokens[at]) || !/^(\d|[+\-*])$/.test(tok)) return input;
     tokens[at] = tok;
-  } else if (op(tokens[at]) || at === 0) {
+  } else if (isExpressionOperator(tokens[at]) || at === 0) {
     tokens.splice(at, 2);
   } else {
     tokens.splice(at - 1, 2);

@@ -29,17 +29,11 @@ export function Play() {
   const { niveau } = useSearch({ from: '/play/$mode' });
   const table = useLoaderData({ from: '/play/$mode' }) as Puzzle[];
   const nav = useNavigate();
-  const { session, start, press, del, clear, submit, next, tick, hint, clearSoftFeedback, quit } = useGame();
+  const { session, start, selectToken, press, del, clear, submit, next, tick, hint, clearSoftFeedback, quit } = useGame();
   const shakeRef = useRef<HTMLDivElement>(null);
-  // Élément touché dans l'expression : valable tant que l'expression n'a pas changé.
-  const [pick, setPick] = useState<{ at: number; input: string } | null>(null);
-  useEffect(() => setPick(null), [session?.input, session?.index]);
   const tokens = exprTokens(session?.input ?? '');
-  const sel = pick && session && pick.input === session.input && pick.at < tokens.length ? pick.at : null;
+  const sel = session?.selectedToken ?? null;
   const selOp = sel !== null && isOp(tokens[sel]);
-  const selRef = useRef<number | null>(null);
-  selRef.current = sel;
-  const at = () => selRef.current ?? undefined;
   const lastWrong = useRef<string | null>(null);
 
   useEffect(() => {
@@ -64,14 +58,15 @@ export function Play() {
       const s = useGame.getState().session;
       if (!s || s.feedback || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.target instanceof Element && event.target.closest('input,textarea,select,[contenteditable=true]')) return;
+      const at = s.selectedToken ?? undefined;
       const k = event.key;
-      if (/^\d$/.test(k) && s.rules.numbers.includes(Number(k))) press(k, at());
+      if (/^\d$/.test(k) && s.rules.numbers.includes(Number(k))) press(k, at);
       else if (['+', '-', '*', 'x', 'X'].includes(k)) {
         const op = k.toLowerCase() === 'x' ? '*' : k;
         if (!s.rules.operations.some((allowed) => allowed === op)) return;
-        press(op, at());
+        press(op, at);
       } else if (k === 'Enter' && !(event.target instanceof Element && event.target.closest('button,a,summary'))) submit();
-      else if (k === 'Backspace') del(at());
+      else if (k === 'Backspace') del(at);
       else if (k === 'Escape') clear();
       else return;
       event.preventDefault();
@@ -133,7 +128,7 @@ export function Play() {
       </section>
 
       <section aria-label="Ton expression" className="px-5 mt-2">
-        <ExpressionCells input={s.input} optimal={s.optimalOperands} shakeRef={shakeRef} selected={sel} onSelect={(i) => setPick(sel === i ? null : { at: i, input: s.input })} />
+        <ExpressionCells input={s.input} optimal={s.optimalOperands} shakeRef={shakeRef} selected={sel} onSelect={selectToken} />
         <ExpressionStatus input={s.input} target={p.target} optimal={s.optimalOperands} required={s.rules.required} />
         {sel !== null && (
           <p className="mt-2 mb-0 text-[14px] font-bold text-ink" role="status">

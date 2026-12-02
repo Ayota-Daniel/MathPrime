@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Check,
   Delete,
@@ -181,6 +181,9 @@ function Gap({ value, target }: { value: number; target: number }) {
     </>
   );
 }
+function displayExpression(text: string) {
+  return text.replace(/\*/g, "×").replace(/-/g, "−");
+}
 export function RogueExpressionInput({
   rules,
   busy,
@@ -196,28 +199,31 @@ export function RogueExpressionInput({
 }) {
   const [input, setInput] = useState("");
   const field = useRef<HTMLInputElement>(null);
+  const pendingSelection = useRef<{ start: number; end: number } | null>(null);
   useEffect(() => {
     if (!busy) field.current?.focus({ preventScroll: true });
   }, [busy]);
+  function applySelection() {
+    const selection = pendingSelection.current;
+    pendingSelection.current = null;
+    if (!selection || !field.current) return;
+    field.current.focus({ preventScroll: true });
+    field.current.setSelectionRange(selection.start, selection.end);
+  }
+  useLayoutEffect(applySelection, [input]);
+
   function edit(action: ExpressionAction) {
     if (busy) return;
     const start = field.current?.selectionStart ?? input.length;
     const end = field.current?.selectionEnd ?? start;
-    const result = editExpression(
-      input,
-      { start, end },
-      action,
-      rules.operations,
-    );
-    setInput(result.text);
-    onEdit?.(result.text);
-    requestAnimationFrame(() => {
-      field.current?.focus({ preventScroll: true });
-      field.current?.setSelectionRange(
-        result.selection.start,
-        result.selection.end,
-      );
-    });
+    const result = editExpression(input, { start, end }, action, rules.operations);
+    const displayed = displayExpression(result.text);
+    pendingSelection.current = result.selection;
+    if (displayed === input) applySelection();
+    else {
+      setInput(displayed);
+      onEdit?.(displayed);
+    }
   }
   const normalized = input
     .replace(/\s/g, "")
@@ -266,20 +272,26 @@ export function RogueExpressionInput({
           autoCapitalize="off"
           spellCheck={false}
           maxLength={150}
-          value={input.replace(/\*/g, "×").replace(/-/g, "−")}
+          value={input}
           onChange={(event) => {
-            setInput(event.target.value);
-            onEdit?.(event.target.value);
+            const { value, selectionStart, selectionEnd } = event.currentTarget;
+            const displayed = displayExpression(value);
+            if (displayed !== value && displayed !== input &&
+                selectionStart !== null && selectionEnd !== null) {
+              pendingSelection.current = { start: selectionStart, end: selectionEnd };
+            }
+            setInput(displayed);
+            onEdit?.(displayed);
           }}
           onKeyDown={(event) => {
             if (
-              ["+", "-", "*", "×", "−"].includes(event.key) &&
+              ["+", "-", "*", "×", "−", "x", "X"].includes(event.key) &&
               !event.ctrlKey &&
               !event.metaKey &&
               !event.altKey
             ) {
               event.preventDefault();
-              edit({ type: "insert", token: event.key });
+              edit({ type: "insert", token: event.key.toLowerCase() === "x" ? "*" : event.key });
             }
           }}
           placeholder="À vous de jouer…"
