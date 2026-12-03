@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "node": "v26.13.0",
+  "results": [
+    {
+      "name": "8 operands, full alphabet, counts/comparison/position/adjacency",
+      "maxOperands": 8,
+      "solved": 446,
+      "absent": 5,
+      "lengths": {
+        "5": 38,
+        "6": 155,
+        "7": 183,
+        "8": 70
+      },
+      "optimalSequences": 13004,
+      "optimalSetsCompared": 446,
+      "mismatches": [],
+      "oracleMs": 133685,
+      "solverMs": 14.8,
+      "solverStates": 17749
+    }
+  ]
+}
