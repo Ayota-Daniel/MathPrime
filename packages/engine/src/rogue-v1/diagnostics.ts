@@ -1,7 +1,8 @@
 import { logicalErrors } from "./math";
 import { starsFor } from "./cards";
-import type { Rules } from "./model";
+import type { Puzzle, Rules } from "./model";
 import { expressionValue } from "./math";
+import { constraintStatus } from "./r47/answer";
 
 export type RuleViolation =
   | { code: "syntax" | "configuration" }
@@ -15,6 +16,8 @@ export type RuleViolation =
       allowed: number;
     }
   | { code: "wrong-target"; used: number; required: number }
+  | { code: "operand-limit"; used: number; allowed: number }
+  | { code: "encounter-constraint"; label: string }
   | {
       code: "stars";
       used: number;
@@ -91,8 +94,9 @@ export function answerViolations(
   target: number,
   minimumOperands: number,
   minimumStars: number,
+  puzzle?: Puzzle,
 ): RuleViolation[] {
-  const errors = expressionViolations(expression, rules, magnitude);
+  const errors = puzzle ? puzzleViolations(expression, puzzle, magnitude) : expressionViolations(expression, rules, magnitude);
   if (errors.length) return errors;
   const value = expressionValue(expression);
   if (value !== target)
@@ -110,6 +114,16 @@ export function answerViolations(
         },
       ]
     : [];
+}
+export function puzzleViolations(expression: string, puzzle: Puzzle, magnitude: number): RuleViolation[] {
+  const proof = puzzle.r47;
+  const errors = expressionViolations(expression, puzzle.rules, proof?.magnitude ?? magnitude);
+  if (!proof || errors.length) return errors;
+  const operands = (expression.length + 1) / 2;
+  if (operands > proof.maxOperands) errors.push({ code: "operand-limit", used: operands, allowed: proof.maxOperands });
+  for (const constraint of constraintStatus(expression, proof.constraints))
+    if (constraint.satisfied === false) errors.push({ code: "encounter-constraint", label: constraint.label });
+  return errors;
 }
 const symbol = (value: string) =>
   value === "*" ? "×" : value === "-" ? "−" : value;
@@ -133,6 +147,10 @@ export function describeViolation(error: RuleViolation): string {
       return `Calcul intermédiaire hors limite : ${error.used} en valeur absolue, maximum ${error.allowed}.`;
     case "wrong-target":
       return `Votre expression vaut ${error.used} ; la cible est ${error.required}.`;
+    case "operand-limit":
+      return `${error.used} chiffres utilisés, maximum ${error.allowed} pour cette épreuve.`;
+    case "encounter-constraint":
+      return `Obligation non satisfaite : ${error.label}.`;
     case "stars":
       return `Précision insuffisante : ${error.used} étoile(s), ${error.required} requise(s). Vous avez utilisé ${error.operands} chiffres ; maximum ${error.maximumOperands} pour cette épreuve.`;
   }

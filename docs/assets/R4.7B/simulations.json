@@ -1,0 +1,7685 @@
+{
+  "seed": 42,
+  "runs": 100,
+  "survivalPuzzles": 24,
+  "results": [
+    {
+      "variant": {
+        "id": "A",
+        "profile": "r4.2",
+        "recharge": false,
+        "progressive": false
+      },
+      "policy": "prudent",
+      "elapsedMs": 13255.349037,
+      "summary": {
+        "officialVictories": 92,
+        "blocked": 0,
+        "meanScore": 11344.82,
+        "bestScore": 18240,
+        "maxProgress": 40,
+        "meanProgress": 32.69,
+        "bossVictories": [
+          99,
+          94,
+          92
+        ],
+        "endings": {
+          "incorrect-terminal-answer": 27,
+          "simulation-survival-limit": 50,
+          "timeout": 23
+        },
+        "chosenCards": {
+          "T2": 96,
+          "T4": 173,
+          "T5": 107,
+          "E2": 37,
+          "D3": 5,
+          "T3": 14,
+          "E3": 20,
+          "D4": 17,
+          "D1": 12,
+          "D2": 1
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 80,
+        "cacheHits": 2198587,
+        "states": 430436,
+        "maximumSearchStates": 15635
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 2102,
+        "served": 383,
+        "servedSurvival": 5,
+        "refills": 0,
+        "fullAfterBoss": 0,
+        "survivalEntryEmpty": 87
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 0.82
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "p99": 1,
+        "max": 2,
+        "mean": 0.04
+      },
+      "relaxations": {
+        "recent-target-preference-relaxed": 49,
+        "recent-shape-preference-relaxed": 52
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 544,
+          "operands": {
+            "n": 544,
+            "median": 4,
+            "p95": 5,
+            "p99": 6,
+            "max": 6,
+            "mean": 3.9779411764705883
+          },
+          "lengths": {
+            "3": 151,
+            "4": 171,
+            "5": 161,
+            "6": 25,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 42,
+          "witnessForms": 164,
+          "targetRepeatsWithin6": 1,
+          "counts": null,
+          "rawPool": {
+            "n": 544,
+            "median": 147,
+            "p95": 147,
+            "p99": 149,
+            "max": 150,
+            "mean": 144.91360294117646
+          },
+          "selectedPool": {
+            "n": 544,
+            "median": 125,
+            "p95": 147,
+            "p99": 147,
+            "max": 147,
+            "mean": 103.59926470588235
+          },
+          "seconds": {
+            "n": 544,
+            "median": 95,
+            "p95": 120,
+            "p99": 120,
+            "max": 125,
+            "mean": 101.51470588235294
+          },
+          "provenance": {},
+          "families": {
+            "ordinary": 329,
+            "occurrence-3": 111,
+            "occurrence-5": 104
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 523,
+          "operands": {
+            "n": 523,
+            "median": 5,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 4.915869980879541
+          },
+          "lengths": {
+            "3": 24,
+            "4": 137,
+            "5": 221,
+            "6": 141,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 62,
+          "witnessForms": 210,
+          "targetRepeatsWithin6": 15,
+          "counts": null,
+          "rawPool": {
+            "n": 523,
+            "median": 127,
+            "p95": 141,
+            "p99": 148,
+            "max": 149,
+            "mean": 91.95028680688337
+          },
+          "selectedPool": {
+            "n": 523,
+            "median": 42,
+            "p95": 119,
+            "p99": 123,
+            "max": 127,
+            "mean": 55.93499043977055
+          },
+          "seconds": {
+            "n": 523,
+            "median": 113,
+            "p95": 123,
+            "p99": 130,
+            "max": 138,
+            "mean": 110.12810707456978
+          },
+          "provenance": {},
+          "families": {
+            "build": 102,
+            "occurrence-3": 121,
+            "multiplication-budget": 195,
+            "subtraction": 103,
+            "occurrence-5": 2
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 600,
+          "operands": {
+            "n": 600,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.508333333333334
+          },
+          "lengths": {
+            "3": 0,
+            "4": 32,
+            "5": 231,
+            "6": 337,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 43,
+          "witnessForms": 142,
+          "targetRepeatsWithin6": 11,
+          "counts": null,
+          "rawPool": {
+            "n": 600,
+            "median": 27,
+            "p95": 132,
+            "p99": 136,
+            "max": 136,
+            "mean": 71.02666666666667
+          },
+          "selectedPool": {
+            "n": 600,
+            "median": 26,
+            "p95": 90,
+            "p99": 94,
+            "max": 96,
+            "mean": 44.028333333333336
+          },
+          "seconds": {
+            "n": 600,
+            "median": 115,
+            "p95": 133,
+            "p99": 140,
+            "max": 148,
+            "mean": 117.70966666666665
+          },
+          "provenance": {},
+          "families": {
+            "subtraction": 104,
+            "occurrence-3+subtraction": 196,
+            "multiplication-budget+subtraction": 188,
+            "subtraction+multiplication-budget": 94,
+            "occurrence-3+multiplication-budget": 9,
+            "multiplication-budget+occurrence-3": 4,
+            "multiplication-budget": 1,
+            "occurrence-5+multiplication-budget": 1,
+            "occurrence-5+subtraction": 2,
+            "subtraction+occurrence-3": 1
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 300,
+          "operands": {
+            "n": 300,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 300,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 9,
+          "witnessForms": 11,
+          "targetRepeatsWithin6": 18,
+          "counts": null,
+          "rawPool": {
+            "n": 300,
+            "median": 4,
+            "p95": 9,
+            "p99": 9,
+            "max": 9,
+            "mean": 4.546666666666667
+          },
+          "selectedPool": {
+            "n": 300,
+            "median": 3,
+            "p95": 5,
+            "p99": 7,
+            "max": 7,
+            "mean": 3.07
+          },
+          "seconds": {
+            "n": 300,
+            "median": 133,
+            "p95": 143,
+            "p99": 143,
+            "max": 143,
+            "mean": 134.05333333333334
+          },
+          "provenance": {},
+          "families": {
+            "ordinary": 300
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 553,
+          "operands": {
+            "n": 553,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 553,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 15,
+          "witnessForms": 31,
+          "targetRepeatsWithin6": 38,
+          "counts": null,
+          "rawPool": {
+            "n": 553,
+            "median": 20,
+            "p95": 29,
+            "p99": 29,
+            "max": 29,
+            "mean": 20.884267631103075
+          },
+          "selectedPool": {
+            "n": 553,
+            "median": 13,
+            "p95": 17,
+            "p99": 18,
+            "max": 18,
+            "mean": 13.054249547920435
+          },
+          "seconds": {
+            "n": 553,
+            "median": 125,
+            "p95": 133,
+            "p99": 137,
+            "max": 137,
+            "mean": 124.50452079566004
+          },
+          "provenance": {},
+          "families": {
+            "survival-obligation": 553
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 1040,
+          "operands": {
+            "n": 1040,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 1040,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 15,
+          "witnessForms": 31,
+          "targetRepeatsWithin6": 16,
+          "counts": null,
+          "rawPool": {
+            "n": 1040,
+            "median": 20,
+            "p95": 29,
+            "p99": 29,
+            "max": 29,
+            "mean": 20.861538461538462
+          },
+          "selectedPool": {
+            "n": 1040,
+            "median": 10,
+            "p95": 12,
+            "p99": 13,
+            "max": 13,
+            "mean": 9.997115384615384
+          },
+          "seconds": {
+            "n": 1040,
+            "median": 105,
+            "p95": 117,
+            "p99": 125,
+            "max": 125,
+            "mean": 105.625
+          },
+          "provenance": {},
+          "families": {
+            "survival-obligation": 1040
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "A",
+        "profile": "r4.2",
+        "recharge": false,
+        "progressive": false
+      },
+      "policy": "equilibre",
+      "elapsedMs": 7842.072575999999,
+      "summary": {
+        "officialVictories": 77,
+        "blocked": 0,
+        "meanScore": 8854.94,
+        "bestScore": 20912,
+        "maxProgress": 40,
+        "meanProgress": 22.73,
+        "bossVictories": [
+          97,
+          88,
+          77
+        ],
+        "endings": {
+          "timeout": 44,
+          "incorrect-terminal-answer": 44,
+          "simulation-survival-limit": 12
+        },
+        "chosenCards": {
+          "T2": 69,
+          "T4": 156,
+          "D3": 57,
+          "T3": 21,
+          "D1": 32,
+          "E2": 58,
+          "T5": 47,
+          "D4": 17,
+          "E3": 4,
+          "D2": 2
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 94,
+        "cacheHits": 2377900,
+        "states": 471802,
+        "maximumSearchStates": 15635
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 800,
+        "served": 310,
+        "servedSurvival": 33,
+        "refills": 0,
+        "fullAfterBoss": 0,
+        "survivalEntryEmpty": 56
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 2,
+        "p99": 2,
+        "max": 2,
+        "mean": 0.19
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 2,
+        "p99": 3,
+        "max": 3,
+        "mean": 0.33
+      },
+      "relaxations": {
+        "recent-target-preference-relaxed": 24,
+        "recent-shape-preference-relaxed": 22
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 577,
+          "operands": {
+            "n": 577,
+            "median": 4,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 4.008665511265165
+          },
+          "lengths": {
+            "3": 158,
+            "4": 183,
+            "5": 161,
+            "6": 38,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 47,
+          "witnessForms": 182,
+          "targetRepeatsWithin6": 1,
+          "counts": null,
+          "rawPool": {
+            "n": 577,
+            "median": 147,
+            "p95": 147,
+            "p99": 150,
+            "max": 150,
+            "mean": 145.05372616984403
+          },
+          "selectedPool": {
+            "n": 577,
+            "median": 122,
+            "p95": 147,
+            "p99": 147,
+            "max": 147,
+            "mean": 102.8630849220104
+          },
+          "seconds": {
+            "n": 577,
+            "median": 95,
+            "p95": 113,
+            "p99": 120,
+            "max": 125,
+            "mean": 101.2842287694974
+          },
+          "provenance": {},
+          "families": {
+            "ordinary": 348,
+            "occurrence-3": 110,
+            "occurrence-5": 119
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 570,
+          "operands": {
+            "n": 570,
+            "median": 5,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 4.926315789473684
+          },
+          "lengths": {
+            "3": 28,
+            "4": 149,
+            "5": 230,
+            "6": 163,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 73,
+          "witnessForms": 240,
+          "targetRepeatsWithin6": 5,
+          "counts": null,
+          "rawPool": {
+            "n": 570,
+            "median": 127,
+            "p95": 147,
+            "p99": 149,
+            "max": 149,
+            "mean": 90.73333333333333
+          },
+          "selectedPool": {
+            "n": 570,
+            "median": 41,
+            "p95": 119,
+            "p99": 124,
+            "max": 126,
+            "mean": 50.45263157894737
+          },
+          "seconds": {
+            "n": 570,
+            "median": 105,
+            "p95": 123,
+            "p99": 130,
+            "max": 138,
+            "mean": 109.97543859649123
+          },
+          "provenance": {},
+          "families": {
+            "build": 109,
+            "occurrence-3": 127,
+            "multiplication-budget": 217,
+            "subtraction": 109,
+            "occurrence-5": 8
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 570,
+          "operands": {
+            "n": 570,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.566666666666666
+          },
+          "lengths": {
+            "3": 0,
+            "4": 22,
+            "5": 203,
+            "6": 345,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 51,
+          "witnessForms": 159,
+          "targetRepeatsWithin6": 20,
+          "counts": null,
+          "rawPool": {
+            "n": 570,
+            "median": 27,
+            "p95": 136,
+            "p99": 137,
+            "max": 142,
+            "mean": 70.35087719298245
+          },
+          "selectedPool": {
+            "n": 570,
+            "median": 26,
+            "p95": 88,
+            "p99": 96,
+            "max": 96,
+            "mean": 39.14035087719298
+          },
+          "seconds": {
+            "n": 570,
+            "median": 115,
+            "p95": 133,
+            "p99": 140,
+            "max": 148,
+            "mean": 117.99912280701751
+          },
+          "provenance": {},
+          "families": {
+            "subtraction": 92,
+            "occurrence-3+subtraction": 187,
+            "occurrence-3+multiplication-budget": 10,
+            "multiplication-budget+occurrence-3": 3,
+            "multiplication-budget+subtraction": 183,
+            "subtraction+multiplication-budget": 87,
+            "multiplication-budget": 3,
+            "occurrence-5+multiplication-budget": 2,
+            "occurrence-5+subtraction": 2,
+            "subtraction+occurrence-3": 1
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 245,
+          "operands": {
+            "n": 245,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 245,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 15,
+          "witnessForms": 22,
+          "targetRepeatsWithin6": 16,
+          "counts": null,
+          "rawPool": {
+            "n": 245,
+            "median": 4,
+            "p95": 9,
+            "p99": 35,
+            "max": 35,
+            "mean": 6.09795918367347
+          },
+          "selectedPool": {
+            "n": 245,
+            "median": 3,
+            "p95": 7,
+            "p99": 31,
+            "max": 33,
+            "mean": 4.36734693877551
+          },
+          "seconds": {
+            "n": 245,
+            "median": 133,
+            "p95": 143,
+            "p99": 143,
+            "max": 143,
+            "mean": 134.07755102040815
+          },
+          "provenance": {},
+          "families": {
+            "ordinary": 245
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 356,
+          "operands": {
+            "n": 356,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 356,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 19,
+          "witnessForms": 45,
+          "targetRepeatsWithin6": 26,
+          "counts": null,
+          "rawPool": {
+            "n": 356,
+            "median": 20,
+            "p95": 29,
+            "p99": 46,
+            "max": 46,
+            "mean": 23.109550561797754
+          },
+          "selectedPool": {
+            "n": 356,
+            "median": 13,
+            "p95": 18,
+            "p99": 26,
+            "max": 28,
+            "mean": 13.71629213483146
+          },
+          "seconds": {
+            "n": 356,
+            "median": 125,
+            "p95": 135,
+            "p99": 137,
+            "max": 137,
+            "mean": 125.57303370786516
+          },
+          "provenance": {},
+          "families": {
+            "survival-obligation": 356
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 356,
+          "operands": {
+            "n": 356,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 356,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 18,
+          "witnessForms": 44,
+          "targetRepeatsWithin6": 0,
+          "counts": null,
+          "rawPool": {
+            "n": 356,
+            "median": 20,
+            "p95": 29,
+            "p99": 29,
+            "max": 46,
+            "mean": 22.98876404494382
+          },
+          "selectedPool": {
+            "n": 356,
+            "median": 10,
+            "p95": 12,
+            "p99": 13,
+            "max": 24,
+            "mean": 10.140449438202246
+          },
+          "seconds": {
+            "n": 356,
+            "median": 107,
+            "p95": 119,
+            "p99": 125,
+            "max": 125,
+            "mean": 107.20224719101124
+          },
+          "provenance": {},
+          "families": {
+            "survival-obligation": 356
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "A",
+        "profile": "r4.2",
+        "recharge": false,
+        "progressive": false
+      },
+      "policy": "temeraire",
+      "elapsedMs": 4373.6727900000005,
+      "summary": {
+        "officialVictories": 20,
+        "blocked": 0,
+        "meanScore": 2608.92,
+        "bestScore": 13800,
+        "maxProgress": 37,
+        "meanProgress": 10.17,
+        "bossVictories": [
+          78,
+          37,
+          20
+        ],
+        "endings": {
+          "timeout": 54,
+          "incorrect-terminal-answer": 46
+        },
+        "chosenCards": {
+          "T1": 64,
+          "D2": 26,
+          "E2": 42,
+          "D1": 15,
+          "E3": 9,
+          "E1": 82,
+          "T3": 26,
+          "D4": 5,
+          "T4": 24,
+          "D3": 10
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 101,
+        "cacheHits": 1179017,
+        "states": 513889,
+        "maximumSearchStates": 15635
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 102,
+        "served": 93,
+        "servedSurvival": 8,
+        "refills": 0,
+        "fullAfterBoss": 0,
+        "survivalEntryEmpty": 5
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 3,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 1.98
+      },
+      "relaxations": {
+        "recent-target-preference-relaxed": 36,
+        "recent-shape-preference-relaxed": 38
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 576,
+          "operands": {
+            "n": 576,
+            "median": 4,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 4.03125
+          },
+          "lengths": {
+            "3": 159,
+            "4": 173,
+            "5": 163,
+            "6": 44,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 48,
+          "witnessForms": 193,
+          "targetRepeatsWithin6": 4,
+          "counts": null,
+          "rawPool": {
+            "n": 576,
+            "median": 147,
+            "p95": 148,
+            "p99": 150,
+            "max": 150,
+            "mean": 145.31597222222223
+          },
+          "selectedPool": {
+            "n": 576,
+            "median": 125,
+            "p95": 147,
+            "p99": 147,
+            "max": 147,
+            "mean": 105.55729166666667
+          },
+          "seconds": {
+            "n": 576,
+            "median": 95,
+            "p95": 113,
+            "p99": 117,
+            "max": 125,
+            "mean": 97.53125000000006
+          },
+          "provenance": {},
+          "families": {
+            "ordinary": 370,
+            "occurrence-3": 106,
+            "occurrence-5": 100
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 344,
+          "operands": {
+            "n": 344,
+            "median": 5,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 4.906976744186046
+          },
+          "lengths": {
+            "3": 23,
+            "4": 90,
+            "5": 127,
+            "6": 104,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 73,
+          "witnessForms": 186,
+          "targetRepeatsWithin6": 8,
+          "counts": null,
+          "rawPool": {
+            "n": 344,
+            "median": 127,
+            "p95": 147,
+            "p99": 148,
+            "max": 149,
+            "mean": 82
+          },
+          "selectedPool": {
+            "n": 344,
+            "median": 30,
+            "p95": 119,
+            "p99": 126,
+            "max": 130,
+            "mean": 48.125
+          },
+          "seconds": {
+            "n": 344,
+            "median": 105,
+            "p95": 115,
+            "p99": 127,
+            "max": 127,
+            "mean": 105.37921511627906
+          },
+          "provenance": {},
+          "families": {
+            "build": 93,
+            "occurrence-5": 24,
+            "occurrence-3": 88,
+            "subtraction": 48,
+            "multiplication-budget": 91
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 196,
+          "operands": {
+            "n": 196,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.571428571428571
+          },
+          "lengths": {
+            "3": 0,
+            "4": 14,
+            "5": 56,
+            "6": 126,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 44,
+          "witnessForms": 101,
+          "targetRepeatsWithin6": 9,
+          "counts": null,
+          "rawPool": {
+            "n": 196,
+            "median": 27,
+            "p95": 132,
+            "p99": 137,
+            "max": 142,
+            "mean": 56.10204081632653
+          },
+          "selectedPool": {
+            "n": 196,
+            "median": 21,
+            "p95": 92,
+            "p99": 95,
+            "max": 97,
+            "mean": 34.30612244897959
+          },
+          "seconds": {
+            "n": 196,
+            "median": 115,
+            "p95": 125,
+            "p99": 137,
+            "max": 137,
+            "mean": 114.51301020408162
+          },
+          "provenance": {},
+          "families": {
+            "subtraction": 40,
+            "occurrence-5+subtraction": 23,
+            "occurrence-3+subtraction": 59,
+            "subtraction+occurrence-3": 9,
+            "multiplication-budget+subtraction": 35,
+            "subtraction+multiplication-budget": 18,
+            "occurrence-3+multiplication-budget": 5,
+            "multiplication-budget+occurrence-3": 4,
+            "occurrence-5+occurrence-3": 2,
+            "occurrence-3+occurrence-5": 1
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 59,
+          "operands": {
+            "n": 59,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 59,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 10,
+          "witnessForms": 17,
+          "targetRepeatsWithin6": 8,
+          "counts": null,
+          "rawPool": {
+            "n": 59,
+            "median": 4,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 5.762711864406779
+          },
+          "selectedPool": {
+            "n": 59,
+            "median": 3,
+            "p95": 12,
+            "p99": 16,
+            "max": 16,
+            "mean": 3.830508474576271
+          },
+          "seconds": {
+            "n": 59,
+            "median": 133,
+            "p95": 135,
+            "p99": 143,
+            "max": 143,
+            "mean": 133.135593220339
+          },
+          "provenance": {},
+          "families": {
+            "ordinary": 59
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 64,
+          "operands": {
+            "n": 64,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 64,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 15,
+          "witnessForms": 29,
+          "targetRepeatsWithin6": 11,
+          "counts": null,
+          "rawPool": {
+            "n": 64,
+            "median": 20,
+            "p95": 29,
+            "p99": 29,
+            "max": 29,
+            "mean": 15.890625
+          },
+          "selectedPool": {
+            "n": 64,
+            "median": 13,
+            "p95": 18,
+            "p99": 19,
+            "max": 19,
+            "mean": 10.234375
+          },
+          "seconds": {
+            "n": 64,
+            "median": 125,
+            "p95": 129,
+            "p99": 129,
+            "max": 129,
+            "mean": 124.78125
+          },
+          "provenance": {},
+          "families": {
+            "survival-obligation": 64
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 47,
+          "operands": {
+            "n": 47,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 6
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 47,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 14,
+          "witnessForms": 25,
+          "targetRepeatsWithin6": 11,
+          "counts": null,
+          "rawPool": {
+            "n": 47,
+            "median": 20,
+            "p95": 22,
+            "p99": 22,
+            "max": 22,
+            "mean": 16.25531914893617
+          },
+          "selectedPool": {
+            "n": 47,
+            "median": 9,
+            "p95": 12,
+            "p99": 13,
+            "max": 13,
+            "mean": 7.957446808510638
+          },
+          "seconds": {
+            "n": 47,
+            "median": 111,
+            "p95": 117,
+            "p99": 117,
+            "max": 117,
+            "mean": 109.42553191489361
+          },
+          "provenance": {},
+          "families": {
+            "survival-obligation": 47
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "B",
+        "profile": "r4.7",
+        "recharge": false,
+        "progressive": false
+      },
+      "policy": "prudent",
+      "elapsedMs": 747.3292599999986,
+      "summary": {
+        "officialVictories": 92,
+        "blocked": 0,
+        "meanScore": 13152.85,
+        "bestScore": 21432,
+        "maxProgress": 40,
+        "meanProgress": 32.69,
+        "bossVictories": [
+          99,
+          94,
+          92
+        ],
+        "endings": {
+          "incorrect-terminal-answer": 27,
+          "simulation-survival-limit": 50,
+          "timeout": 23
+        },
+        "chosenCards": {
+          "T2": 96,
+          "T4": 173,
+          "T5": 107,
+          "E2": 37,
+          "D3": 5,
+          "T3": 14,
+          "E3": 20,
+          "D4": 17,
+          "D1": 12,
+          "D2": 1
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 3560,
+        "decodes": 3319,
+        "evictions": 3317,
+        "estimatedBytes": 857536,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.08938100000159466,
+        "p95Ms": 0.14496199999848614,
+        "p99Ms": 0.4976170000009006,
+        "maxMs": 2.0100789999996778
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 2102,
+        "served": 383,
+        "servedSurvival": 5,
+        "refills": 0,
+        "fullAfterBoss": 0,
+        "survivalEntryEmpty": 87
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 0.82
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "p99": 1,
+        "max": 2,
+        "mean": 0.04
+      },
+      "relaxations": {
+        "admissible:130": 326,
+        "admissible:136": 108,
+        "admissible:135": 101,
+        "admissible:53": 96,
+        "admissible:88": 221,
+        "admissible:21": 105,
+        "admissible:19": 136,
+        "admissible:81": 89,
+        "admissible:70": 202,
+        "admissible:48": 95,
+        "admissible:78": 195,
+        "admissible:39": 82,
+        "admissible:49": 287,
+        "admissible:68": 98,
+        "admissible:36": 542,
+        "admissible:42": 534,
+        "admissible:18": 293,
+        "admissible:58": 6,
+        "admissible:86": 15,
+        "admissible:50": 5,
+        "admissible:41": 3,
+        "admissible:128": 3,
+        "admissible:123": 3,
+        "admissible:122": 3,
+        "admissible:65": 1,
+        "admissible:20": 1,
+        "admissible:22": 1,
+        "admissible:32": 1,
+        "admissible:64": 1,
+        "admissible:38": 7
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 544,
+          "operands": {
+            "n": 544,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.761029411764706
+          },
+          "lengths": {
+            "3": 176,
+            "4": 322,
+            "5": 46,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 26,
+          "witnessForms": 42,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 544,
+            "median": 8,
+            "p95": 65,
+            "p99": 88,
+            "max": 88,
+            "mean": 20.516544117647058
+          },
+          "rawPool": {
+            "n": 544,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 132.02573529411765
+          },
+          "selectedPool": {
+            "n": 544,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.966911764705882
+          },
+          "seconds": {
+            "n": 544,
+            "median": 95,
+            "p95": 120,
+            "p99": 120,
+            "max": 125,
+            "mean": 101.51470588235294
+          },
+          "provenance": {
+            "boss": 215,
+            "build": 9
+          },
+          "families": {
+            "fenêtre compatible": 544
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 523,
+          "operands": {
+            "n": 523,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.510516252390057
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 256,
+            "6": 267,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 20,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 523,
+            "median": 18,
+            "p95": 101,
+            "p99": 106,
+            "max": 106,
+            "mean": 25.956022944550668
+          },
+          "rawPool": {
+            "n": 523,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 55.246653919694076
+          },
+          "selectedPool": {
+            "n": 523,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.460803059273422
+          },
+          "seconds": {
+            "n": 523,
+            "median": 113,
+            "p95": 123,
+            "p99": 130,
+            "max": 138,
+            "mean": 110.34225621414915
+          },
+          "provenance": {
+            "encounter": 1790,
+            "boss": 298,
+            "build": 48
+          },
+          "families": {
+            "structure": 302,
+            "occurrences combinées": 221
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 600,
+          "operands": {
+            "n": 600,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.3133333333333335
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 69,
+            "6": 274,
+            "7": 257,
+            "8": 0
+          },
+          "shapes": 38,
+          "witnessForms": 84,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 600,
+            "median": 27,
+            "p95": 186,
+            "p99": 492,
+            "max": 492,
+            "mean": 58.54666666666667
+          },
+          "rawPool": {
+            "n": 600,
+            "median": 65,
+            "p95": 81,
+            "p99": 86,
+            "max": 86,
+            "mean": 61.06
+          },
+          "selectedPool": {
+            "n": 600,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.323333333333334
+          },
+          "seconds": {
+            "n": 600,
+            "median": 115,
+            "p95": 137,
+            "p99": 140,
+            "max": 148,
+            "mean": 118.00299999999999
+          },
+          "provenance": {
+            "encounter": 1996,
+            "boss": 594,
+            "build": 93
+          },
+          "families": {
+            "structure": 205,
+            "occurrences combinées": 196,
+            "comparaison": 199
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 300,
+          "operands": {
+            "n": 300,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.8566666666666665
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 111,
+            "7": 121,
+            "8": 68
+          },
+          "shapes": 32,
+          "witnessForms": 47,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 300,
+            "median": 44,
+            "p95": 420,
+            "p99": 817,
+            "max": 817,
+            "mean": 110.01333333333334
+          },
+          "rawPool": {
+            "n": 300,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 71.88666666666667
+          },
+          "selectedPool": {
+            "n": 300,
+            "median": 13,
+            "p95": 15,
+            "p99": 15,
+            "max": 16,
+            "mean": 12.803333333333333
+          },
+          "seconds": {
+            "n": 300,
+            "median": 133,
+            "p95": 143,
+            "p99": 143,
+            "max": 143,
+            "mean": 134.32
+          },
+          "provenance": {
+            "encounter": 996,
+            "build": 37
+          },
+          "families": {
+            "structure": 105,
+            "occurrences combinées": 96,
+            "comparaison": 99
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 553,
+          "operands": {
+            "n": 553,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.367088607594937
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 350,
+            "8": 203
+          },
+          "shapes": 28,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 553,
+            "median": 54,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 171.81555153707052
+          },
+          "rawPool": {
+            "n": 553,
+            "median": 42,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 42.33634719710669
+          },
+          "selectedPool": {
+            "n": 553,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.942133815551538
+          },
+          "seconds": {
+            "n": 553,
+            "median": 125,
+            "p95": 135,
+            "p99": 137,
+            "max": 137,
+            "mean": 125.51717902350813
+          },
+          "provenance": {
+            "encounter": 1846,
+            "build": 71
+          },
+          "families": {
+            "structure": 188,
+            "occurrences combinées": 187,
+            "comparaison": 178
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 1040,
+          "operands": {
+            "n": 1040,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.404807692307692
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 619,
+            "8": 421
+          },
+          "shapes": 27,
+          "witnessForms": 49,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 1040,
+            "median": 53,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 167.9894230769231
+          },
+          "rawPool": {
+            "n": 1040,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 32.26442307692308
+          },
+          "selectedPool": {
+            "n": 1040,
+            "median": 13,
+            "p95": 15,
+            "p99": 15,
+            "max": 16,
+            "mean": 11.675
+          },
+          "seconds": {
+            "n": 1040,
+            "median": 107,
+            "p95": 119,
+            "p99": 125,
+            "max": 125,
+            "mean": 106.56346153846154
+          },
+          "provenance": {
+            "encounter": 3141,
+            "build": 144
+          },
+          "families": {
+            "occurrences combinées": 355,
+            "comparaison": 351,
+            "cycle": 334
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "B",
+        "profile": "r4.7",
+        "recharge": false,
+        "progressive": false
+      },
+      "policy": "equilibre",
+      "elapsedMs": 520.4818129999985,
+      "summary": {
+        "officialVictories": 77,
+        "blocked": 0,
+        "meanScore": 9514.61,
+        "bestScore": 22745,
+        "maxProgress": 40,
+        "meanProgress": 22.73,
+        "bossVictories": [
+          97,
+          88,
+          77
+        ],
+        "endings": {
+          "timeout": 44,
+          "incorrect-terminal-answer": 44,
+          "simulation-survival-limit": 12
+        },
+        "chosenCards": {
+          "T2": 69,
+          "T4": 156,
+          "D3": 57,
+          "T3": 21,
+          "D1": 32,
+          "E2": 58,
+          "T5": 47,
+          "D4": 17,
+          "E3": 4,
+          "D2": 2
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 2674,
+        "decodes": 2361,
+        "evictions": 2361,
+        "estimatedBytes": 901944,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.1392020000021148,
+        "p95Ms": 0.17751299999872572,
+        "p99Ms": 0.20590200000151526,
+        "maxMs": 1.9274470000018482
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 800,
+        "served": 310,
+        "servedSurvival": 33,
+        "refills": 0,
+        "fullAfterBoss": 0,
+        "survivalEntryEmpty": 56
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 2,
+        "p99": 2,
+        "max": 2,
+        "mean": 0.19
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 2,
+        "p99": 3,
+        "max": 3,
+        "mean": 0.33
+      },
+      "relaxations": {
+        "admissible:130": 339,
+        "admissible:136": 102,
+        "admissible:135": 112,
+        "admissible:53": 86,
+        "admissible:88": 237,
+        "admissible:21": 109,
+        "admissible:19": 147,
+        "admissible:81": 64,
+        "admissible:70": 173,
+        "admissible:50": 7,
+        "admissible:78": 173,
+        "admissible:41": 3,
+        "admissible:49": 216,
+        "admissible:68": 76,
+        "admissible:36": 253,
+        "admissible:42": 237,
+        "admissible:58": 22,
+        "admissible:91": 3,
+        "admissible:57": 3,
+        "admissible:61": 4,
+        "admissible:55": 4,
+        "admissible:71": 3,
+        "admissible:48": 88,
+        "admissible:39": 64,
+        "admissible:18": 69,
+        "admissible:86": 27,
+        "admissible:128": 9,
+        "admissible:123": 8,
+        "admissible:122": 7,
+        "admissible:77": 2,
+        "admissible:22": 1,
+        "admissible:7": 1,
+        "admissible:11": 2,
+        "admissible:6": 5,
+        "admissible:12": 3,
+        "comparaison:pool-0": 2,
+        "alternance:pool-3": 1,
+        "admissible:13": 1,
+        "admissible:4": 1,
+        "admissible:5": 13,
+        "recent-shape-preference-relaxed": 2
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 577,
+          "operands": {
+            "n": 577,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.766031195840555
+          },
+          "lengths": {
+            "3": 185,
+            "4": 342,
+            "5": 50,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 27,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 577,
+            "median": 8,
+            "p95": 51,
+            "p99": 88,
+            "max": 88,
+            "mean": 19.908145580589256
+          },
+          "rawPool": {
+            "n": 577,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 131.8058925476603
+          },
+          "selectedPool": {
+            "n": 577,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.868284228769497
+          },
+          "seconds": {
+            "n": 577,
+            "median": 95,
+            "p95": 113,
+            "p99": 120,
+            "max": 125,
+            "mean": 101.2842287694974
+          },
+          "provenance": {
+            "boss": 229,
+            "build": 24
+          },
+          "families": {
+            "fenêtre compatible": 577
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 570,
+          "operands": {
+            "n": 570,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.510526315789473
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 279,
+            "6": 291,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 22,
+          "witnessForms": 53,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 570,
+            "median": 18,
+            "p95": 101,
+            "p99": 106,
+            "max": 106,
+            "mean": 24.887719298245614
+          },
+          "rawPool": {
+            "n": 570,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 54.71578947368421
+          },
+          "selectedPool": {
+            "n": 570,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.024561403508772
+          },
+          "seconds": {
+            "n": 570,
+            "median": 105,
+            "p95": 123,
+            "p99": 130,
+            "max": 138,
+            "mean": 110.2280701754386
+          },
+          "provenance": {
+            "encounter": 1949,
+            "boss": 337,
+            "build": 145
+          },
+          "families": {
+            "structure": 331,
+            "occurrences combinées": 239
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 570,
+          "operands": {
+            "n": 570,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.301754385964912
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 55,
+            "6": 288,
+            "7": 227,
+            "8": 0
+          },
+          "shapes": 50,
+          "witnessForms": 99,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 570,
+            "median": 24,
+            "p95": 186,
+            "p99": 489,
+            "max": 492,
+            "mean": 55.791228070175436
+          },
+          "rawPool": {
+            "n": 570,
+            "median": 55,
+            "p95": 86,
+            "p99": 86,
+            "max": 91,
+            "mean": 60.835087719298244
+          },
+          "selectedPool": {
+            "n": 570,
+            "median": 14,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.314035087719299
+          },
+          "seconds": {
+            "n": 570,
+            "median": 115,
+            "p95": 133,
+            "p99": 140,
+            "max": 148,
+            "mean": 118.1956140350877
+          },
+          "provenance": {
+            "encounter": 1891,
+            "build": 195,
+            "boss": 562
+          },
+          "families": {
+            "structure": 189,
+            "occurrences combinées": 186,
+            "comparaison": 193,
+            "fenêtre compatible": 1,
+            "alternance": 1
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 245,
+          "operands": {
+            "n": 245,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.869387755102041
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 89,
+            "7": 99,
+            "8": 57
+          },
+          "shapes": 35,
+          "witnessForms": 51,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 245,
+            "median": 47,
+            "p95": 420,
+            "p99": 817,
+            "max": 817,
+            "mean": 115.37551020408164
+          },
+          "rawPool": {
+            "n": 245,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 71.83265306122449
+          },
+          "selectedPool": {
+            "n": 245,
+            "median": 13,
+            "p95": 15,
+            "p99": 15,
+            "max": 16,
+            "mean": 12.751020408163265
+          },
+          "seconds": {
+            "n": 245,
+            "median": 133,
+            "p95": 143,
+            "p99": 143,
+            "max": 143,
+            "mean": 134.46938775510205
+          },
+          "provenance": {
+            "encounter": 818,
+            "build": 57
+          },
+          "families": {
+            "structure": 83,
+            "occurrences combinées": 83,
+            "comparaison": 79
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 356,
+          "operands": {
+            "n": 356,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.348314606741573
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 232,
+            "8": 124
+          },
+          "shapes": 31,
+          "witnessForms": 52,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 356,
+            "median": 57,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 166.5814606741573
+          },
+          "rawPool": {
+            "n": 356,
+            "median": 42,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 42.081460674157306
+          },
+          "selectedPool": {
+            "n": 356,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.924157303370787
+          },
+          "seconds": {
+            "n": 356,
+            "median": 125,
+            "p95": 135,
+            "p99": 137,
+            "max": 137,
+            "mean": 125.88764044943821
+          },
+          "provenance": {
+            "encounter": 1191,
+            "build": 105
+          },
+          "families": {
+            "structure": 129,
+            "occurrences combinées": 123,
+            "comparaison": 104
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 356,
+          "operands": {
+            "n": 356,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.379213483146067
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 221,
+            "8": 135
+          },
+          "shapes": 29,
+          "witnessForms": 54,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 356,
+            "median": 47,
+            "p95": 1013,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 170.3623595505618
+          },
+          "rawPool": {
+            "n": 356,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 31.79494382022472
+          },
+          "selectedPool": {
+            "n": 356,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 11.741573033707866
+          },
+          "seconds": {
+            "n": 356,
+            "median": 107,
+            "p95": 119,
+            "p99": 125,
+            "max": 125,
+            "mean": 107.42696629213484
+          },
+          "provenance": {
+            "encounter": 1090,
+            "build": 125
+          },
+          "families": {
+            "occurrences combinées": 130,
+            "comparaison": 118,
+            "cycle": 108
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "B",
+        "profile": "r4.7",
+        "recharge": false,
+        "progressive": false
+      },
+      "policy": "temeraire",
+      "elapsedMs": 238.15159800000038,
+      "summary": {
+        "officialVictories": 20,
+        "blocked": 0,
+        "meanScore": 2982.14,
+        "bestScore": 17514,
+        "maxProgress": 37,
+        "meanProgress": 10.17,
+        "bossVictories": [
+          78,
+          37,
+          20
+        ],
+        "endings": {
+          "timeout": 54,
+          "incorrect-terminal-answer": 46
+        },
+        "chosenCards": {
+          "T1": 64,
+          "D2": 26,
+          "E2": 42,
+          "D1": 15,
+          "E3": 9,
+          "E1": 82,
+          "T3": 26,
+          "D4": 5,
+          "T4": 24,
+          "D3": 10
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 1286,
+        "decodes": 1116,
+        "evictions": 1116,
+        "estimatedBytes": 834324,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.0802110000004177,
+        "p95Ms": 0.11555099999895901,
+        "p99Ms": 0.1711619999987306,
+        "maxMs": 0.2007530000009865
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 102,
+        "served": 93,
+        "servedSurvival": 8,
+        "refills": 0,
+        "fullAfterBoss": 0,
+        "survivalEntryEmpty": 5
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 3,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 1.98
+      },
+      "relaxations": {
+        "admissible:130": 359,
+        "admissible:136": 94,
+        "admissible:135": 93,
+        "admissible:7": 18,
+        "admissible:11": 16,
+        "admissible:6": 18,
+        "admissible:88": 117,
+        "admissible:19": 51,
+        "admissible:70": 51,
+        "admissible:20": 9,
+        "admissible:78": 48,
+        "admissible:4": 4,
+        "admissible:32": 6,
+        "admissible:64": 5,
+        "admissible:49": 37,
+        "admissible:36": 40,
+        "admissible:38": 10,
+        "admissible:53": 61,
+        "admissible:21": 51,
+        "admissible:81": 19,
+        "admissible:48": 18,
+        "admissible:39": 12,
+        "admissible:68": 10,
+        "admissible:58": 14,
+        "admissible:91": 1,
+        "admissible:57": 2,
+        "admissible:65": 9,
+        "admissible:22": 5,
+        "admissible:50": 3,
+        "admissible:41": 2,
+        "admissible:128": 11,
+        "admissible:123": 12,
+        "admissible:42": 24,
+        "admissible:18": 14,
+        "admissible:12": 13,
+        "comparaison:pool-0": 6,
+        "alternance:pool-3": 4,
+        "admissible:13": 3,
+        "admissible:5": 13,
+        "admissible:122": 7,
+        "admissible:86": 5,
+        "admissible:34": 1,
+        "recent-shape-preference-relaxed": 1
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 576,
+          "operands": {
+            "n": 576,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.828125
+          },
+          "lengths": {
+            "3": 166,
+            "4": 343,
+            "5": 67,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 29,
+          "witnessForms": 49,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 576,
+            "median": 10,
+            "p95": 65,
+            "p99": 88,
+            "max": 88,
+            "mean": 21.76388888888889
+          },
+          "rawPool": {
+            "n": 576,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 131.50520833333334
+          },
+          "selectedPool": {
+            "n": 576,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.928819444444445
+          },
+          "seconds": {
+            "n": 576,
+            "median": 95,
+            "p95": 113,
+            "p99": 117,
+            "max": 125,
+            "mean": 97.53125000000006
+          },
+          "provenance": {
+            "boss": 206,
+            "build": 30
+          },
+          "families": {
+            "fenêtre compatible": 576
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 344,
+          "operands": {
+            "n": 344,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.540697674418604
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 158,
+            "6": 186,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 26,
+          "witnessForms": 64,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 344,
+            "median": 18,
+            "p95": 98,
+            "p99": 178,
+            "max": 202,
+            "mean": 26.892441860465116
+          },
+          "rawPool": {
+            "n": 344,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 50.252906976744185
+          },
+          "selectedPool": {
+            "n": 344,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 11.366279069767442
+          },
+          "seconds": {
+            "n": 344,
+            "median": 105,
+            "p95": 115,
+            "p99": 127,
+            "max": 127,
+            "mean": 105.41875
+          },
+          "provenance": {
+            "build": 149,
+            "encounter": 1165,
+            "boss": 160
+          },
+          "families": {
+            "structure": 211,
+            "occurrences combinées": 133
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 196,
+          "operands": {
+            "n": 196,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.270408163265306
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 24,
+            "6": 95,
+            "7": 77,
+            "8": 0
+          },
+          "shapes": 46,
+          "witnessForms": 91,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 196,
+            "median": 28,
+            "p95": 192,
+            "p99": 492,
+            "max": 492,
+            "mean": 59.36734693877551
+          },
+          "rawPool": {
+            "n": 196,
+            "median": 50,
+            "p95": 81,
+            "p99": 86,
+            "max": 91,
+            "mean": 54.65816326530612
+          },
+          "selectedPool": {
+            "n": 196,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.540816326530612
+          },
+          "seconds": {
+            "n": 196,
+            "median": 115,
+            "p95": 125,
+            "p99": 137,
+            "max": 137,
+            "mean": 114.74566326530613
+          },
+          "provenance": {
+            "build": 116,
+            "encounter": 641,
+            "boss": 164
+          },
+          "families": {
+            "structure": 64,
+            "occurrences combinées": 69,
+            "comparaison": 57,
+            "fenêtre compatible": 4,
+            "alternance": 2
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 59,
+          "operands": {
+            "n": 59,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.88135593220339
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 21,
+            "7": 24,
+            "8": 14
+          },
+          "shapes": 30,
+          "witnessForms": 44,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 59,
+            "median": 36,
+            "p95": 492,
+            "p99": 817,
+            "max": 817,
+            "mean": 111.96610169491525
+          },
+          "rawPool": {
+            "n": 59,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 67.66101694915254
+          },
+          "selectedPool": {
+            "n": 59,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.135593220338983
+          },
+          "seconds": {
+            "n": 59,
+            "median": 133,
+            "p95": 135,
+            "p99": 143,
+            "max": 143,
+            "mean": 133.40677966101694
+          },
+          "provenance": {
+            "build": 33,
+            "encounter": 196
+          },
+          "families": {
+            "structure": 22,
+            "occurrences combinées": 19,
+            "comparaison": 18
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 64,
+          "operands": {
+            "n": 64,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.34375
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 42,
+            "8": 22
+          },
+          "shapes": 27,
+          "witnessForms": 40,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 64,
+            "median": 54,
+            "p95": 492,
+            "p99": 1013,
+            "max": 1013,
+            "mean": 135.546875
+          },
+          "rawPool": {
+            "n": 64,
+            "median": 38,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 39.953125
+          },
+          "selectedPool": {
+            "n": 64,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.421875
+          },
+          "seconds": {
+            "n": 64,
+            "median": 125,
+            "p95": 129,
+            "p99": 129,
+            "max": 129,
+            "mean": 124.78125
+          },
+          "provenance": {
+            "build": 36,
+            "encounter": 214
+          },
+          "families": {
+            "structure": 23,
+            "occurrences combinées": 22,
+            "comparaison": 19
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 47,
+          "operands": {
+            "n": 47,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.425531914893617
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 27,
+            "8": 20
+          },
+          "shapes": 23,
+          "witnessForms": 35,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 47,
+            "median": 54,
+            "p95": 1013,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 203.4468085106383
+          },
+          "rawPool": {
+            "n": 47,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 30.425531914893618
+          },
+          "selectedPool": {
+            "n": 47,
+            "median": 13,
+            "p95": 14,
+            "p99": 15,
+            "max": 15,
+            "mean": 11.27659574468085
+          },
+          "seconds": {
+            "n": 47,
+            "median": 111,
+            "p95": 117,
+            "p99": 117,
+            "max": 117,
+            "mean": 109.42553191489361
+          },
+          "provenance": {
+            "encounter": 147,
+            "build": 20
+          },
+          "families": {
+            "occurrences combinées": 18,
+            "comparaison": 17,
+            "cycle": 12
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "C",
+        "profile": "r4.7",
+        "recharge": true,
+        "progressive": false
+      },
+      "policy": "prudent",
+      "elapsedMs": 616.6940770000001,
+      "summary": {
+        "officialVictories": 92,
+        "blocked": 0,
+        "meanScore": 12904.32,
+        "bestScore": 21415,
+        "maxProgress": 40,
+        "meanProgress": 32.26,
+        "bossVictories": [
+          99,
+          96,
+          92
+        ],
+        "endings": {
+          "timeout": 35,
+          "simulation-survival-limit": 42,
+          "incorrect-terminal-answer": 23
+        },
+        "chosenCards": {
+          "T2": 85,
+          "T5": 111,
+          "T4": 150,
+          "D1": 15,
+          "E2": 41,
+          "T3": 17,
+          "E3": 49,
+          "D4": 13,
+          "D3": 7,
+          "D2": 1
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 3530,
+        "decodes": 3284,
+        "evictions": 3284,
+        "estimatedBytes": 857536,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.08283099999971455,
+        "p95Ms": 0.12791199999992386,
+        "p99Ms": 0.15623300000152085,
+        "maxMs": 0.1678829999982554
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 2094,
+        "served": 628,
+        "servedSurvival": 111,
+        "refills": 272,
+        "fullAfterBoss": 15,
+        "survivalEntryEmpty": 0
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 0.71
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "p99": 2,
+        "max": 2,
+        "mean": 0.06
+      },
+      "relaxations": {
+        "admissible:130": 326,
+        "admissible:136": 108,
+        "admissible:135": 101,
+        "admissible:53": 102,
+        "admissible:88": 222,
+        "admissible:21": 110,
+        "admissible:19": 122,
+        "admissible:81": 85,
+        "admissible:70": 200,
+        "admissible:48": 93,
+        "admissible:78": 204,
+        "admissible:39": 88,
+        "admissible:49": 284,
+        "admissible:68": 92,
+        "admissible:36": 530,
+        "admissible:42": 505,
+        "admissible:18": 285,
+        "admissible:58": 8,
+        "admissible:91": 3,
+        "admissible:57": 3,
+        "admissible:61": 4,
+        "admissible:55": 4,
+        "admissible:71": 3,
+        "admissible:77": 2,
+        "admissible:22": 7,
+        "admissible:86": 10,
+        "admissible:50": 6,
+        "admissible:128": 3,
+        "admissible:123": 3,
+        "admissible:122": 3,
+        "admissible:41": 4,
+        "admissible:65": 1,
+        "admissible:20": 1,
+        "admissible:32": 1,
+        "admissible:64": 1,
+        "admissible:38": 6
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 544,
+          "operands": {
+            "n": 544,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.761029411764706
+          },
+          "lengths": {
+            "3": 176,
+            "4": 322,
+            "5": 46,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 26,
+          "witnessForms": 42,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 544,
+            "median": 8,
+            "p95": 65,
+            "p99": 88,
+            "max": 88,
+            "mean": 20.516544117647058
+          },
+          "rawPool": {
+            "n": 544,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 132.02573529411765
+          },
+          "selectedPool": {
+            "n": 544,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.966911764705882
+          },
+          "seconds": {
+            "n": 544,
+            "median": 95,
+            "p95": 120,
+            "p99": 120,
+            "max": 125,
+            "mean": 101.51470588235294
+          },
+          "provenance": {
+            "boss": 215,
+            "build": 9
+          },
+          "families": {
+            "fenêtre compatible": 544
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 544,
+          "operands": {
+            "n": 544,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.520220588235294
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 261,
+            "6": 283,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 20,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 544,
+            "median": 18,
+            "p95": 101,
+            "p99": 106,
+            "max": 106,
+            "mean": 26.022058823529413
+          },
+          "rawPool": {
+            "n": 544,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 54.5110294117647
+          },
+          "selectedPool": {
+            "n": 544,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.251838235294118
+          },
+          "seconds": {
+            "n": 544,
+            "median": 115,
+            "p95": 123,
+            "p99": 130,
+            "max": 138,
+            "mean": 110.79779411764706
+          },
+          "provenance": {
+            "encounter": 1854,
+            "boss": 310,
+            "build": 67
+          },
+          "families": {
+            "structure": 322,
+            "occurrences combinées": 222
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 623,
+          "operands": {
+            "n": 623,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.373996789727127
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 53,
+            "6": 284,
+            "7": 286,
+            "8": 0
+          },
+          "shapes": 42,
+          "witnessForms": 93,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 623,
+            "median": 27,
+            "p95": 409,
+            "p99": 492,
+            "max": 492,
+            "mean": 63.49117174959871
+          },
+          "rawPool": {
+            "n": 623,
+            "median": 61,
+            "p95": 81,
+            "p99": 86,
+            "max": 91,
+            "mean": 60.94863563402889
+          },
+          "selectedPool": {
+            "n": 623,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.308186195826645
+          },
+          "seconds": {
+            "n": 623,
+            "median": 115,
+            "p95": 135,
+            "p99": 142,
+            "max": 148,
+            "mean": 118.29309791332261
+          },
+          "provenance": {
+            "encounter": 2080,
+            "boss": 630,
+            "build": 101
+          },
+          "families": {
+            "structure": 203,
+            "occurrences combinées": 211,
+            "comparaison": 209
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 291,
+          "operands": {
+            "n": 291,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.804123711340206
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 123,
+            "7": 102,
+            "8": 66
+          },
+          "shapes": 33,
+          "witnessForms": 50,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 291,
+            "median": 36,
+            "p95": 492,
+            "p99": 817,
+            "max": 817,
+            "mean": 110.65979381443299
+          },
+          "rawPool": {
+            "n": 291,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 72.12714776632302
+          },
+          "selectedPool": {
+            "n": 291,
+            "median": 13,
+            "p95": 15,
+            "p99": 15,
+            "max": 15,
+            "mean": 12.828178694158076
+          },
+          "seconds": {
+            "n": 291,
+            "median": 133,
+            "p95": 141,
+            "p99": 143,
+            "max": 143,
+            "mean": 133.92096219931273
+          },
+          "provenance": {
+            "encounter": 972,
+            "build": 36
+          },
+          "families": {
+            "structure": 97,
+            "occurrences combinées": 99,
+            "comparaison": 95
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 555,
+          "operands": {
+            "n": 555,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.385585585585585
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 341,
+            "8": 214
+          },
+          "shapes": 28,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 555,
+            "median": 61,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 177.1927927927928
+          },
+          "rawPool": {
+            "n": 555,
+            "median": 42,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 42.26486486486486
+          },
+          "selectedPool": {
+            "n": 555,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.94954954954955
+          },
+          "seconds": {
+            "n": 555,
+            "median": 125,
+            "p95": 133,
+            "p99": 137,
+            "max": 137,
+            "mean": 125.0072072072072
+          },
+          "provenance": {
+            "encounter": 1855,
+            "build": 61
+          },
+          "families": {
+            "structure": 185,
+            "occurrences combinées": 190,
+            "comparaison": 180
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 973,
+          "operands": {
+            "n": 973,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.439876670092498
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 545,
+            "8": 428
+          },
+          "shapes": 27,
+          "witnessForms": 51,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 973,
+            "median": 47,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 174.9496402877698
+          },
+          "rawPool": {
+            "n": 973,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 32.281603288797534
+          },
+          "selectedPool": {
+            "n": 973,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 11.745118191161357
+          },
+          "seconds": {
+            "n": 973,
+            "median": 107,
+            "p95": 117,
+            "p99": 125,
+            "max": 125,
+            "mean": 106.44090441932168
+          },
+          "provenance": {
+            "encounter": 2949,
+            "build": 92
+          },
+          "families": {
+            "occurrences combinées": 340,
+            "comparaison": 323,
+            "cycle": 310
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "C",
+        "profile": "r4.7",
+        "recharge": true,
+        "progressive": false
+      },
+      "policy": "equilibre",
+      "elapsedMs": 576.809240999999,
+      "summary": {
+        "officialVictories": 76,
+        "blocked": 0,
+        "meanScore": 9905.86,
+        "bestScore": 21835,
+        "maxProgress": 40,
+        "meanProgress": 23.71,
+        "bossVictories": [
+          97,
+          91,
+          76
+        ],
+        "endings": {
+          "incorrect-terminal-answer": 44,
+          "timeout": 40,
+          "simulation-survival-limit": 16
+        },
+        "chosenCards": {
+          "T2": 73,
+          "E2": 56,
+          "D4": 21,
+          "T4": 144,
+          "D1": 40,
+          "D3": 49,
+          "T5": 53,
+          "T3": 24,
+          "E3": 8,
+          "D2": 1
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 2761,
+        "decodes": 2455,
+        "evictions": 2455,
+        "estimatedBytes": 901944,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.14564199999949778,
+        "p95Ms": 0.17259300000296207,
+        "p99Ms": 0.21886300000187475,
+        "maxMs": 1.587891999999556
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 792,
+        "served": 460,
+        "servedSurvival": 107,
+        "refills": 191,
+        "fullAfterBoss": 73,
+        "survivalEntryEmpty": 0
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 2,
+        "p99": 2,
+        "max": 3,
+        "mean": 0.25
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 0.76
+      },
+      "relaxations": {
+        "admissible:130": 339,
+        "admissible:136": 102,
+        "admissible:135": 112,
+        "admissible:53": 89,
+        "admissible:88": 228,
+        "admissible:21": 105,
+        "admissible:19": 150,
+        "admissible:81": 69,
+        "admissible:70": 182,
+        "admissible:58": 25,
+        "admissible:91": 6,
+        "admissible:57": 6,
+        "admissible:78": 177,
+        "admissible:61": 9,
+        "admissible:48": 83,
+        "admissible:39": 59,
+        "admissible:49": 202,
+        "admissible:68": 75,
+        "admissible:36": 278,
+        "admissible:42": 272,
+        "admissible:18": 97,
+        "admissible:86": 25,
+        "admissible:50": 9,
+        "admissible:55": 5,
+        "admissible:71": 6,
+        "admissible:77": 5,
+        "admissible:22": 6,
+        "admissible:128": 9,
+        "admissible:123": 8,
+        "admissible:122": 7,
+        "recent-shape-preference-relaxed": 2,
+        "admissible:41": 2,
+        "admissible:7": 1,
+        "admissible:11": 1,
+        "admissible:6": 1,
+        "admissible:65": 1,
+        "admissible:20": 1,
+        "admissible:32": 1,
+        "admissible:64": 1,
+        "admissible:38": 7
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 577,
+          "operands": {
+            "n": 577,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.766031195840555
+          },
+          "lengths": {
+            "3": 185,
+            "4": 342,
+            "5": 50,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 27,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 577,
+            "median": 8,
+            "p95": 51,
+            "p99": 88,
+            "max": 88,
+            "mean": 19.908145580589256
+          },
+          "rawPool": {
+            "n": 577,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 131.8058925476603
+          },
+          "selectedPool": {
+            "n": 577,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.868284228769497
+          },
+          "seconds": {
+            "n": 577,
+            "median": 95,
+            "p95": 113,
+            "p99": 120,
+            "max": 125,
+            "mean": 101.2842287694974
+          },
+          "provenance": {
+            "boss": 229,
+            "build": 24
+          },
+          "families": {
+            "fenêtre compatible": 577
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 568,
+          "operands": {
+            "n": 568,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.508802816901408
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 279,
+            "6": 289,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 22,
+          "witnessForms": 53,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 568,
+            "median": 18,
+            "p95": 64,
+            "p99": 106,
+            "max": 106,
+            "mean": 24.369718309859156
+          },
+          "rawPool": {
+            "n": 568,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 54.105633802816904
+          },
+          "selectedPool": {
+            "n": 568,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.007042253521126
+          },
+          "seconds": {
+            "n": 568,
+            "median": 105,
+            "p95": 123,
+            "p99": 130,
+            "max": 138,
+            "mean": 110.4894366197183
+          },
+          "provenance": {
+            "encounter": 1933,
+            "boss": 349,
+            "build": 153
+          },
+          "families": {
+            "structure": 339,
+            "occurrences combinées": 229
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 579,
+          "operands": {
+            "n": 579,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.307426597582038
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 53,
+            "6": 295,
+            "7": 231,
+            "8": 0
+          },
+          "shapes": 47,
+          "witnessForms": 104,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 579,
+            "median": 26,
+            "p95": 186,
+            "p99": 492,
+            "max": 492,
+            "mean": 57.80829015544042
+          },
+          "rawPool": {
+            "n": 579,
+            "median": 70,
+            "p95": 86,
+            "p99": 91,
+            "max": 91,
+            "mean": 62.29879101899827
+          },
+          "selectedPool": {
+            "n": 579,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.44041450777202
+          },
+          "seconds": {
+            "n": 579,
+            "median": 115,
+            "p95": 133,
+            "p99": 142,
+            "max": 152,
+            "mean": 118.57392055267701
+          },
+          "provenance": {
+            "encounter": 1938,
+            "build": 227,
+            "boss": 554
+          },
+          "families": {
+            "structure": 187,
+            "occurrences combinées": 201,
+            "comparaison": 191
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 245,
+          "operands": {
+            "n": 245,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.853061224489796
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 93,
+            "7": 95,
+            "8": 57
+          },
+          "shapes": 35,
+          "witnessForms": 52,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 245,
+            "median": 44,
+            "p95": 420,
+            "p99": 817,
+            "max": 817,
+            "mean": 115.6734693877551
+          },
+          "rawPool": {
+            "n": 245,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 72.07755102040817
+          },
+          "selectedPool": {
+            "n": 245,
+            "median": 13,
+            "p95": 15,
+            "p99": 15,
+            "max": 16,
+            "mean": 12.853061224489796
+          },
+          "seconds": {
+            "n": 245,
+            "median": 133,
+            "p95": 143,
+            "p99": 143,
+            "max": 147,
+            "mean": 134.8530612244898
+          },
+          "provenance": {
+            "encounter": 813,
+            "build": 81
+          },
+          "families": {
+            "structure": 86,
+            "occurrences combinées": 78,
+            "comparaison": 81
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 352,
+          "operands": {
+            "n": 352,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.349431818181818
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 229,
+            "8": 123
+          },
+          "shapes": 28,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 352,
+            "median": 61,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 171.5028409090909
+          },
+          "rawPool": {
+            "n": 352,
+            "median": 42,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 42.39204545454545
+          },
+          "selectedPool": {
+            "n": 352,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.886363636363637
+          },
+          "seconds": {
+            "n": 352,
+            "median": 125,
+            "p95": 137,
+            "p99": 137,
+            "max": 141,
+            "mean": 126.13068181818181
+          },
+          "provenance": {
+            "encounter": 1174,
+            "build": 122
+          },
+          "families": {
+            "structure": 122,
+            "occurrences combinées": 118,
+            "comparaison": 112
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 440,
+          "operands": {
+            "n": 440,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.388636363636364
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 269,
+            "8": 171
+          },
+          "shapes": 27,
+          "witnessForms": 50,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 440,
+            "median": 53,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 171.9318181818182
+          },
+          "rawPool": {
+            "n": 440,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 32.58181818181818
+          },
+          "selectedPool": {
+            "n": 440,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 11.797727272727272
+          },
+          "seconds": {
+            "n": 440,
+            "median": 109,
+            "p95": 121,
+            "p99": 125,
+            "max": 129,
+            "mean": 108.02272727272727
+          },
+          "provenance": {
+            "encounter": 1346,
+            "build": 142
+          },
+          "families": {
+            "occurrences combinées": 160,
+            "comparaison": 146,
+            "cycle": 134
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "C",
+        "profile": "r4.7",
+        "recharge": true,
+        "progressive": false
+      },
+      "policy": "temeraire",
+      "elapsedMs": 234.60895700000037,
+      "summary": {
+        "officialVictories": 17,
+        "blocked": 0,
+        "meanScore": 2739.81,
+        "bestScore": 17514,
+        "maxProgress": 35,
+        "meanProgress": 9.79,
+        "bossVictories": [
+          78,
+          37,
+          17
+        ],
+        "endings": {
+          "incorrect-terminal-answer": 47,
+          "timeout": 53
+        },
+        "chosenCards": {
+          "T1": 60,
+          "D2": 26,
+          "E2": 42,
+          "T3": 26,
+          "E1": 80,
+          "E3": 7,
+          "T4": 28,
+          "D4": 5,
+          "D3": 12,
+          "D1": 13
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 1255,
+        "decodes": 1078,
+        "evictions": 1078,
+        "estimatedBytes": 861092,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.07740099999864469,
+        "p95Ms": 0.10022200000094017,
+        "p99Ms": 0.1332220000003872,
+        "maxMs": 1.2410979999986012
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 105,
+        "served": 100,
+        "servedSurvival": 5,
+        "refills": 45,
+        "fullAfterBoss": 87,
+        "survivalEntryEmpty": 0
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 3,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 2.38
+      },
+      "relaxations": {
+        "admissible:130": 359,
+        "admissible:136": 94,
+        "admissible:135": 93,
+        "admissible:7": 20,
+        "admissible:11": 18,
+        "admissible:6": 18,
+        "admissible:88": 125,
+        "admissible:19": 50,
+        "admissible:65": 12,
+        "admissible:70": 52,
+        "admissible:34": 2,
+        "admissible:78": 43,
+        "admissible:22": 6,
+        "admissible:53": 59,
+        "admissible:21": 49,
+        "admissible:81": 21,
+        "admissible:48": 18,
+        "admissible:39": 15,
+        "admissible:49": 33,
+        "admissible:58": 16,
+        "admissible:91": 1,
+        "admissible:20": 6,
+        "admissible:32": 4,
+        "admissible:64": 3,
+        "admissible:36": 31,
+        "admissible:38": 9,
+        "admissible:128": 11,
+        "admissible:123": 12,
+        "admissible:68": 8,
+        "admissible:42": 18,
+        "admissible:18": 8,
+        "admissible:12": 11,
+        "comparaison:pool-0": 4,
+        "alternance:pool-3": 2,
+        "admissible:13": 2,
+        "admissible:4": 3,
+        "admissible:5": 13,
+        "admissible:122": 7,
+        "admissible:86": 3,
+        "recent-shape-preference-relaxed": 1,
+        "admissible:50": 2
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 576,
+          "operands": {
+            "n": 576,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.828125
+          },
+          "lengths": {
+            "3": 166,
+            "4": 343,
+            "5": 67,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 29,
+          "witnessForms": 49,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 576,
+            "median": 10,
+            "p95": 65,
+            "p99": 88,
+            "max": 88,
+            "mean": 21.76388888888889
+          },
+          "rawPool": {
+            "n": 576,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 131.50520833333334
+          },
+          "selectedPool": {
+            "n": 576,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.928819444444445
+          },
+          "seconds": {
+            "n": 576,
+            "median": 95,
+            "p95": 113,
+            "p99": 117,
+            "max": 125,
+            "mean": 97.53125000000006
+          },
+          "provenance": {
+            "boss": 206,
+            "build": 30
+          },
+          "families": {
+            "fenêtre compatible": 576
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 353,
+          "operands": {
+            "n": 353,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.538243626062323
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 163,
+            "6": 190,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 26,
+          "witnessForms": 64,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 353,
+            "median": 18,
+            "p95": 98,
+            "p99": 178,
+            "max": 202,
+            "mean": 27.26345609065156
+          },
+          "rawPool": {
+            "n": 353,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 51.093484419263454
+          },
+          "selectedPool": {
+            "n": 353,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 11.34844192634561
+          },
+          "seconds": {
+            "n": 353,
+            "median": 105,
+            "p95": 115,
+            "p99": 127,
+            "max": 127,
+            "mean": 105.79546742209632
+          },
+          "provenance": {
+            "build": 158,
+            "encounter": 1202,
+            "boss": 163
+          },
+          "families": {
+            "structure": 210,
+            "occurrences combinées": 143
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 189,
+          "operands": {
+            "n": 189,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.285714285714286
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 24,
+            "6": 87,
+            "7": 78,
+            "8": 0
+          },
+          "shapes": 44,
+          "witnessForms": 84,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 189,
+            "median": 27,
+            "p95": 192,
+            "p99": 489,
+            "max": 492,
+            "mean": 62.01587301587302
+          },
+          "rawPool": {
+            "n": 189,
+            "median": 65,
+            "p95": 81,
+            "p99": 86,
+            "max": 91,
+            "mean": 56.24338624338624
+          },
+          "selectedPool": {
+            "n": 189,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.756613756613756
+          },
+          "seconds": {
+            "n": 189,
+            "median": 115,
+            "p95": 125,
+            "p99": 133,
+            "max": 133,
+            "mean": 114.76931216931217
+          },
+          "provenance": {
+            "build": 98,
+            "encounter": 626,
+            "boss": 158
+          },
+          "families": {
+            "structure": 63,
+            "occurrences combinées": 69,
+            "comparaison": 53,
+            "fenêtre compatible": 2,
+            "alternance": 2
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 50,
+          "operands": {
+            "n": 50,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.8
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 19,
+            "7": 22,
+            "8": 9
+          },
+          "shapes": 29,
+          "witnessForms": 40,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 50,
+            "median": 30,
+            "p95": 492,
+            "p99": 817,
+            "max": 817,
+            "mean": 93
+          },
+          "rawPool": {
+            "n": 50,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 66.92
+          },
+          "selectedPool": {
+            "n": 50,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.06
+          },
+          "seconds": {
+            "n": 50,
+            "median": 133,
+            "p95": 135,
+            "p99": 143,
+            "max": 143,
+            "mean": 133.6
+          },
+          "provenance": {
+            "encounter": 165,
+            "build": 26
+          },
+          "families": {
+            "structure": 21,
+            "occurrences combinées": 15,
+            "comparaison": 14
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 53,
+          "operands": {
+            "n": 53,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.264150943396227
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 39,
+            "8": 14
+          },
+          "shapes": 27,
+          "witnessForms": 39,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 53,
+            "median": 47,
+            "p95": 411,
+            "p99": 1013,
+            "max": 1013,
+            "mean": 105.30188679245283
+          },
+          "rawPool": {
+            "n": 53,
+            "median": 38,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 39.528301886792455
+          },
+          "selectedPool": {
+            "n": 53,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.471698113207546
+          },
+          "seconds": {
+            "n": 53,
+            "median": 125,
+            "p95": 129,
+            "p99": 129,
+            "max": 129,
+            "mean": 124.50943396226415
+          },
+          "provenance": {
+            "build": 27,
+            "encounter": 177
+          },
+          "families": {
+            "structure": 19,
+            "occurrences combinées": 18,
+            "comparaison": 16
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 34,
+          "operands": {
+            "n": 34,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.411764705882353
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 20,
+            "8": 14
+          },
+          "shapes": 19,
+          "witnessForms": 28,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 34,
+            "median": 47,
+            "p95": 1013,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 192.26470588235293
+          },
+          "rawPool": {
+            "n": 34,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 29.705882352941178
+          },
+          "selectedPool": {
+            "n": 34,
+            "median": 13,
+            "p95": 14,
+            "p99": 15,
+            "max": 15,
+            "mean": 11.147058823529411
+          },
+          "seconds": {
+            "n": 34,
+            "median": 113,
+            "p95": 117,
+            "p99": 117,
+            "max": 117,
+            "mean": 111.05882352941177
+          },
+          "provenance": {
+            "encounter": 107,
+            "build": 20
+          },
+          "families": {
+            "occurrences combinées": 13,
+            "comparaison": 13,
+            "cycle": 8
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "D",
+        "profile": "r4.7",
+        "recharge": true,
+        "progressive": true
+      },
+      "policy": "prudent",
+      "elapsedMs": 637.1948679999987,
+      "summary": {
+        "officialVictories": 92,
+        "blocked": 0,
+        "meanScore": 12904.32,
+        "bestScore": 21415,
+        "maxProgress": 40,
+        "meanProgress": 32.26,
+        "bossVictories": [
+          99,
+          96,
+          92
+        ],
+        "endings": {
+          "timeout": 35,
+          "simulation-survival-limit": 42,
+          "incorrect-terminal-answer": 23
+        },
+        "chosenCards": {
+          "T2": 85,
+          "T5": 111,
+          "T4": 150,
+          "D1": 15,
+          "E2": 41,
+          "T3": 17,
+          "E3": 49,
+          "D4": 13,
+          "D3": 7,
+          "D2": 1
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 3530,
+        "decodes": 3284,
+        "evictions": 3284,
+        "estimatedBytes": 857536,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.08585199999652104,
+        "p95Ms": 0.129281000001356,
+        "p99Ms": 0.16429199999765842,
+        "maxMs": 0.17488200000298093
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 2094,
+        "served": 628,
+        "servedSurvival": 111,
+        "refills": 272,
+        "fullAfterBoss": 15,
+        "survivalEntryEmpty": 0
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 0.71
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "p99": 2,
+        "max": 2,
+        "mean": 0.06
+      },
+      "relaxations": {
+        "admissible:130": 326,
+        "admissible:136": 108,
+        "admissible:135": 101,
+        "admissible:53": 102,
+        "admissible:88": 222,
+        "admissible:21": 110,
+        "admissible:19": 122,
+        "admissible:81": 85,
+        "admissible:70": 200,
+        "admissible:48": 93,
+        "admissible:78": 204,
+        "admissible:39": 88,
+        "admissible:49": 284,
+        "admissible:68": 92,
+        "admissible:36": 530,
+        "admissible:42": 505,
+        "admissible:18": 285,
+        "admissible:58": 8,
+        "admissible:91": 3,
+        "admissible:57": 3,
+        "admissible:61": 4,
+        "admissible:55": 4,
+        "admissible:71": 3,
+        "admissible:77": 2,
+        "admissible:22": 7,
+        "admissible:86": 10,
+        "admissible:50": 6,
+        "admissible:128": 3,
+        "admissible:123": 3,
+        "admissible:122": 3,
+        "admissible:41": 4,
+        "admissible:65": 1,
+        "admissible:20": 1,
+        "admissible:32": 1,
+        "admissible:64": 1,
+        "admissible:38": 6
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 544,
+          "operands": {
+            "n": 544,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.761029411764706
+          },
+          "lengths": {
+            "3": 176,
+            "4": 322,
+            "5": 46,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 26,
+          "witnessForms": 42,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 544,
+            "median": 8,
+            "p95": 65,
+            "p99": 88,
+            "max": 88,
+            "mean": 20.516544117647058
+          },
+          "rawPool": {
+            "n": 544,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 132.02573529411765
+          },
+          "selectedPool": {
+            "n": 544,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.966911764705882
+          },
+          "seconds": {
+            "n": 544,
+            "median": 95,
+            "p95": 120,
+            "p99": 120,
+            "max": 125,
+            "mean": 101.51470588235294
+          },
+          "provenance": {
+            "boss": 215,
+            "build": 9
+          },
+          "families": {
+            "fenêtre compatible": 544
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 544,
+          "operands": {
+            "n": 544,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.520220588235294
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 261,
+            "6": 283,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 20,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 544,
+            "median": 18,
+            "p95": 101,
+            "p99": 106,
+            "max": 106,
+            "mean": 26.022058823529413
+          },
+          "rawPool": {
+            "n": 544,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 54.5110294117647
+          },
+          "selectedPool": {
+            "n": 544,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.251838235294118
+          },
+          "seconds": {
+            "n": 544,
+            "median": 115,
+            "p95": 123,
+            "p99": 130,
+            "max": 138,
+            "mean": 110.79779411764706
+          },
+          "provenance": {
+            "encounter": 1854,
+            "boss": 310,
+            "build": 67
+          },
+          "families": {
+            "structure": 322,
+            "occurrences combinées": 222
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 623,
+          "operands": {
+            "n": 623,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.373996789727127
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 53,
+            "6": 284,
+            "7": 286,
+            "8": 0
+          },
+          "shapes": 42,
+          "witnessForms": 93,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 623,
+            "median": 27,
+            "p95": 409,
+            "p99": 492,
+            "max": 492,
+            "mean": 63.49117174959871
+          },
+          "rawPool": {
+            "n": 623,
+            "median": 61,
+            "p95": 81,
+            "p99": 86,
+            "max": 91,
+            "mean": 60.94863563402889
+          },
+          "selectedPool": {
+            "n": 623,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.308186195826645
+          },
+          "seconds": {
+            "n": 623,
+            "median": 115,
+            "p95": 135,
+            "p99": 142,
+            "max": 148,
+            "mean": 118.29309791332261
+          },
+          "provenance": {
+            "encounter": 2080,
+            "boss": 630,
+            "build": 101
+          },
+          "families": {
+            "structure": 203,
+            "occurrences combinées": 211,
+            "comparaison": 209
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 291,
+          "operands": {
+            "n": 291,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.804123711340206
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 123,
+            "7": 102,
+            "8": 66
+          },
+          "shapes": 33,
+          "witnessForms": 50,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 291,
+            "median": 36,
+            "p95": 492,
+            "p99": 817,
+            "max": 817,
+            "mean": 110.65979381443299
+          },
+          "rawPool": {
+            "n": 291,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 72.12714776632302
+          },
+          "selectedPool": {
+            "n": 291,
+            "median": 13,
+            "p95": 15,
+            "p99": 15,
+            "max": 15,
+            "mean": 12.828178694158076
+          },
+          "seconds": {
+            "n": 291,
+            "median": 133,
+            "p95": 141,
+            "p99": 143,
+            "max": 143,
+            "mean": 133.92096219931273
+          },
+          "provenance": {
+            "encounter": 972,
+            "build": 36
+          },
+          "families": {
+            "structure": 97,
+            "occurrences combinées": 99,
+            "comparaison": 95
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 555,
+          "operands": {
+            "n": 555,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.385585585585585
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 341,
+            "8": 214
+          },
+          "shapes": 28,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 555,
+            "median": 61,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 177.1927927927928
+          },
+          "rawPool": {
+            "n": 555,
+            "median": 42,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 42.26486486486486
+          },
+          "selectedPool": {
+            "n": 555,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.94954954954955
+          },
+          "seconds": {
+            "n": 555,
+            "median": 125,
+            "p95": 133,
+            "p99": 137,
+            "max": 137,
+            "mean": 125.0072072072072
+          },
+          "provenance": {
+            "encounter": 1855,
+            "build": 61
+          },
+          "families": {
+            "structure": 185,
+            "occurrences combinées": 190,
+            "comparaison": 180
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 973,
+          "operands": {
+            "n": 973,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.439876670092498
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 545,
+            "8": 428
+          },
+          "shapes": 27,
+          "witnessForms": 51,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 973,
+            "median": 47,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 174.9496402877698
+          },
+          "rawPool": {
+            "n": 973,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 32.281603288797534
+          },
+          "selectedPool": {
+            "n": 973,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 11.745118191161357
+          },
+          "seconds": {
+            "n": 973,
+            "median": 107,
+            "p95": 117,
+            "p99": 125,
+            "max": 125,
+            "mean": 106.44090441932168
+          },
+          "provenance": {
+            "encounter": 2949,
+            "build": 92
+          },
+          "families": {
+            "occurrences combinées": 340,
+            "comparaison": 323,
+            "cycle": 310
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "D",
+        "profile": "r4.7",
+        "recharge": true,
+        "progressive": true
+      },
+      "policy": "equilibre",
+      "elapsedMs": 605.7070899999999,
+      "summary": {
+        "officialVictories": 76,
+        "blocked": 0,
+        "meanScore": 9905.86,
+        "bestScore": 21835,
+        "maxProgress": 40,
+        "meanProgress": 23.71,
+        "bossVictories": [
+          97,
+          91,
+          76
+        ],
+        "endings": {
+          "incorrect-terminal-answer": 44,
+          "timeout": 40,
+          "simulation-survival-limit": 16
+        },
+        "chosenCards": {
+          "T2": 73,
+          "E2": 56,
+          "D4": 21,
+          "T4": 144,
+          "D1": 40,
+          "D3": 49,
+          "T5": 53,
+          "T3": 24,
+          "E3": 8,
+          "D2": 1
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 2761,
+        "decodes": 2455,
+        "evictions": 2455,
+        "estimatedBytes": 901944,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.08949099999881582,
+        "p95Ms": 0.1442719999977271,
+        "p99Ms": 0.19443299999693409,
+        "maxMs": 0.23555299999861745
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 792,
+        "served": 460,
+        "servedSurvival": 107,
+        "refills": 191,
+        "fullAfterBoss": 73,
+        "survivalEntryEmpty": 0
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 2,
+        "p99": 2,
+        "max": 3,
+        "mean": 0.25
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 0.76
+      },
+      "relaxations": {
+        "admissible:130": 339,
+        "admissible:136": 102,
+        "admissible:135": 112,
+        "admissible:53": 89,
+        "admissible:88": 228,
+        "admissible:21": 105,
+        "admissible:19": 150,
+        "admissible:81": 69,
+        "admissible:70": 182,
+        "admissible:58": 25,
+        "admissible:91": 6,
+        "admissible:57": 6,
+        "admissible:78": 177,
+        "admissible:61": 9,
+        "admissible:48": 83,
+        "admissible:39": 59,
+        "admissible:49": 202,
+        "admissible:68": 75,
+        "admissible:36": 278,
+        "admissible:42": 272,
+        "admissible:18": 97,
+        "admissible:86": 25,
+        "admissible:50": 9,
+        "admissible:55": 5,
+        "admissible:71": 6,
+        "admissible:77": 5,
+        "admissible:22": 6,
+        "admissible:128": 9,
+        "admissible:123": 8,
+        "admissible:122": 7,
+        "recent-shape-preference-relaxed": 2,
+        "admissible:41": 2,
+        "admissible:7": 1,
+        "admissible:11": 1,
+        "admissible:6": 1,
+        "admissible:65": 1,
+        "admissible:20": 1,
+        "admissible:32": 1,
+        "admissible:64": 1,
+        "admissible:38": 7
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 577,
+          "operands": {
+            "n": 577,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.766031195840555
+          },
+          "lengths": {
+            "3": 185,
+            "4": 342,
+            "5": 50,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 27,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 577,
+            "median": 8,
+            "p95": 51,
+            "p99": 88,
+            "max": 88,
+            "mean": 19.908145580589256
+          },
+          "rawPool": {
+            "n": 577,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 131.8058925476603
+          },
+          "selectedPool": {
+            "n": 577,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.868284228769497
+          },
+          "seconds": {
+            "n": 577,
+            "median": 95,
+            "p95": 113,
+            "p99": 120,
+            "max": 125,
+            "mean": 101.2842287694974
+          },
+          "provenance": {
+            "boss": 229,
+            "build": 24
+          },
+          "families": {
+            "fenêtre compatible": 577
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 568,
+          "operands": {
+            "n": 568,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.508802816901408
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 279,
+            "6": 289,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 22,
+          "witnessForms": 53,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 568,
+            "median": 18,
+            "p95": 64,
+            "p99": 106,
+            "max": 106,
+            "mean": 24.369718309859156
+          },
+          "rawPool": {
+            "n": 568,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 54.105633802816904
+          },
+          "selectedPool": {
+            "n": 568,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.007042253521126
+          },
+          "seconds": {
+            "n": 568,
+            "median": 105,
+            "p95": 123,
+            "p99": 130,
+            "max": 138,
+            "mean": 110.4894366197183
+          },
+          "provenance": {
+            "encounter": 1933,
+            "boss": 349,
+            "build": 153
+          },
+          "families": {
+            "structure": 339,
+            "occurrences combinées": 229
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 579,
+          "operands": {
+            "n": 579,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.307426597582038
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 53,
+            "6": 295,
+            "7": 231,
+            "8": 0
+          },
+          "shapes": 47,
+          "witnessForms": 104,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 579,
+            "median": 26,
+            "p95": 186,
+            "p99": 492,
+            "max": 492,
+            "mean": 57.80829015544042
+          },
+          "rawPool": {
+            "n": 579,
+            "median": 70,
+            "p95": 86,
+            "p99": 91,
+            "max": 91,
+            "mean": 62.29879101899827
+          },
+          "selectedPool": {
+            "n": 579,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.44041450777202
+          },
+          "seconds": {
+            "n": 579,
+            "median": 115,
+            "p95": 133,
+            "p99": 142,
+            "max": 152,
+            "mean": 118.57392055267701
+          },
+          "provenance": {
+            "encounter": 1938,
+            "build": 227,
+            "boss": 554
+          },
+          "families": {
+            "structure": 187,
+            "occurrences combinées": 201,
+            "comparaison": 191
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 245,
+          "operands": {
+            "n": 245,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.853061224489796
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 93,
+            "7": 95,
+            "8": 57
+          },
+          "shapes": 35,
+          "witnessForms": 52,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 245,
+            "median": 44,
+            "p95": 420,
+            "p99": 817,
+            "max": 817,
+            "mean": 115.6734693877551
+          },
+          "rawPool": {
+            "n": 245,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 72.07755102040817
+          },
+          "selectedPool": {
+            "n": 245,
+            "median": 13,
+            "p95": 15,
+            "p99": 15,
+            "max": 16,
+            "mean": 12.853061224489796
+          },
+          "seconds": {
+            "n": 245,
+            "median": 133,
+            "p95": 143,
+            "p99": 143,
+            "max": 147,
+            "mean": 134.8530612244898
+          },
+          "provenance": {
+            "encounter": 813,
+            "build": 81
+          },
+          "families": {
+            "structure": 86,
+            "occurrences combinées": 78,
+            "comparaison": 81
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 352,
+          "operands": {
+            "n": 352,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.349431818181818
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 229,
+            "8": 123
+          },
+          "shapes": 28,
+          "witnessForms": 48,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 352,
+            "median": 61,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 171.5028409090909
+          },
+          "rawPool": {
+            "n": 352,
+            "median": 42,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 42.39204545454545
+          },
+          "selectedPool": {
+            "n": 352,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.886363636363637
+          },
+          "seconds": {
+            "n": 352,
+            "median": 125,
+            "p95": 137,
+            "p99": 137,
+            "max": 141,
+            "mean": 126.13068181818181
+          },
+          "provenance": {
+            "encounter": 1174,
+            "build": 122
+          },
+          "families": {
+            "structure": 122,
+            "occurrences combinées": 118,
+            "comparaison": 112
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 440,
+          "operands": {
+            "n": 440,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.388636363636364
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 269,
+            "8": 171
+          },
+          "shapes": 27,
+          "witnessForms": 50,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 440,
+            "median": 53,
+            "p95": 817,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 171.9318181818182
+          },
+          "rawPool": {
+            "n": 440,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 32.58181818181818
+          },
+          "selectedPool": {
+            "n": 440,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 11.797727272727272
+          },
+          "seconds": {
+            "n": 440,
+            "median": 109,
+            "p95": 121,
+            "p99": 125,
+            "max": 129,
+            "mean": 108.02272727272727
+          },
+          "provenance": {
+            "encounter": 1346,
+            "build": 142
+          },
+          "families": {
+            "occurrences combinées": 160,
+            "comparaison": 146,
+            "cycle": 134
+          }
+        }
+      ]
+    },
+    {
+      "variant": {
+        "id": "D",
+        "profile": "r4.7",
+        "recharge": true,
+        "progressive": true
+      },
+      "policy": "temeraire",
+      "elapsedMs": 270.369705000001,
+      "summary": {
+        "officialVictories": 17,
+        "blocked": 0,
+        "meanScore": 2739.81,
+        "bestScore": 17514,
+        "maxProgress": 35,
+        "meanProgress": 9.79,
+        "bossVictories": [
+          78,
+          37,
+          17
+        ],
+        "endings": {
+          "incorrect-terminal-answer": 47,
+          "timeout": 53
+        },
+        "chosenCards": {
+          "T1": 60,
+          "D2": 26,
+          "E2": 42,
+          "T3": 26,
+          "E1": 80,
+          "E3": 7,
+          "T4": 28,
+          "D4": 5,
+          "D3": 12,
+          "D1": 13
+        },
+        "warnings": 0
+      },
+      "generation": {
+        "searches": 0,
+        "cacheHits": 0,
+        "states": 0,
+        "maximumSearchStates": 0
+      },
+      "runtime": {
+        "engine": "r4.7a-exact/catalogue-1",
+        "selections": 1255,
+        "decodes": 1078,
+        "evictions": 1078,
+        "estimatedBytes": 861092,
+        "peakEstimatedBytes": 901944,
+        "limitBytes": 1600000,
+        "samples": 256,
+        "p50Ms": 0.10869200000161072,
+        "p95Ms": 0.16865299999699346,
+        "p99Ms": 0.18088299999726587,
+        "maxMs": 0.18811300000015763
+      },
+      "refusals": 0,
+      "hints": {
+        "requested": 105,
+        "served": 100,
+        "servedSurvival": 5,
+        "refills": 45,
+        "fullAfterBoss": 87,
+        "survivalEntryEmpty": 0
+      },
+      "lifeStocks": {
+        "n": 100,
+        "median": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "hintStocks": {
+        "n": 100,
+        "median": 3,
+        "p95": 3,
+        "p99": 3,
+        "max": 3,
+        "mean": 2.38
+      },
+      "relaxations": {
+        "admissible:130": 359,
+        "admissible:136": 94,
+        "admissible:135": 93,
+        "admissible:7": 20,
+        "admissible:11": 18,
+        "admissible:6": 18,
+        "admissible:88": 125,
+        "admissible:19": 50,
+        "admissible:65": 12,
+        "admissible:70": 52,
+        "admissible:34": 2,
+        "admissible:78": 43,
+        "admissible:22": 6,
+        "admissible:53": 59,
+        "admissible:21": 49,
+        "admissible:81": 21,
+        "admissible:48": 18,
+        "admissible:39": 15,
+        "admissible:49": 33,
+        "admissible:58": 16,
+        "admissible:91": 1,
+        "admissible:20": 6,
+        "admissible:32": 4,
+        "admissible:64": 3,
+        "admissible:36": 31,
+        "admissible:38": 9,
+        "admissible:128": 11,
+        "admissible:123": 12,
+        "admissible:68": 8,
+        "admissible:42": 18,
+        "admissible:18": 8,
+        "admissible:12": 11,
+        "comparaison:pool-0": 4,
+        "alternance:pool-3": 2,
+        "admissible:13": 2,
+        "admissible:4": 3,
+        "admissible:5": 13,
+        "admissible:122": 7,
+        "admissible:86": 3,
+        "recent-shape-preference-relaxed": 1,
+        "admissible:50": 2
+      },
+      "phases": [
+        {
+          "phase": "acte 1",
+          "attempts": 576,
+          "operands": {
+            "n": 576,
+            "median": 4,
+            "p95": 5,
+            "p99": 5,
+            "max": 5,
+            "mean": 3.828125
+          },
+          "lengths": {
+            "3": 166,
+            "4": 343,
+            "5": 67,
+            "6": 0,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 29,
+          "witnessForms": 49,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 576,
+            "median": 10,
+            "p95": 65,
+            "p99": 88,
+            "max": 88,
+            "mean": 21.76388888888889
+          },
+          "rawPool": {
+            "n": 576,
+            "median": 130,
+            "p95": 136,
+            "p99": 136,
+            "max": 136,
+            "mean": 131.50520833333334
+          },
+          "selectedPool": {
+            "n": 576,
+            "median": 14,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 13.928819444444445
+          },
+          "seconds": {
+            "n": 576,
+            "median": 95,
+            "p95": 113,
+            "p99": 117,
+            "max": 125,
+            "mean": 97.53125000000006
+          },
+          "provenance": {
+            "boss": 206,
+            "build": 30
+          },
+          "families": {
+            "fenêtre compatible": 576
+          }
+        },
+        {
+          "phase": "acte 2",
+          "attempts": 353,
+          "operands": {
+            "n": 353,
+            "median": 6,
+            "p95": 6,
+            "p99": 6,
+            "max": 6,
+            "mean": 5.538243626062323
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 163,
+            "6": 190,
+            "7": 0,
+            "8": 0
+          },
+          "shapes": 26,
+          "witnessForms": 64,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 353,
+            "median": 18,
+            "p95": 98,
+            "p99": 178,
+            "max": 202,
+            "mean": 27.26345609065156
+          },
+          "rawPool": {
+            "n": 353,
+            "median": 53,
+            "p95": 88,
+            "p99": 88,
+            "max": 88,
+            "mean": 51.093484419263454
+          },
+          "selectedPool": {
+            "n": 353,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 11.34844192634561
+          },
+          "seconds": {
+            "n": 353,
+            "median": 105,
+            "p95": 115,
+            "p99": 127,
+            "max": 127,
+            "mean": 105.79546742209632
+          },
+          "provenance": {
+            "build": 158,
+            "encounter": 1202,
+            "boss": 163
+          },
+          "families": {
+            "structure": 210,
+            "occurrences combinées": 143
+          }
+        },
+        {
+          "phase": "acte 3",
+          "attempts": 189,
+          "operands": {
+            "n": 189,
+            "median": 6,
+            "p95": 7,
+            "p99": 7,
+            "max": 7,
+            "mean": 6.285714285714286
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 24,
+            "6": 87,
+            "7": 78,
+            "8": 0
+          },
+          "shapes": 44,
+          "witnessForms": 84,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 189,
+            "median": 27,
+            "p95": 192,
+            "p99": 489,
+            "max": 492,
+            "mean": 62.01587301587302
+          },
+          "rawPool": {
+            "n": 189,
+            "median": 65,
+            "p95": 81,
+            "p99": 86,
+            "max": 91,
+            "mean": 56.24338624338624
+          },
+          "selectedPool": {
+            "n": 189,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.756613756613756
+          },
+          "seconds": {
+            "n": 189,
+            "median": 115,
+            "p95": 125,
+            "p99": 133,
+            "max": 133,
+            "mean": 114.76931216931217
+          },
+          "provenance": {
+            "build": 98,
+            "encounter": 626,
+            "boss": 158
+          },
+          "families": {
+            "structure": 63,
+            "occurrences combinées": 69,
+            "comparaison": 53,
+            "fenêtre compatible": 2,
+            "alternance": 2
+          }
+        },
+        {
+          "phase": "survie 1–3",
+          "attempts": 50,
+          "operands": {
+            "n": 50,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 6.8
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 19,
+            "7": 22,
+            "8": 9
+          },
+          "shapes": 29,
+          "witnessForms": 40,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 50,
+            "median": 30,
+            "p95": 492,
+            "p99": 817,
+            "max": 817,
+            "mean": 93
+          },
+          "rawPool": {
+            "n": 50,
+            "median": 70,
+            "p95": 78,
+            "p99": 78,
+            "max": 78,
+            "mean": 66.92
+          },
+          "selectedPool": {
+            "n": 50,
+            "median": 13,
+            "p95": 15,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.06
+          },
+          "seconds": {
+            "n": 50,
+            "median": 133,
+            "p95": 135,
+            "p99": 143,
+            "max": 143,
+            "mean": 133.6
+          },
+          "provenance": {
+            "encounter": 165,
+            "build": 26
+          },
+          "families": {
+            "structure": 21,
+            "occurrences combinées": 15,
+            "comparaison": 14
+          }
+        },
+        {
+          "phase": "survie 4–9",
+          "attempts": 53,
+          "operands": {
+            "n": 53,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.264150943396227
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 39,
+            "8": 14
+          },
+          "shapes": 27,
+          "witnessForms": 39,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 53,
+            "median": 47,
+            "p95": 411,
+            "p99": 1013,
+            "max": 1013,
+            "mean": 105.30188679245283
+          },
+          "rawPool": {
+            "n": 53,
+            "median": 38,
+            "p95": 49,
+            "p99": 49,
+            "max": 49,
+            "mean": 39.528301886792455
+          },
+          "selectedPool": {
+            "n": 53,
+            "median": 13,
+            "p95": 16,
+            "p99": 16,
+            "max": 16,
+            "mean": 12.471698113207546
+          },
+          "seconds": {
+            "n": 53,
+            "median": 125,
+            "p95": 129,
+            "p99": 129,
+            "max": 129,
+            "mean": 124.50943396226415
+          },
+          "provenance": {
+            "build": 27,
+            "encounter": 177
+          },
+          "families": {
+            "structure": 19,
+            "occurrences combinées": 18,
+            "comparaison": 16
+          }
+        },
+        {
+          "phase": "survie 10+",
+          "attempts": 34,
+          "operands": {
+            "n": 34,
+            "median": 7,
+            "p95": 8,
+            "p99": 8,
+            "max": 8,
+            "mean": 7.411764705882353
+          },
+          "lengths": {
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 20,
+            "8": 14
+          },
+          "shapes": 19,
+          "witnessForms": 28,
+          "targetRepeatsWithin6": 0,
+          "counts": {
+            "n": 34,
+            "median": 47,
+            "p95": 1013,
+            "p99": 1171,
+            "max": 1171,
+            "mean": 192.26470588235293
+          },
+          "rawPool": {
+            "n": 34,
+            "median": 36,
+            "p95": 42,
+            "p99": 42,
+            "max": 42,
+            "mean": 29.705882352941178
+          },
+          "selectedPool": {
+            "n": 34,
+            "median": 13,
+            "p95": 14,
+            "p99": 15,
+            "max": 15,
+            "mean": 11.147058823529411
+          },
+          "seconds": {
+            "n": 34,
+            "median": 113,
+            "p95": 117,
+            "p99": 117,
+            "max": 117,
+            "mean": 111.05882352941177
+          },
+          "provenance": {
+            "encounter": 107,
+            "build": 20
+          },
+          "families": {
+            "occurrences combinées": 13,
+            "comparaison": 13,
+            "cycle": 8
+          }
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "stage": 1,
+      "build": [],
+      "puzzle": {
+        "expression": "3+3+5*5",
+        "operands": 4,
+        "multiplications": 1,
+        "target": 31,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 1,
+        "seconds": 95,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 20,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "fenêtre compatible",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 130,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:130"
+          ]
+        },
+        "r47": {
+          "key": "1n1:0:x:0/31",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [],
+          "optimalSequences": 29,
+          "multiplications": [
+            1,
+            1
+          ]
+        }
+      },
+      "examined": 29,
+      "complete": true,
+      "forms": 4,
+      "shapes": 7,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 1,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3+3+7+7-5",
+        "operands": 5,
+        "multiplications": 0,
+        "target": 15,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 0
+        },
+        "difficulty": 1,
+        "seconds": 95,
+        "minimumStars": 1,
+        "candidateCount": 9,
+        "estimatedCost": 37,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "fenêtre compatible",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 22,
+          "selectedCandidates": 9,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:9"
+          ]
+        },
+        "r47": {
+          "key": "1n1:2:0:1/15",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 0
+              }
+            }
+          ],
+          "optimalSequences": 94,
+          "multiplications": [
+            0,
+            0
+          ]
+        }
+      },
+      "examined": 48,
+      "complete": false,
+      "forms": 3,
+      "shapes": 4,
+      "additiveOptimum": true,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 5,
+      "build": [],
+      "puzzle": {
+        "expression": "3*3+5*7+7-3",
+        "operands": 6,
+        "multiplications": 2,
+        "target": 48,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 2,
+        "seconds": 105,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 42,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 53,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:53"
+          ]
+        },
+        "r47": {
+          "key": "2n0:0:x:0/48",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 22,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 22,
+      "complete": true,
+      "forms": 9,
+      "shapes": 2,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 5,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3+7-5+7-3",
+        "operands": 5,
+        "multiplications": 0,
+        "target": 9,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 0
+        },
+        "difficulty": 2,
+        "seconds": 105,
+        "minimumStars": 1,
+        "candidateCount": 5,
+        "estimatedCost": 49,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 5,
+          "selectedCandidates": 5,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:5"
+          ]
+        },
+        "r47": {
+          "key": "2n0:2:0:1/9",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 0
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 5,
+          "multiplications": [
+            0,
+            0
+          ]
+        }
+      },
+      "examined": 5,
+      "complete": true,
+      "forms": 4,
+      "shapes": 1,
+      "additiveOptimum": true,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 7,
+      "build": [],
+      "puzzle": {
+        "expression": "3*5+7*7+5-3",
+        "operands": 6,
+        "multiplications": 2,
+        "target": 66,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 2,
+        "seconds": 105,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 42,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 21,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:21"
+          ]
+        },
+        "r47": {
+          "key": "2n2:0:x:0/66",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 8,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 8,
+      "complete": true,
+      "forms": 5,
+      "shapes": 2,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 7,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3+3+7+7-3",
+        "operands": 5,
+        "multiplications": 0,
+        "target": 17,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 0
+        },
+        "difficulty": 2,
+        "seconds": 105,
+        "minimumStars": 1,
+        "candidateCount": 14,
+        "estimatedCost": 37,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "fenêtre compatible",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 15,
+          "selectedCandidates": 14,
+          "progressionFallback": true,
+          "notes": [
+            "admissible:14",
+            "structure:pool-2",
+            "alternance:pool-2"
+          ]
+        },
+        "r47": {
+          "key": "2n2:2:0:1/17",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 0
+              }
+            }
+          ],
+          "optimalSequences": 112,
+          "multiplications": [
+            0,
+            0
+          ]
+        }
+      },
+      "examined": 48,
+      "complete": false,
+      "forms": 4,
+      "shapes": 4,
+      "additiveOptimum": true,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 10,
+      "build": [],
+      "puzzle": {
+        "expression": "3*3+5*7+7-3",
+        "operands": 6,
+        "multiplications": 2,
+        "target": 48,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 3,
+        "seconds": 115,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 42,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 81,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:81"
+          ]
+        },
+        "r47": {
+          "key": "3n0:0:x:0/48",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 22,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 22,
+      "complete": true,
+      "forms": 9,
+      "shapes": 2,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 10,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3+5*7-3+7-3",
+        "operands": 6,
+        "multiplications": 1,
+        "target": 39,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 1
+        },
+        "difficulty": 3,
+        "seconds": 115,
+        "minimumStars": 1,
+        "candidateCount": 13,
+        "estimatedCost": 54,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 36,
+          "selectedCandidates": 13,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:13"
+          ]
+        },
+        "r47": {
+          "key": "3n0:2:1:1/39",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 1
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 22,
+          "multiplications": [
+            1,
+            1
+          ]
+        }
+      },
+      "examined": 22,
+      "complete": true,
+      "forms": 4,
+      "shapes": 4,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 15,
+      "build": [],
+      "puzzle": {
+        "expression": "3+7*7-5+7*7-3",
+        "operands": 7,
+        "multiplications": 2,
+        "target": 93,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 4,
+        "seconds": 106.25,
+        "minimumStars": 2,
+        "candidateCount": 16,
+        "estimatedCost": 55,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 49,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:49"
+          ]
+        },
+        "r47": {
+          "key": "3b2:0:x:0/93",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "boss",
+              "rule": {
+                "type": "count",
+                "symbol": 5,
+                "min": 1
+              }
+            },
+            {
+              "source": "boss",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 12,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 12,
+      "complete": true,
+      "forms": 4,
+      "shapes": 5,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 15,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3+5-3+7*7-3",
+        "operands": 6,
+        "multiplications": 1,
+        "target": 51,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 1
+        },
+        "difficulty": 4,
+        "seconds": 106.25,
+        "minimumStars": 2,
+        "candidateCount": 14,
+        "estimatedCost": 62,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 18,
+          "selectedCandidates": 14,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:14"
+          ]
+        },
+        "r47": {
+          "key": "3b2:2:1:1/51",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 1
+              }
+            },
+            {
+              "source": "boss",
+              "rule": {
+                "type": "count",
+                "symbol": 5,
+                "min": 1
+              }
+            },
+            {
+              "source": "boss",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 21,
+          "multiplications": [
+            1,
+            1
+          ]
+        }
+      },
+      "examined": 21,
+      "complete": true,
+      "forms": 6,
+      "shapes": 4,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 16,
+      "build": [],
+      "puzzle": {
+        "expression": "7*7-3+7*7-7",
+        "operands": 6,
+        "multiplications": 2,
+        "target": 88,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 5,
+        "seconds": 135,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 42,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 70,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:70"
+          ]
+        },
+        "r47": {
+          "key": "s00:0:x:0/88",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 1,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 1,
+      "complete": true,
+      "forms": 1,
+      "shapes": 1,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 16,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3+5-3+7*7+7*7-3",
+        "operands": 8,
+        "multiplications": 2,
+        "target": 100,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 2
+        },
+        "difficulty": 5,
+        "seconds": 135,
+        "minimumStars": 1,
+        "candidateCount": 5,
+        "estimatedCost": 64,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "structure",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 39,
+          "selectedCandidates": 5,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:5"
+          ]
+        },
+        "r47": {
+          "key": "s00:2:2:1/100",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 2
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "first-last-digit-equal"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "last-operator",
+                "operator": "-"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-operators"
+              }
+            }
+          ],
+          "optimalSequences": 36,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 36,
+      "complete": true,
+      "forms": 6,
+      "shapes": 7,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 20,
+      "build": [],
+      "puzzle": {
+        "expression": "3+5*3*5+7+3-7",
+        "operands": 7,
+        "multiplications": 2,
+        "target": 81,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 5,
+        "seconds": 127,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 51,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "occurrences combinées",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 36,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:36"
+          ]
+        },
+        "r47": {
+          "key": "s11:0:x:0/81",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-digits"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 2
+              }
+            }
+          ],
+          "optimalSequences": 54,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 48,
+      "complete": false,
+      "forms": 5,
+      "shapes": 34,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 20,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3+5*3*5+7+3-7",
+        "operands": 7,
+        "multiplications": 2,
+        "target": 81,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 2
+        },
+        "difficulty": 5,
+        "seconds": 127,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 63,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "occurrences combinées",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 36,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:36"
+          ]
+        },
+        "r47": {
+          "key": "s11:2:2:1/81",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 2
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-digits"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 2
+              }
+            }
+          ],
+          "optimalSequences": 54,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 48,
+      "complete": false,
+      "forms": 5,
+      "shapes": 34,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 25,
+      "build": [],
+      "puzzle": {
+        "expression": "3+5*3*5+7+3-7",
+        "operands": 7,
+        "multiplications": 2,
+        "target": 81,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 5,
+        "seconds": 117,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 51,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "occurrences combinées",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 36,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:36"
+          ]
+        },
+        "r47": {
+          "key": "s20:0:x:0/81",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-digits"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 2
+              }
+            }
+          ],
+          "optimalSequences": 54,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 48,
+      "complete": false,
+      "forms": 5,
+      "shapes": 34,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 25,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3+5*3*5+7+3-7",
+        "operands": 7,
+        "multiplications": 2,
+        "target": 81,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 2
+        },
+        "difficulty": 5,
+        "seconds": 117,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 63,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "occurrences combinées",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 36,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:36"
+          ]
+        },
+        "r47": {
+          "key": "s20:2:2:1/81",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 2
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-digits"
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 2
+              }
+            }
+          ],
+          "optimalSequences": 54,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 48,
+      "complete": false,
+      "forms": 5,
+      "shapes": 34,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 27,
+      "build": [],
+      "puzzle": {
+        "expression": "5*7-5+7*5-7+3",
+        "operands": 7,
+        "multiplications": 2,
+        "target": 61,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {},
+          "requireSubtraction": false,
+          "maxMultiplications": null
+        },
+        "difficulty": 5,
+        "seconds": 113,
+        "minimumStars": 1,
+        "candidateCount": 16,
+        "estimatedCost": 43,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "cycle",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 18,
+          "selectedCandidates": 16,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:18"
+          ]
+        },
+        "r47": {
+          "key": "s22:0:x:0/61",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "operator-cycle",
+                "pattern": [
+                  "*",
+                  "-",
+                  "+"
+                ]
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-digits"
+              }
+            }
+          ],
+          "optimalSequences": 2,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 2,
+      "complete": true,
+      "forms": 1,
+      "shapes": 1,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    },
+    {
+      "stage": 27,
+      "build": [
+        [
+          "D1",
+          2
+        ],
+        [
+          "D2",
+          2
+        ],
+        [
+          "T3",
+          1
+        ]
+      ],
+      "puzzle": {
+        "expression": "3*5-7+5*7-3+7",
+        "operands": 7,
+        "multiplications": 2,
+        "target": 47,
+        "rules": {
+          "numbers": [
+            3,
+            5,
+            7
+          ],
+          "operations": [
+            "+",
+            "-",
+            "*"
+          ],
+          "minimumOccurrences": {
+            "7": 2
+          },
+          "requireSubtraction": true,
+          "maxMultiplications": 2
+        },
+        "difficulty": 5,
+        "seconds": 113,
+        "minimumStars": 1,
+        "candidateCount": 10,
+        "estimatedCost": 55,
+        "warnings": [],
+        "obligationDiagnostics": [],
+        "variant": "cycle",
+        "generation": {
+          "profile": "r4.7",
+          "rawCandidates": 10,
+          "selectedCandidates": 10,
+          "progressionFallback": false,
+          "notes": [
+            "admissible:10"
+          ]
+        },
+        "r47": {
+          "key": "s22:2:2:1/47",
+          "engine": "r4.7a-exact/catalogue-1",
+          "magnitude": 500,
+          "maxOperands": 8,
+          "constraints": [
+            {
+              "source": "build",
+              "card": "D1",
+              "rule": {
+                "type": "count",
+                "symbol": 7,
+                "min": 2
+              }
+            },
+            {
+              "source": "build",
+              "card": "T3",
+              "rule": {
+                "type": "count",
+                "symbol": "-",
+                "min": 1
+              }
+            },
+            {
+              "source": "build",
+              "card": "D2",
+              "rule": {
+                "type": "count",
+                "symbol": "*",
+                "max": 2
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "operator-cycle",
+                "pattern": [
+                  "*",
+                  "-",
+                  "+"
+                ]
+              }
+            },
+            {
+              "source": "encounter",
+              "rule": {
+                "type": "no-adjacent-equal-digits"
+              }
+            }
+          ],
+          "optimalSequences": 8,
+          "multiplications": [
+            2,
+            2
+          ]
+        }
+      },
+      "examined": 8,
+      "complete": true,
+      "forms": 2,
+      "shapes": 1,
+      "additiveOptimum": false,
+      "twoTermOptimum": false
+    }
+  ],
+  "adversarial": {
+    "encounters": 1000,
+    "lives": 3,
+    "status": "ready",
+    "runtime": {
+      "engine": "r4.7a-exact/catalogue-1",
+      "selections": 1018,
+      "decodes": 1009,
+      "evictions": 1009,
+      "estimatedBytes": 892172,
+      "peakEstimatedBytes": 936580,
+      "limitBytes": 1600000,
+      "samples": 256,
+      "p50Ms": 0.072241000001668,
+      "p95Ms": 0.12319199999910779,
+      "p99Ms": 0.15795199999774923,
+      "maxMs": 0.17807299999913084
+    }
+  },
+  "processRssKiB": 289648
+}

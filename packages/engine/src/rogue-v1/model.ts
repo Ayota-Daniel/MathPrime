@@ -1,4 +1,6 @@
 import type { Op } from '../evaluate';
+import type { OptimalCount } from '../math/solver';
+import type { EncounterConstraint } from './r47/spec';
 
 export type Difficulty = 1 | 2 | 3 | 4 | 5;
 export interface Rules {
@@ -15,6 +17,7 @@ export interface SearchLimits {
   maxStates: number;
 }
 export interface Config {
+  r47?: { engine: string; bossHintRecharge: boolean; progressiveHints: boolean };
   lives: number;
   hints: number;
   ordinaryPerAct: number;
@@ -51,8 +54,17 @@ export interface ObligationDiagnostic {
   reason?: string;
 }
 export interface Puzzle extends Solution {
+  r47?: {
+    key: string;
+    engine: string;
+    magnitude: number;
+    maxOperands: number;
+    constraints: EncounterConstraint[];
+    optimalSequences: OptimalCount;
+    multiplications: [number, number];
+  };
   generation?: {
-    profile: 'r4.2';
+    profile: 'r4.2' | 'r4.7';
     rawCandidates: number;
     selectedCandidates: number;
     progressionFallback: boolean;

@@ -42,6 +42,9 @@ jobs:
       - name: Tester le moteur
         run: npm test
 
+      - name: Vérifier le catalogue Rogue R4.7 et ses secours
+        run: npm run catalogue:r4-7b --workspace=@shortest/engine -- --check --verify-fallback
+
       - name: Vérifier les types du moteur
         run: npm run typecheck --workspace=@shortest/engine
 

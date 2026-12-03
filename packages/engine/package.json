@@ -21,7 +21,7 @@
   },
   "scripts": {
     "build:puzzles": "tsx scripts/build-puzzles.ts",
-    "test": "node --import tsx --input-type=module -e \"await import('./test/characterization.test.ts'); await import('./test/competitive.test.ts'); await import('./test/rogue-v1.test.ts'); await import('./test/rogue-playtest.test.ts'); await import('./test/rogue-persistence.test.ts'); await import('./test/rogue-quality-of-life.test.ts'); await import('./test/rogue-difficulty.test.ts'); await import('./test/sound.test.ts'); await import('./test/math-engine.test.ts'); await import('./test/math-independent-review.test.ts')\"",
+    "test": "node --import tsx --input-type=module -e \"await import('./test/characterization.test.ts'); await import('./test/competitive.test.ts'); await import('./test/rogue-v1.test.ts'); await import('./test/rogue-playtest.test.ts'); await import('./test/rogue-persistence.test.ts'); await import('./test/rogue-quality-of-life.test.ts'); await import('./test/rogue-difficulty.test.ts'); await import('./test/sound.test.ts'); await import('./test/math-engine.test.ts'); await import('./test/math-independent-review.test.ts'); await import('./test/rogue-r47.test.ts')\"",
     "typecheck": "tsc --noEmit && tsc --noEmit -p ../../supabase/tsconfig.json && tsc --noEmit -p tsconfig.playtest.json",
     "compare:rogue-difficulty": "node --import tsx scripts/compare-rogue-difficulty.ts",
     "simulate:rogue-v1": "node --import tsx scripts/simulate-rogue-v1.ts",
@@ -29,6 +29,8 @@
     "benchmark:r4-7a-review": "node --expose-gc --import tsx scripts/r4-7a-review-benchmark.ts",
     "benchmark:r4-7a": "node --expose-gc --import tsx scripts/r4-7a-benchmark.ts",
     "oracle:r4-7a": "node --import tsx scripts/r4-7a-oracle.ts",
+    "simulate:r4-7b": "node --import tsx scripts/simulate-r47-rogue.ts",
+    "catalogue:r4-7b": "node --max-old-space-size=320 --import tsx scripts/build-r47-catalogue.ts",
     "examples:r4-7a": "node --import tsx scripts/r4-7a-examples.ts"
   },
   "dependencies": {

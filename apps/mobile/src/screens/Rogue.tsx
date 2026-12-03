@@ -6,6 +6,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  Share,
   Text,
   View,
   ActivityIndicator,
@@ -132,6 +133,13 @@ export function Rogue({
       },
     });
   }
+  async function shareDiagnostics() {
+    const report = controller.exportRuntimeDiagnostics();
+    if (!report) return;
+    const message = JSON.stringify(report);
+    console.info(`R47_DIAGNOSTICS ${message}`);
+    await Share.share({ message });
+  }
   useEffect(() => {
     setDetails(false);
     if (view.screen !== "playing") Keyboard.dismiss();
@@ -146,7 +154,7 @@ export function Rogue({
       <StatusBar style={inRun ? "light" : "dark"} />
       <View style={s.header}>
         <Text accessibilityRole="header" style={[s.brand, inRun && s.onNight, { flex: 1 }]}>
-          {playing ? "Rogue" : "MathPrime · Rogue"}
+          {view.playtestR47 ? "Rogue · R4.7" : playing ? "Rogue" : "MathPrime · Rogue"}
         </Text>
         {playing && (
           <Button label="Détails" compact onPress={() => setDetails(true)} />
@@ -259,6 +267,9 @@ export function Rogue({
           )}
           {view.screen !== "home" && !playing && (
             <NativeBuild view={view} disabled={disabled} send={send} />
+          )}
+          {view.playtestR47 && inRun && !playing && (
+            <Button label="Partager les mesures R4.7" onPress={() => void shareDiagnostics()} disabled={disabled} />
           )}
           {controller.isActive() && !playing && (
             <Button

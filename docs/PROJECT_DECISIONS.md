@@ -57,6 +57,17 @@ Mise à jour du 3 décembre 2026 pour R4.7A (moteur mathématique, non branché 
 
 [Rapport R4.7A](R4.7A-mathematical-engine-expansion.md) · [Revue indépendante R4.7A-R](R4.7A-independent-review.md)
 
+## Playtest Rogue R4.7B
+
+| Statut | Décision ou constat |
+|---|---|
+| Implémenté en playtest | Contrat `rogue-v1-r4.7-1`, catalogue de preuves construit en amont et stockage isolé. Le mode historique utilise R4.2, et les sauvegardes R3.2 gardent leur solveur et leur contrat. |
+| Paramètres candidats | Courbe d’actes 3–5, 5–6 et 5–7, puis 6–8 et 7–8 en survie. Les alternatives conservent les obligations des cartes et des boss. La difficulté et la diversité restent à évaluer en partie humaine. |
+| Paramètres candidats | Trois indices initiaux et au maximum. Un indice rechargé après chaque boss s’il y a de la place. Aide progressive issue d’un témoin optimal, coût de score historique de 15 %. |
+| Condition de production | Mesurer performances, mémoire, facilité de saisie et utilité de l’aide sur téléphone ARM physique. Garder les records du playtest dans son espace séparé. |
+
+[Rapport et protocole R4.7B](R4.7B-rogue-difficulty-hints.md)
+
 ## Sources et priorité historiques de R4.3
 
 1. Demande R4.3B et dernières précisions de l’utilisateur : référence courante pour ce jalon.

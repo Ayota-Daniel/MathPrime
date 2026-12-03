@@ -1,0 +1,149 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { canonicalConstraints } from '../src/math/constraints';
+import type { Constraint } from '../src/math/constraints';
+import { operatorShape, parseExpression } from '../src/math/grammar';
+import { solve } from '../src/math/solver';
+import type { ExpressionSearch, OptimalCount, SearchSpec } from '../src/math/solver';
+import { DEFAULT_CONFIG } from '../src/rogue-v1/model';
+import type { Phase, Rules } from '../src/rogue-v1/model';
+import type { Catalogue, CataloguePool, CatalogueRow } from '../src/rogue-v1/r47/catalogue-types';
+import {
+  buildObligations, candidateBuild, cataloguePhases, catalogueRules, encounterKey, families, mandatoryBossRules,
+  R47_MAX_CANDIDATES, R47_MAX_CATALOGUE_BYTES, R47_SEARCH,
+} from '../src/rogue-v1/r47/spec';
+
+const output = new URL('../src/rogue-v1/r47/catalogue-data.ts', import.meta.url);
+const budget = { maxStates: 160_000, maxAutomatonStates: 12_000 };
+const summaryLimit = 64;
+const attemptsLimit = 4;
+type Minimum = { operands: number; optimalSequences: OptimalCount };
+const summaries = new Map<string, Map<number, Minimum>>();
+const metrics = { attempts: 0, searches: 0, maximumStates: 0, largestSearchArrays: 0, maximumSearchMs: 0, refusals: {} as Record<string, number> };
+const started = performance.now();
+
+function runSearch(spec: SearchSpec): ExpressionSearch {
+  if (metrics.searches >= 6000 || performance.now() - started > 180_000) throw new Error('catalogue-cumulative-budget');
+  const start = performance.now();
+  // The compiler is a build tool. Deadline polling limits even a small but unusually expensive spec.
+  const search = solve(spec, { ...budget, shouldCancel: () => performance.now() - start > 1000 });
+  metrics.searches++;
+  metrics.maximumStates = Math.max(metrics.maximumStates, search.states);
+  metrics.largestSearchArrays = Math.max(metrics.largestSearchArrays, search.arrayBytes);
+  metrics.maximumSearchMs = Math.max(metrics.maximumSearchMs, performance.now() - start);
+  return search;
+}
+
+function summary(spec: SearchSpec): Map<number, Minimum> | null {
+  const key = `${spec.maxOperands}:${canonicalConstraints(spec.constraints)}`;
+  const cached = summaries.get(key);
+  if (cached) return cached;
+  const search = runSearch(spec);
+  if (search.status !== 'complete') return null;
+  const targets = new Map(search.solvedTargets().map(({ target, operands, optimalSequences }) => [target, { operands, optimalSequences }]));
+  if (summaries.size >= summaryLimit) summaries.delete(summaries.keys().next().value!);
+  summaries.set(key, targets);
+  return targets;
+}
+
+function selectRows(search: ExpressionSearch, candidates: number[]): CatalogueRow[] {
+  const groups = new Map<string, { target: number; witness: string; count: OptimalCount }[]>();
+  for (const target of candidates) {
+    const result = search.outcome(target);
+    if (result.kind !== 'solved') throw new Error('proof-missing');
+    const key = `${result.operands}:${operatorShape(parseExpression(result.witness)!)}`;
+    const group = groups.get(key) ?? [];
+    group.push({ target, witness: result.witness, count: result.optimalSequences });
+    groups.set(key, group);
+  }
+  const rows: CatalogueRow[] = [];
+  for (let batch = 0; rows.length < Math.min(R47_MAX_CANDIDATES, candidates.length); batch++) {
+    for (const group of groups.values()) {
+      const candidate = group[batch];
+      if (!candidate) continue;
+      const { target, witness, count } = candidate;
+      const { multiplications } = search.optimalExtremes(target)!;
+      rows.push([target, witness, count, ...multiplications]);
+      if (rows.length === R47_MAX_CANDIDATES) break;
+    }
+  }
+  return rows;
+}
+
+function compilePool(phase: Phase, rules: Rules, verifyReserve = false): CataloguePool {
+  const mandatory = [...buildObligations(rules).map(({ rule }) => rule), ...mandatoryBossRules(phase)];
+  const rejected: string[] = [];
+  const options = families(phase);
+  const choices = verifyReserve ? options.slice(-1) : options;
+  if (choices.length > attemptsLimit) throw new Error('catalogue-attempt-limit');
+  for (const family of choices) {
+    metrics.attempts++;
+    const fail = (reason: string): void => {
+      rejected.push(`${family.name}:${reason}`);
+      metrics.refusals[reason] = (metrics.refusals[reason] ?? 0) + 1;
+    };
+    const spec = {
+      digits: rules.numbers, operators: rules.operations, constraints: [...mandatory, ...family.experimental],
+      maxOperands: family.maximum, magnitude: R47_SEARCH.magnitude, minTarget: 1, maxTarget: R47_SEARCH.maxTarget,
+    };
+    const baseline = family.experimental.length ? summary({ ...spec, constraints: mandatory }) : null;
+    if (family.experimental.length && !baseline) { fail('impact-non-prouvé'); continue; }
+    const unconstrainedD2 = rules.maxMultiplications === null ? null : summary({
+      ...spec, constraints: spec.constraints.filter((rule: Constraint) => rule !== mandatory.find((r) => r.type === 'count' && r.symbol === '*' && r.max === rules.maxMultiplications)),
+    });
+    if (rules.maxMultiplications !== null && !unconstrainedD2) { fail('budget-D2-non-prouvé'); continue; }
+    const search = runSearch(spec);
+    if (search.status !== 'complete') { fail(search.status); continue; }
+    const inWindow = search.solvedTargets().filter(({ operands }) => operands >= family.minimum);
+    const candidates = inWindow.filter(({ target, operands, optimalSequences }) => {
+      const before = baseline?.get(target);
+      const withoutD2 = unconstrainedD2?.get(target);
+      return (!baseline || (before && (before.operands < operands || BigInt(before.optimalSequences) > BigInt(optimalSequences))))
+        && (!unconstrainedD2 || (withoutD2 && operands - withoutD2.operands <= DEFAULT_CONFIG.maxLengthInflation));
+    });
+    const d2Meaningful = candidates.filter(({ target, operands, optimalSequences }) => {
+      const before = unconstrainedD2?.get(target);
+      return before && (before.operands < operands || BigInt(before.optimalSequences) > BigInt(optimalSequences));
+    });
+    const minimumPool = family.name === 'secours compatible' ? 2 : 4;
+    if (candidates.length < minimumPool) { fail(`pool-${candidates.length}`); continue; }
+    const eligible = d2Meaningful.length >= minimumPool ? d2Meaningful : candidates;
+    return {
+      family: family.name, experimental: family.experimental, rows: selectRows(search, eligible.map(({ target }) => target)),
+      raw: inWindow.length, admissible: eligible.length, states: search.states, rejected,
+    };
+  }
+  throw new Error(`aucun-secours:${encounterKey(phase, rules)}:${rejected.join(',')}`);
+}
+
+const catalogue: Catalogue = {};
+const verifyReserve = process.argv.includes('--verify-fallback');
+let certifiedFallbacks = 0;
+for (const phase of cataloguePhases()) {
+  for (const d1 of [0, 1, 2]) for (const d2 of [0, 1, 2]) for (const t3 of [false, true]) {
+    const rules = catalogueRules(DEFAULT_CONFIG, candidateBuild(d1, d2, t3), phase);
+    const key = encounterKey(phase, rules);
+    if (catalogue[key]) continue;
+    catalogue[key] = compilePool(phase, rules);
+    if (verifyReserve) {
+      compilePool(phase, rules, true);
+      certifiedFallbacks++;
+    }
+  }
+}
+const shards: Record<string, Catalogue> = {};
+for (const [key, pool] of Object.entries(catalogue)) {
+  const phase = key.split(':')[0];
+  (shards[phase] ??= {})[key] = pool;
+}
+const payload = Object.fromEntries(Object.entries(shards).map(([key, shard]) => [key, JSON.stringify(shard)]));
+const bytes = Object.values(payload).reduce((sum, shard) => sum + Buffer.byteLength(shard), 0);
+if (bytes > R47_MAX_CATALOGUE_BYTES) throw new Error('catalogue-memory-limit');
+const file = `// Generated by scripts/build-r47-catalogue.ts. One lazy shard per phase.\nexport const cataloguePayload: Record<string, string> = ${JSON.stringify(payload, null, 2)};\nexport const catalogueKeys: readonly string[] = ${JSON.stringify(Object.keys(catalogue))};\n`;
+if (process.argv.includes('--check')) {
+  if (readFileSync(output, 'utf8') !== file) throw new Error('catalogue-out-of-date');
+} else writeFileSync(output, file);
+const report = { pools: Object.keys(catalogue).length, certifiedFallbacks, bytes, ...metrics,
+  buildMs: performance.now() - started, maxRssKiB: process.resourceUsage().maxRSS };
+const reportPath = process.argv.find((arg) => arg.startsWith('--report='))?.slice(9);
+if (reportPath) writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
+console.log(JSON.stringify(report));
