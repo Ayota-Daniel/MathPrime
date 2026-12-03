@@ -1,0 +1,42 @@
+{
+  "main": {
+    "sourcePeriodSeconds": 68.57143,
+    "observedPeriodSeconds": 68.5493,
+    "periodDeltaMs": -22.132,
+    "detectedStartsSeconds": [
+      [
+        2.9943,
+        0.9998
+      ],
+      [
+        71.5436,
+        0.9998
+      ],
+      [
+        142.8434,
+        0.9998
+      ]
+    ],
+    "minRmsWithin200msOfLoop": 7.33e-05,
+    "nearSilence10msWindowsWithin200ms": 1,
+    "analysisSampleRate": 11025
+  },
+  "rogue": {
+    "sourcePeriodSeconds": 58.18186,
+    "observedPeriodSeconds": 58.1376,
+    "periodDeltaMs": -44.263,
+    "detectedStartsSeconds": [
+      [
+        77.2234,
+        0.9471
+      ],
+      [
+        135.361,
+        0.941
+      ]
+    ],
+    "minRmsWithin200msOfLoop": 0.0001021,
+    "nearSilence10msWindowsWithin200ms": 0,
+    "analysisSampleRate": 11025
+  }
+}

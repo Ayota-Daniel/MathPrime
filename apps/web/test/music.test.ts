@@ -40,10 +40,19 @@ test("rapid switches keep at most two music sources and mute stops both immediat
   }
 
   const sources: Source[] = [];
+  const contexts: Context[] = [];
+  const listeners = new Map<string, () => void>();
+  const document = {
+    visibilityState: "visible",
+    addEventListener(name: string, handler: () => void) { listeners.set(name, handler); },
+  };
   class Context {
     currentTime = 0;
     state = "running";
     destination = {};
+    constructor() { contexts.push(this); }
+    async suspend() { this.state = "suspended"; }
+    async resume() { this.state = "running"; }
     createGain() {
       return {
         gain: { value: 1, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} },
@@ -61,7 +70,11 @@ test("rapid switches keep at most two music sources and mute stops both immediat
   Object.defineProperty(globalThis, "window", {
     configurable: true, value: { AudioContext: Context },
   });
-  t.after(() => Reflect.deleteProperty(globalThis, "window"));
+  Object.defineProperty(globalThis, "document", { configurable: true, value: document });
+  t.after(() => {
+    Reflect.deleteProperty(globalThis, "window");
+    Reflect.deleteProperty(globalThis, "document");
+  });
   t.mock.method(globalThis, "fetch", async () => new Response(new Uint8Array(1)));
   const audio = new AudioManager();
   const settle = () => new Promise(resolve => setImmediate(resolve));
@@ -77,6 +90,14 @@ test("rapid switches keep at most two music sources and mute stops both immediat
   audio.switchMusic("main");
   await settle();
   assert.equal(sources.length, 5, "retour immédiat sur la piste déjà en cours");
+
+  document.visibilityState = "hidden";
+  listeners.get("visibilitychange")?.();
+  assert.equal(contexts[0].state, "suspended");
+  document.visibilityState = "visible";
+  listeners.get("visibilitychange")?.();
+  assert.equal(contexts[0].state, "running");
+  assert.equal(sources.length, 5, "la reprise conserve la même lecture");
 
   audio.musicEnabled = false;
   audio.stopMusic();

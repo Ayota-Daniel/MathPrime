@@ -1,0 +1,102 @@
+{
+  "apkSha256": "62b33cfe8dd31daa305be85868611a805021eacc6edc5a2fb6860496c0b698ed",
+  "assets": {
+    "sfx/boss.wav": {
+      "sha256": "630bbb32f0a1041cedfcae1fb4594c30c42d1443edd247cb00ab6aa272016644",
+      "apkEntry": "res/wP.wav",
+      "durationSeconds": 2.406
+    },
+    "sfx/card.wav": {
+      "sha256": "21bc154b565bf4fbfd562e0a873236c1d4c558f9ebb623766748e1360b9f3ec2",
+      "apkEntry": "res/ZV.wav",
+      "durationSeconds": 2.012
+    },
+    "sfx/defeat.wav": {
+      "sha256": "f38cb690142aa07a285fa6d4e41342783bd888d5987baa60ed67377fe68cce18",
+      "apkEntry": "res/OL.wav",
+      "durationSeconds": 2.822
+    },
+    "sfx/digit.wav": {
+      "sha256": "4e394dd4ae22eb9f4aefcd92942d3069ef9a0bee80672004b9494378fbf12e95",
+      "apkEntry": "res/0K.wav",
+      "durationSeconds": 0.08
+    },
+    "sfx/erase.wav": {
+      "sha256": "75cce9afdc2a4b39c83f91587456c705150103a8dc57d6f87619ae7a57e3b2a9",
+      "apkEntry": "res/vA.wav",
+      "durationSeconds": 0.13
+    },
+    "sfx/fail.wav": {
+      "sha256": "e0d2925f6305abc0cc562c62c275c4cb00bf5f0763b4f5839ca850e368b60009",
+      "apkEntry": "res/fR.wav",
+      "durationSeconds": 1.44
+    },
+    "sfx/hint.wav": {
+      "sha256": "f2a735dd5e0391488da8fa29f2a852f900f956bab3ea07a631c8e57078240691",
+      "apkEntry": "res/m2.wav",
+      "durationSeconds": 1.891
+    },
+    "sfx/operator.wav": {
+      "sha256": "b8c799cec8bae09f8d543256f3912763cd15ec9f256935e0471ddf69fdd7b78d",
+      "apkEntry": "res/Wl.wav",
+      "durationSeconds": 0.241
+    },
+    "sfx/record.wav": {
+      "sha256": "924482755311772339acb4cc11ce773c4c650afe9921366da7635378624cb035",
+      "apkEntry": "res/-0.wav",
+      "durationSeconds": 3.1
+    },
+    "sfx/select.wav": {
+      "sha256": "c5c2ffcab583a88e410b199ae78a3008c5fbfcd9be013b81266137071b070dbe",
+      "apkEntry": "res/HI.wav",
+      "durationSeconds": 0.08
+    },
+    "sfx/success.wav": {
+      "sha256": "6d076c791b98f920d12b7bb6ca841ae79d392ad27cc382b5e2a8ed3ca91fa1ff",
+      "apkEntry": "res/-S.wav",
+      "durationSeconds": 1.912
+    },
+    "sfx/success1.wav": {
+      "sha256": "cc79292b079e2f26e047b2e4855d18716df8753a9ce4088ce385e5c0c5d394ed",
+      "apkEntry": "res/mj.wav",
+      "durationSeconds": 1.726
+    },
+    "sfx/success3.wav": {
+      "sha256": "c12decdb676324275262ffb858f51cecdeb7df21e407d9ead5990e6093cf2cb1",
+      "apkEntry": "res/R6.wav",
+      "durationSeconds": 2.196
+    },
+    "sfx/tick.wav": {
+      "sha256": "d4ec6dc319249b2a7d49e80436e766962095488826bfad1afce42d0c5ffa58c4",
+      "apkEntry": "res/rB.wav",
+      "durationSeconds": 0.08
+    },
+    "sfx/timeup.wav": {
+      "sha256": "3d940bc1c5493fb79596dbebae05f05f42e2a2f28a3ab010bd2b8fe29ca9d35f",
+      "apkEntry": "res/j-.wav",
+      "durationSeconds": 2.217
+    },
+    "sfx/upgrade.wav": {
+      "sha256": "a3a0c2f7b28af3d5869d9152d413a0f872a7b10e525261abc60e7c1b9a8050a2",
+      "apkEntry": "res/IC.wav",
+      "durationSeconds": 2.9
+    },
+    "sfx/victory.wav": {
+      "sha256": "9d1be296b2086ff9f8485cf9053a3ca5ec2110bfefbc74c0a55420635f17b220",
+      "apkEntry": "res/ih.wav",
+      "durationSeconds": 3.9
+    },
+    "music-rogue.mp3": {
+      "sha256": "a93066e5e971b7c7ae3a0fb564047182ad7eebc18750b11f50146d1d32fdbaf6",
+      "apkEntry": "res/mK.mp3"
+    },
+    "music.mp3": {
+      "sha256": "9a0887068aab5f9d0acffea8e6c56eb9535afc52333db80ecd0af763d2928911",
+      "apkEntry": "res/wo.mp3"
+    }
+  },
+  "androidHomeLogo": {
+    "sha256": "685dde6666329842a7b7655b334a4255f7907ba41621d308540acbc992245ca1",
+    "apkEntry": "res/4z.png"
+  }
+}
