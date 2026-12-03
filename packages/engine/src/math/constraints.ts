@@ -64,34 +64,40 @@ export function canonicalConstraints(constraints: Constraint[]): string {
   return JSON.stringify(constraints.map((c) => JSON.stringify(c, Object.keys(c).sort())).sort());
 }
 
-const isNonNegativeInteger = (value: unknown) => Number.isInteger(value) && (value as number) >= 0;
+const isNonNegativeInteger = (value: unknown) => Number.isSafeInteger(value) && (value as number) >= 0;
 
 /** Shape errors that make a constraint meaningless (not contradictions). */
-export function constraintShapeErrors(constraint: Constraint): string[] {
-  const label = constraintLabel(constraint);
+export function constraintShapeErrors(input: unknown): string[] {
+  if (!input || typeof input !== "object" || Array.isArray(input)) return ["invalid-constraint"];
+  const constraint = input as Constraint;
   const symbolOk = (symbol: SymbolRef) =>
     isOperator(symbol) ? OPERATORS.includes(symbol) : Number.isInteger(symbol) && symbol >= 1 && symbol <= 9;
   switch (constraint.type) {
     case "count":
-      if (!symbolOk(constraint.symbol)) return [`invalid-symbol:${label}`];
-      if (constraint.min === undefined && constraint.max === undefined) return [`empty-count:${label}`];
+      if (!symbolOk(constraint.symbol)) return ["invalid-count-symbol"];
+      if (constraint.min === undefined && constraint.max === undefined) return ["empty-count"];
       if ((constraint.min !== undefined && !isNonNegativeInteger(constraint.min))
-        || (constraint.max !== undefined && !isNonNegativeInteger(constraint.max))) return [`invalid-bound:${label}`];
+        || (constraint.max !== undefined && !isNonNegativeInteger(constraint.max))) return ["invalid-count-bound"];
       return [];
     case "compare":
       return symbolOk(constraint.left) && symbolOk(constraint.right) && ["=", "!=", "<", "<=", ">", ">="].includes(constraint.relation)
-        ? [] : [`invalid-compare:${label}`];
+        ? [] : ["invalid-compare"];
     case "first-digit":
     case "last-digit":
-      return symbolOk(constraint.digit) && !isOperator(constraint.digit) ? [] : [`invalid-symbol:${label}`];
+      return Number.isInteger(constraint.digit) && symbolOk(constraint.digit) ? [] : ["invalid-position-digit"];
     case "first-operator":
     case "last-operator":
-      return OPERATORS.includes(constraint.operator) ? [] : [`invalid-symbol:${label}`];
+      return OPERATORS.includes(constraint.operator) ? [] : ["invalid-position-operator"];
     case "operator-cycle":
-      return constraint.pattern.length >= 1 && constraint.pattern.length <= 6 && constraint.pattern.every((op) => OPERATORS.includes(op))
-        ? [] : [`invalid-cycle:${label}`];
-    default:
+      return Array.isArray(constraint.pattern) && constraint.pattern.length >= 1 && constraint.pattern.length <= 6
+        && [...constraint.pattern].every((op) => OPERATORS.includes(op)) ? [] : ["invalid-operator-cycle"];
+    case "first-last-digit-equal":
+    case "first-last-operator-equal":
+    case "no-adjacent-equal-digits":
+    case "no-adjacent-equal-operators":
       return [];
+    default:
+      return ["unknown-constraint-type"];
   }
 }
 

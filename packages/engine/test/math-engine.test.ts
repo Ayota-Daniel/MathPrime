@@ -327,7 +327,7 @@ test("R4.7A experimental generation: witnesses, minimality and diagnostics are c
   assert.ok(pool.ok && pool.diagnostics.some((d) => d.startsWith("redundant-constraint:")));
   const fallback = generateWithAlternatives(
     [EXPERIMENTAL_SPECS.find((x) => x.name === "unsatisfiable-language")!, { ...multi, name: "tight", minimumPool: 10_000 }, multi],
-    { random: 0.2, recent: [], cache, budget: EXPERIMENTAL_BUDGET },
+    { random: 0.2, recent: [], cache, budget: EXPERIMENTAL_BUDGET, activeConstraints: [] },
   );
   assert.deepEqual(fallback.rejections.map((r) => r.cause), ["unsatisfiable-within-bound", "insufficient-pool"]);
   assert.ok(fallback.result.ok && fallback.result.encounter.spec === "multi-constraint-6-8");

@@ -28,10 +28,14 @@ function summarize(profiles: DifficultyProfile[]) {
   for (const p of profiles) for (const c of p.constraints) impacts[c.status] = (impacts[c.status] ?? 0) + 1;
   const lengths: Record<number, number> = {};
   for (const p of profiles) lengths[p.operands] = (lengths[p.operands] ?? 0) + 1;
+  const counts = profiles.map(({ optimalSequences }) => {
+    if (typeof optimalSequences !== "number") throw new Error("profile-count-exceeds-numeric-summary");
+    return optimalSequences;
+  });
   return {
     puzzles: profiles.length,
     operands: { mean: mean(profiles.map((p) => p.operands)), distribution: lengths },
-    optimalSequences: { median: median(profiles.map((p) => p.optimalSequences)), mean: mean(profiles.map((p) => p.optimalSequences)) },
+    optimalSequences: { median: median(counts), mean: mean(counts) },
     structures: { median: median(profiles.map((p) => p.structures)), mean: mean(profiles.map((p) => p.structures)) },
     singleStructureShare: share((p) => p.structures === 1),
     operatorShapes: { median: median(profiles.map((p) => p.operatorShapes)) },

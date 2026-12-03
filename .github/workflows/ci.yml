@@ -10,6 +10,7 @@ on:
       - feat/r4-6-2-sound-brand-integration
       - fix/r4-6-2-android-acceptance
       - feat/r4-6-3-background-music
+      - feat/r4-7a-mathematical-engine-expansion
   push:
     branches:
       - modernization

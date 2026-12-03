@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "node": "v26.13.0",
+  "results": [
+    {
+      "name": "7 operands, no constraint, targets 1–500, magnitude 1000",
+      "maxOperands": 7,
+      "solved": 488,
+      "absent": 12,
+      "lengths": {
+        "1": 3,
+        "2": 13,
+        "3": 32,
+        "4": 74,
+        "5": 150,
+        "6": 144,
+        "7": 72
+      },
+      "optimalSequences": 20757,
+      "optimalSetsCompared": 488,
+      "mismatches": [],
+      "oracleMs": 18449,
+      "solverMs": 21,
+      "solverStates": 18015
+    },
+    {
+      "name": "7 operands, alternating operators",
+      "maxOperands": 7,
+      "solved": 131,
+      "absent": 19,
+      "lengths": {
+        "1": 3,
+        "2": 13,
+        "3": 19,
+        "4": 31,
+        "5": 18,
+        "6": 31,
+        "7": 16
+      },
+      "optimalSequences": 2285,
+      "optimalSetsCompared": 131,
+      "mismatches": [],
+      "oracleMs": 12215,
+      "solverMs": 6.3,
+      "solverStates": 3069
+    },
+    {
+      "name": "7 operands, operator cycle +×",
+      "maxOperands": 7,
+      "solved": 110,
+      "absent": 40,
+      "lengths": {
+        "1": 3,
+        "2": 5,
+        "3": 15,
+        "4": 23,
+        "5": 17,
+        "6": 32,
+        "7": 15
+      },
+      "optimalSequences": 957,
+      "optimalSetsCompared": 110,
+      "mismatches": [],
+      "oracleMs": 13872,
+      "solverMs": 0.9,
+      "solverStates": 516
+    },
+    {
+      "name": "7 operands, 7 ≥ 2, − ≥ 1, × ≤ 2, no equal adjacent digits",
+      "maxOperands": 7,
+      "solved": 217,
+      "absent": 83,
+      "lengths": {
+        "3": 6,
+        "4": 23,
+        "5": 62,
+        "6": 71,
+        "7": 55
+      },
+      "optimalSequences": 7384,
+      "optimalSetsCompared": 217,
+      "mismatches": [],
+      "oracleMs": 12066,
+      "solverMs": 3.1,
+      "solverStates": 6787
+    },
+    {
+      "name": "7 operands, first = last digit, last operator −",
+      "maxOperands": 7,
+      "solved": 150,
+      "absent": 0,
+      "lengths": {
+        "3": 12,
+        "4": 34,
+        "5": 58,
+        "6": 46
+      },
+      "optimalSequences": 1412,
+      "optimalSetsCompared": 150,
+      "mismatches": [],
+      "oracleMs": 10386,
+      "solverMs": 5.3,
+      "solverStates": 21587
+    },
+    {
+      "name": "7 operands, count(3) = count(5), count(+) ≥ count(×)",
+      "maxOperands": 7,
+      "solved": 228,
+      "absent": 73,
+      "lengths": {
+        "1": 1,
+        "2": 5,
+        "3": 13,
+        "4": 32,
+        "5": 50,
+        "6": 56,
+        "7": 71
+      },
+      "optimalSequences": 19742,
+      "optimalSetsCompared": 228,
+      "mismatches": [],
+      "oracleMs": 10850,
+      "solverMs": 11.2,
+      "solverStates": 14311
+    },
+    {
+      "name": "10 operands, digits 3 and 7, operators + and ×",
+      "maxOperands": 10,
+      "solved": 149,
+      "absent": 251,
+      "lengths": {
+        "1": 2,
+        "2": 6,
+        "3": 6,
+        "4": 15,
+        "5": 10,
+        "6": 22,
+        "7": 14,
+        "8": 27,
+        "9": 17,
+        "10": 30
+      },
+      "optimalSequences": 1952,
+      "optimalSetsCompared": 149,
+      "mismatches": [],
+      "oracleMs": 5648,
+      "solverMs": 0.3,
+      "solverStates": 371
+    },
+    {
+      "name": "10 operands, digits 5 and 7, operators − and ×, − ≥ 3",
+      "maxOperands": 10,
+      "solved": 594,
+      "absent": 7,
+      "lengths": {
+        "4": 5,
+        "5": 30,
+        "6": 80,
+        "7": 147,
+        "8": 193,
+        "9": 113,
+        "10": 26
+      },
+      "optimalSequences": 25630,
+      "optimalSetsCompared": 594,
+      "mismatches": [],
+      "oracleMs": 5469,
+      "solverMs": 1.1,
+      "solverStates": 5931
+    },
+    {
+      "name": "8 operands, no constraint, targets 1–500, magnitude 1000",
+      "maxOperands": 8,
+      "solved": 500,
+      "absent": 0,
+      "lengths": {
+        "1": 3,
+        "2": 13,
+        "3": 32,
+        "4": 74,
+        "5": 150,
+        "6": 144,
+        "7": 72,
+        "8": 12
+      },
+      "optimalSequences": 30786,
+      "optimalSetsCompared": 500,
+      "mismatches": [],
+      "oracleMs": 121988,
+      "solverMs": 9.9,
+      "solverStates": 37254
+    }
+  ]
+}

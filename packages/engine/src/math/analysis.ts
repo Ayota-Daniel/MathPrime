@@ -5,7 +5,7 @@
  */
 import { constraintLabel } from "./constraints";
 import { operatorShape, parseExpression, structuralForm } from "./grammar";
-import type { SearchBudget, SearchCache, SearchSpec } from "./solver";
+import type { ExpressionSearch, OptimalCount, SearchBudget, SearchCache, SearchSpec } from "./solver";
 
 export type ConstraintImpactStatus =
   /** Removing the constraint gives a shorter optimum. */
@@ -21,7 +21,7 @@ export interface ConstraintImpact {
   label: string;
   status: ConstraintImpactStatus;
   relaxedOperands?: number;
-  relaxedOptimalSequences?: number;
+  relaxedOptimalSequences?: OptimalCount;
 }
 
 export interface DifficultyProfile {
@@ -29,7 +29,7 @@ export interface DifficultyProfile {
   operands: number;
   witness: string;
   /** Exact number of optimal written sequences (two orders count twice). */
-  optimalSequences: number;
+  optimalSequences: OptimalCount;
   enumerated: number;
   enumerationComplete: boolean;
   /** Distinct structural forms (commutative reorderings merged) among enumerated optima. */
@@ -50,26 +50,44 @@ export interface DifficultyProfile {
   constraintCount: number;
   constraints: ConstraintImpact[];
   /** Same alphabet, no constraint. */
-  unconstrained: { operands: number; optimalSequences: number } | null;
+  unconstrained: { operands: number; optimalSequences: OptimalCount } | null;
+}
+
+export function prepareConstraintImpacts(
+  spec: SearchSpec,
+  cache: SearchCache,
+  budget: SearchBudget,
+): { cancelled: boolean; at: (target: number, operands: number, optimalSequences: OptimalCount) => ConstraintImpact[] } {
+  const relaxations: ExpressionSearch[] = [];
+  let cancelled = false;
+  for (let index = 0; index < spec.constraints.length; index++) {
+    const relaxed = cache.get({ ...spec, constraints: spec.constraints.filter((_, i) => i !== index) }, budget);
+    relaxations.push(relaxed);
+    if (relaxed.status === "cancelled") { cancelled = true; break; }
+  }
+  const at = (target: number, operands: number, optimalSequences: OptimalCount): ConstraintImpact[] => spec.constraints.map((constraint, index) => {
+    const label = constraintLabel(constraint);
+    const outcome = relaxations[index]?.outcome(target);
+    if (outcome?.kind !== "solved") return { label, status: "unmeasured" };
+    const relaxedCount = outcome.optimalSequences;
+    const moreSolutions = typeof relaxedCount === "number" && typeof optimalSequences === "number"
+      ? relaxedCount > optimalSequences : BigInt(relaxedCount) > BigInt(optimalSequences);
+    const status: ConstraintImpactStatus =
+      outcome.operands < operands ? "lengthens" : moreSolutions ? "narrows" : "redundant";
+    return { label, status, relaxedOperands: outcome.operands, relaxedOptimalSequences: relaxedCount };
+  });
+  return { cancelled, at };
 }
 
 export function constraintImpacts(
   spec: SearchSpec,
   target: number,
   operands: number,
-  optimalSequences: number,
+  optimalSequences: OptimalCount,
   cache: SearchCache,
   budget: SearchBudget,
 ): ConstraintImpact[] {
-  return spec.constraints.map((constraint, index) => {
-    const label = constraintLabel(constraint);
-    const relaxed = cache.get({ ...spec, constraints: spec.constraints.filter((_, i) => i !== index) }, budget);
-    const outcome = relaxed.outcome(target);
-    if (outcome.kind !== "solved") return { label, status: "unmeasured" };
-    const status: ConstraintImpactStatus =
-      outcome.operands < operands ? "lengthens" : outcome.optimalSequences > optimalSequences ? "narrows" : "redundant";
-    return { label, status, relaxedOperands: outcome.operands, relaxedOptimalSequences: outcome.optimalSequences };
-  });
+  return prepareConstraintImpacts(spec, cache, budget).at(target, operands, optimalSequences);
 }
 
 export function analyzeTarget(

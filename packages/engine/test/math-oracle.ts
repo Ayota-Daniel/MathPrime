@@ -68,6 +68,13 @@ export function oracleSatisfies(text: string, constraint: Constraint): boolean {
 }
 
 export function oracleAccepts(text: string, spec: OracleSpec): number | null {
+  if (text.length % 2 !== 1 || (text.length + 1) / 2 > spec.maxOperands) return null;
+  for (let i = 0; i < text.length; i++) {
+    const token = text[i];
+    if (i % 2 === 0) {
+      if (token < "1" || token > "9" || !spec.digits.includes(Number(token))) return null;
+    } else if (!"+-*".includes(token) || !spec.operators.includes(token)) return null;
+  }
   if (!oracleWithinMagnitude(text, spec.magnitude)) return null;
   if (!spec.constraints.every((c) => oracleSatisfies(text, c))) return null;
   const value = evalText(text);
