@@ -1,0 +1,145 @@
+{
+  "measurement": "AudioFlinger tracks by sample rate and state. A is playing, P paused, S stopped. A track can remain listed as active while paused or draining.",
+  "simulatorRecording": {
+    "durationSeconds": 210.02,
+    "codec": "Vorbis",
+    "peakDbFs": -31.0,
+    "meanVolumeDbFs": -55.7
+  },
+  "tapCommandToFlingerTrackMs": [
+    142,
+    182,
+    183
+  ],
+  "tapTemperatures": [
+    "cold",
+    "warm",
+    "warm"
+  ],
+  "processPssKiBAfterBurst": 192640,
+  "tracksMarkedActiveByCapture": {
+    "baseline-0": {
+      "32000": {
+        "A": 2
+      },
+      "44100": {
+        "A": 1
+      }
+    },
+    "baseline-1": {
+      "32000": {
+        "A": 2
+      },
+      "44100": {
+        "A": 1
+      }
+    },
+    "classic-1": {
+      "32000": {
+        "A": 1
+      },
+      "44100": {
+        "r": 1
+      }
+    },
+    "classic-2": {
+      "32000": {
+        "A": 1
+      },
+      "44100": {
+        "r": 1
+      }
+    },
+    "classic-3": {
+      "32000": {
+        "A": 1
+      },
+      "44100": {
+        "r": 1
+      }
+    },
+    "hint-settled": {
+      "32000": {
+        "A": 1
+      },
+      "44100": {}
+    },
+    "card": {
+      "32000": {
+        "A": 1
+      },
+      "44100": {
+        "A": 1
+      }
+    },
+    "record-126": {
+      "32000": {
+        "A": 1
+      },
+      "44100": {
+        "A": 1
+      }
+    },
+    "record-77": {
+      "32000": {
+        "A": 1
+      },
+      "44100": {
+        "A": 1
+      }
+    },
+    "victory": {
+      "32000": {
+        "A": 1
+      },
+      "44100": {
+        "A": 1
+      }
+    },
+    "hunt-upgrade": {
+      "32000": {
+        "A": 1,
+        "P": 1
+      },
+      "44100": {
+        "A": 1
+      }
+    },
+    "defeat": {
+      "32000": {
+        "S": 1,
+        "A": 1,
+        "P": 1
+      },
+      "44100": {}
+    },
+    "timeup": {
+      "32000": {},
+      "44100": {}
+    },
+    "sfx-off": {
+      "32000": {},
+      "44100": {
+        "A": 1
+      }
+    },
+    "both-off": {
+      "32000": {},
+      "44100": {}
+    },
+    "music-off": {
+      "32000": {
+        "S": 1
+      },
+      "44100": {}
+    },
+    "hunt-rapid-mute-after": {
+      "32000": {
+        "S": 1
+      },
+      "44100": {
+        "A": 1
+      }
+    }
+  }
+}
