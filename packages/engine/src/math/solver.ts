@@ -45,6 +45,8 @@ export interface SearchSpec {
 export interface SearchBudget {
   /** Maximum number of distinct value states. */
   maxStates: number;
+  /** Optional tighter limit for callers compiling a known catalogue. */
+  maxAutomatonStates?: number;
   /** Polled every few thousand expansions; returning true cancels the search. */
   shouldCancel?: () => boolean;
 }
@@ -92,6 +94,9 @@ export function specErrors(spec: SearchSpec): string[] {
 function budgetErrors(budget: SearchBudget): string[] {
   if (!Number.isInteger(budget?.maxStates) || budget.maxStates < 1 || budget.maxStates > 5_000_000)
     return ["invalid-state-budget"];
+  if (budget.maxAutomatonStates !== undefined &&
+    (!Number.isInteger(budget.maxAutomatonStates) || budget.maxAutomatonStates < 1 || budget.maxAutomatonStates > 200_000))
+    return ["invalid-automaton-budget"];
   return budget.shouldCancel !== undefined && typeof budget.shouldCancel !== "function" ? ["invalid-cancellation"] : [];
 }
 
@@ -142,7 +147,9 @@ export class ExpressionSearch {
       return;
     }
     this.width = 2 * spec.magnitude + 1;
-    const compiled = compileConstraints(spec.digits, spec.operators, spec.constraints, spec.maxOperands, undefined, this.budget.shouldCancel);
+    const compiled = compileConstraints(
+      spec.digits, spec.operators, spec.constraints, spec.maxOperands, this.budget.maxAutomatonStates, this.budget.shouldCancel,
+    );
     if (!compiled.ok) {
       this.status = compiled.status;
       this.reasons = compiled.reasons;
@@ -493,7 +500,7 @@ export class SearchCache {
   }
   get(spec: SearchSpec, budget: SearchBudget): ExpressionSearch {
     if (specErrors(spec).length || budgetErrors(budget).length) return solve(spec, budget);
-    const key = specKey(spec) + "|" + budget.maxStates;
+    const key = specKey(spec) + "|" + budget.maxStates + "|" + (budget.maxAutomatonStates ?? "");
     const found = this.entries.get(key);
     if (found && found.status !== "cancelled") {
       if (budget.shouldCancel?.()) return solve(spec, { ...budget, shouldCancel: () => true });
