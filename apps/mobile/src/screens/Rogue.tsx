@@ -1,6 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useFocusEffect } from "@react-navigation/native";
-import { audio } from "../audio";
+import { useEffect, useRef, useState } from "react";
 import type { ComponentRef } from "react";
 import {
   BackHandler,
@@ -60,8 +58,6 @@ export function Rogue({
   navigation,
 }: NativeStackScreenProps<RootStack, "Rogue">) {
   const { view, controller, busy, error, send: perform } = useRogue();
-  // Musique Rogue tant que l'écran est affiché ; l'accueil remet la piste générale à son retour.
-  useFocusEffect(useCallback(() => { audio.switchMusic("rogue"); }, []));
   const [details, setDetails] = useState(false);
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const playing = view.screen === "playing";

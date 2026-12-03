@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useQuery } from '@tanstack/react-query';
 import { Timer, Swords, ChevronRight, Star } from 'lucide-react';
@@ -11,7 +10,6 @@ import { TabBar } from '../components/TabBar';
 import { StreakPill, fmt } from '../components/ui';
 
 export function Home() {
-  useEffect(() => { audio.switchMusic('main'); }, []);
   const { data: base } = useQuery(tableQuery('base'));
   const xp = useGame((s) => s.xp);
   const rank = useGame((s) => s.rank());

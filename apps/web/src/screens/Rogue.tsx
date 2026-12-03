@@ -17,7 +17,6 @@ import {
   RogueWelcome,
 } from "../components/rogue/RoguePanels";
 import { Button } from "../components/ui";
-import { audio } from "../lib/audio";
 import "../rogue/rogue.css";
 import { RoguePlaytestExport } from "../components/rogue/RoguePlaytestExport";
 
@@ -65,9 +64,6 @@ export function Rogue() {
     });
     return () => cancelAnimationFrame(frame);
   }, [view.screen, view.stage]);
-  useEffect(() => {
-    audio.switchMusic("rogue");
-  }, []);
   function cancelAbandon() {
     setConfirmAbandon(false);
     setReplacement(null);

@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
+import { useState, type ReactNode } from 'react';
 import { View, ScrollView, Pressable, Image } from 'react-native';
 import { Timer, Swords, Star, ChevronRight } from 'lucide-react-native';
 import { featuredInfo } from '@shortest/tokens';
@@ -36,8 +35,6 @@ function ModeRow({ title, sub, icon, first, onPress }: { title: string; sub: str
 }
 
 export function Home({ navigation }: NativeStackScreenProps<RootStack, 'Home'>) {
-  // Au retour sur l'accueil (depuis Rogue notamment), la musique générale reprend.
-  useFocusEffect(useCallback(() => { audio.switchMusic('main'); }, []));
   const xp = useGame((s) => s.xp);
   const rank = useGame((s) => s.rank());
   const progress = useGame((s) => s.classicProgress);

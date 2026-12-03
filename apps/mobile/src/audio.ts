@@ -105,8 +105,6 @@ class NativeAudio {
     } catch { /* ignore */ }
   }
 
-  startMusic() { this.switchMusic(this.currentTrack ?? 'main'); }
-
   stopMusic() {
     const player = this.music;
     this.music = null;

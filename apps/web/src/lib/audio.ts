@@ -47,15 +47,16 @@ export const LOOP_SECONDS: Record<Track, number> = { main: (24 * 4 * 60) / 84, r
 const MUSIC_VOLUME = 0.25;
 const MUSIC_FADE = 0.4;
 
-class AudioManager {
+export class AudioManager {
   private ctx: AudioContext | null = null;
   private out: GainNode | null = null;
   private buffers = new Map<Sfx, AudioBuffer>();
   private loading: Promise<void> | null = null;
   private voices: { id: Sfx; nodes: AudioScheduledSourceNode[] }[] = [];
   private music: { track: Track; source: AudioBufferSourceNode; gain: GainNode } | null = null;
+  private fadingMusic: AudioBufferSourceNode | null = null;
   private musicOut: GainNode | null = null;
-  private musicBuffer: { track: Track; buffer: Promise<AudioBuffer | null> } | null = null;
+  private musicBuffer: { track: Track; buffer: Promise<AudioBuffer | null>; abort: AbortController } | null = null;
   private musicRequest = 0;
   private hidden = false;
   private effectsEnabled = true;
@@ -184,32 +185,51 @@ class AudioManager {
    */
   private currentTrack: Track | null = null;
   switchMusic(track: Track) {
-    if (!this.musicEnabled) { this.currentTrack = track; return; }
-    if (this.currentTrack === track && this.music) return;
+    const changed = this.currentTrack !== track;
     this.currentTrack = track;
+    if (!this.musicEnabled) return;
+    if (this.music?.track === track) {
+      if (changed) {
+        this.musicRequest++;
+        this.cancelMusicLoad();
+      }
+      return;
+    }
+
     const request = ++this.musicRequest;
     void this.loadMusic(track).then((buffer) => {
-      if (request !== this.musicRequest || !buffer || !this.musicEnabled) return;
+      if (request !== this.musicRequest || !this.musicEnabled) return;
       this.fadeOutMusic();
-      this.startLoop(track, buffer);
+      if (buffer) this.startLoop(track, buffer);
     });
   }
-  startMusic() { this.switchMusic(this.currentTrack ?? 'main'); }
+
   stopMusic() {
     this.musicRequest++;
-    this.fadeOutMusic(0);
+    this.cancelMusicLoad();
+    this.stopFadingMusic();
+    const playing = this.music;
+    this.music = null;
+    if (playing) this.stopSource(playing.source);
   }
 
-  /** Décode une piste à la fois (≈ 24 Mo une fois décodée) ; l'autre est libérée. */
+  private cancelMusicLoad() {
+    this.musicBuffer?.abort.abort();
+    this.musicBuffer = null;
+  }
+
+  /** Garder un seul chargement cible. La piste jouée conserve son propre tampon jusqu’à son arrêt. */
   private loadMusic(track: Track): Promise<AudioBuffer | null> {
     if (this.musicBuffer?.track === track) return this.musicBuffer.buffer;
+    this.cancelMusicLoad();
     const ac = this.ac();
     if (!ac || typeof fetch === 'undefined') return Promise.resolve(null);
-    const buffer = fetch(publicUrl(MUSIC_FILES[track]))
+    const abort = new AbortController();
+    const buffer = fetch(publicUrl(MUSIC_FILES[track]), { signal: abort.signal })
       .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(String(res.status)))))
-      .then((data) => ac.decodeAudioData(data))
-      .catch(() => null); // fichier absent ou illisible : le jeu continue sans musique
-    this.musicBuffer = { track, buffer };
+      .then((data) => abort.signal.aborted ? null : ac.decodeAudioData(data))
+      .catch(() => null);
+    this.musicBuffer = { track, buffer, abort };
     return buffer;
   }
 
@@ -231,17 +251,33 @@ class AudioManager {
     } catch { this.music = null; }
   }
 
-  private fadeOutMusic(seconds = MUSIC_FADE) {
+  private stopSource(source: AudioBufferSourceNode) {
+    try { source.stop(); } catch { /* déjà arrêtée */ }
+  }
+
+  private stopFadingMusic() {
+    const source = this.fadingMusic;
+    this.fadingMusic = null;
+    if (source) this.stopSource(source);
+  }
+
+  private fadeOutMusic() {
+    this.stopFadingMusic();
     const playing = this.music;
     this.music = null;
     if (!playing || !this.ctx) return;
+    const { source, gain } = playing;
+    this.fadingMusic = source;
+    source.onended = () => {
+      if (this.fadingMusic === source) this.fadingMusic = null;
+    };
     try {
       const now = this.ctx.currentTime;
-      playing.gain.gain.cancelScheduledValues(now);
-      playing.gain.gain.setValueAtTime(playing.gain.gain.value, now);
-      playing.gain.gain.linearRampToValueAtTime(0, now + seconds);
-      playing.source.stop(now + seconds + 0.02);
-    } catch { /* déjà arrêtée */ }
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(0, now + MUSIC_FADE);
+      source.stop(now + MUSIC_FADE + 0.02);
+    } catch { this.stopFadingMusic(); }
   }
 }
 
