@@ -1,4 +1,7 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["scripts/rogue-benchmark.tsx"]
+  "include": [
+    "scripts/rogue-benchmark.tsx",
+    "scripts/math-benchmark.tsx"
+  ]
 }
