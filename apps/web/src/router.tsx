@@ -19,7 +19,7 @@ export const queryClient = new QueryClient();
 function Layout() {
   const roguePage = useRouterState({ select: state => state.location.pathname === '/rogue' });
   const reduce = useGame((s) => s.settings.reduceMotion);
-  useAudioSettings(); // applique sound/music selon les réglages
+  useAudioSettings(roguePage);
   const appTheme = useGame((s) => s.settings.appTheme);
   return (
     <div className={reduce ? 'reduce-motion' : ''} style={appThemeVars(appTheme)}>

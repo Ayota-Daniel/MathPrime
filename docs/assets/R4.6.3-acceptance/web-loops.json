@@ -1,0 +1,10 @@
+{
+  "method": "Production bundle, real Web Audio output. Both sources started three seconds before their natural loop point for the playback probe.",
+  "windowSecondsAroundEachSeam": 0.2,
+  "silenceRmsThreshold": 0.00008,
+  "bufferFrames": 256,
+  "main": { "loopEndSeconds": 68.57141666666666, "buffers": 74, "minimumRms": 0.0021039121778985742, "silenceBuffers": 0 },
+  "rogue": { "loopEndSeconds": 58.1818125, "buffers": 74, "minimumRms": 0.003076064101594597, "silenceBuffers": 0 },
+  "maxSourcesAfterRapidRouteSwitches": 2,
+  "sourcesAfterMute": 0
+}

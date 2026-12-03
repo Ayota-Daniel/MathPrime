@@ -9,6 +9,7 @@ on:
       - fix/r4-6-1-playtest-input-polish
       - feat/r4-6-2-sound-brand-integration
       - fix/r4-6-2-android-acceptance
+      - feat/r4-6-3-background-music
   push:
     branches:
       - modernization

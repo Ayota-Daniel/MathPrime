@@ -32,7 +32,6 @@ export function Play({ route, navigation }: NativeStackScreenProps<RootStack, 'P
   useEffect(() => {
     if (mode === 'rogue') { navigation.replace('Rogue'); return; }
     start(mode, loadTable(mode), niveau === undefined ? undefined : niveau - 1);
-    void audio.switchMusic('main');
   }, [mode, niveau, start, navigation]);
 
   // chrono Free Skill + bip sous 5 s

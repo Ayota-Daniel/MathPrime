@@ -38,7 +38,6 @@ export function Play() {
 
   useEffect(() => {
     start(mode, table, niveau === undefined ? undefined : niveau - 1);
-    audio.switchMusic('main');
   }, [mode, table, niveau, start]);
 
   // ---- chrono Free Skill : décrémente + bip sous 5 s ----

@@ -1,6 +1,6 @@
-import { useEffect, useRef, Component, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, Component, type ReactNode } from 'react';
 import { View, Text, ScrollView } from 'react-native';
-import { NavigationContainer, type NavigationState } from '@react-navigation/native';
+import { NavigationContainer, useNavigationContainerRef, type NavigationState } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useFonts } from 'expo-font';
 import { GameScreen, gameFonts } from './src/components/GameScreen';
@@ -81,16 +81,31 @@ export default function App() {
   useEffect(() => {
     audio.enabled = sound;
   }, [sound]);
-  useEffect(() => {
+  const navigation = useNavigationContainerRef<RootStack>();
+  const synchronizeMusic = useCallback(() => {
     audio.musicEnabled = music;
-    if (music) void audio.startMusic();
-    else void audio.stopMusic();
-  }, [music]);
+    if (!music) audio.stopMusic();
+    else if (navigation.isReady()) {
+      audio.switchMusic(navigation.getCurrentRoute()?.name === 'Rogue' ? 'rogue' : 'main');
+    }
+  }, [music, navigation]);
+  useEffect(() => {
+    if (hydrated) synchronizeMusic();
+  }, [hydrated, synchronizeMusic]);
   if (!hydrated || (!fontsLoaded && !fontError)) return null;
   return (
     <ErrorBoundary>
       <SafeAreaProvider>
-        <NavigationContainer key={themeKey} initialState={navState.current} onStateChange={(state) => { navState.current = state; }}>
+        <NavigationContainer
+          ref={navigation}
+          key={themeKey}
+          initialState={navState.current}
+          onReady={synchronizeMusic}
+          onStateChange={(state) => {
+            navState.current = state;
+            synchronizeMusic();
+          }}
+        >
           <StatusBar style="dark" />
           <Stack.Navigator
             screenLayout={({ route, children }) =>
