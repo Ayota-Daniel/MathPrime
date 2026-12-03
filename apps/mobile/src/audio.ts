@@ -3,6 +3,7 @@
  *  + 2 musiques de fond inchangées (générale / rogue). Un échec audio ne bloque jamais le jeu. */
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { AppState } from 'react-native';
+import { isFeedbackSfx } from '@shortest/engine/sound';
 import type { Sfx } from '@shortest/engine/sound';
 export type { Sfx };
 type Track = 'main' | 'rogue';
@@ -33,7 +34,10 @@ const MUSIC: Record<Track, number> = {
 };
 
 class NativeAudio {
-  enabled = true; musicEnabled = true;
+  private effectsEnabled = true;
+  musicEnabled = true;
+  private requests = new Map<Sfx, symbol>();
+  private feedback: Sfx | null = null;
   private players: Partial<Record<Sfx, AudioPlayer>> = {};
   private music: AudioPlayer | null = null;
   private currentTrack: Track | null = null;
@@ -43,33 +47,71 @@ class NativeAudio {
     // Arrière-plan : musique en pause et bruitages coupés ; reprise au retour.
     AppState.addEventListener('change', (state) => {
       this.background = state !== 'active';
+      if (this.background) this.stopEffects();
       try {
-        if (this.background) {
-          this.music?.pause();
-          for (const p of Object.values(this.players)) p?.pause();
-        } else if (this.musicEnabled) this.music?.play();
+        if (this.background) this.music?.pause();
+        else if (this.musicEnabled) this.music?.play();
       } catch { /* ignore */ }
     });
   }
 
-  private player(s: Sfx): AudioPlayer { return (this.players[s] ??= createAudioPlayer(FILES[s])); }
-  async play(s: Sfx) {
-    if (!this.enabled || this.background) return;
-    try { const p = this.player(s); p.seekTo(0); p.play(); } catch { /* ignore */ }
+  set enabled(value: boolean) {
+    this.effectsEnabled = value;
+    if (!value) this.stopEffects();
   }
 
-  /** Démarre/inchange la musique selon le contexte (générale vs rogue). */
-  async switchMusic(track: Track) {
+  private stopSound(sound: Sfx) {
+    this.requests.delete(sound);
+    try { this.players[sound]?.pause(); } catch { /* allow other sounds to stop */ }
+  }
+
+  private stopEffects() {
+    this.requests.clear();
+    this.feedback = null;
+    for (const player of Object.values(this.players)) {
+      try { player.pause(); } catch { /* allow other sounds to stop */ }
+    }
+  }
+
+  async play(sound: Sfx) {
+    if (!this.effectsEnabled || this.background) return;
+    if (isFeedbackSfx(sound)) {
+      if (this.feedback && this.feedback !== sound) this.stopSound(this.feedback);
+      this.feedback = sound;
+    }
+    const request = Symbol();
+    this.requests.set(sound, request);
+    try {
+      const player = this.players[sound] ??= createAudioPlayer(FILES[sound]);
+      await player.seekTo(0);
+      if (this.requests.get(sound) === request) player.play();
+    } catch { /* le jeu continue sans son */ }
+    finally {
+      if (this.requests.get(sound) === request) this.requests.delete(sound);
+    }
+  }
+
+  /** Change de piste dans un seul appel JS, sans reprise asynchrone d’une demande devenue obsolète. */
+  switchMusic(track: Track) {
     if (!this.musicEnabled) { this.currentTrack = track; return; }
     if (this.currentTrack === track && this.music) return;
-    await this.stopMusic();
+    this.stopMusic();
     this.currentTrack = track;
     try {
-      this.music = createAudioPlayer(MUSIC[track]); this.music.loop = true; this.music.volume = 0.25;
+      this.music = createAudioPlayer(MUSIC[track]);
+      this.music.loop = true;
+      this.music.volume = 0.25;
       if (!this.background) this.music.play();
     } catch { /* ignore */ }
   }
-  async startMusic() { await this.switchMusic(this.currentTrack ?? 'main'); }
-  async stopMusic() { try { this.music?.pause(); this.music?.remove(); } catch { /* ignore */ } this.music = null; }
+
+  startMusic() { this.switchMusic(this.currentTrack ?? 'main'); }
+
+  stopMusic() {
+    const player = this.music;
+    this.music = null;
+    try { player?.pause(); } catch { /* release the player anyway */ }
+    try { player?.remove(); } catch { /* ignore */ }
+  }
 }
 export const audio = new NativeAudio();

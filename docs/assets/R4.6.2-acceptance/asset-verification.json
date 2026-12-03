@@ -1,0 +1,143 @@
+{
+  "apkSha256": "cf4c12a72a968fb8d7076896f4bfde7f28eecb136e2ba59fd07019c6ae1de99a",
+  "assets": {
+    "boss": {
+      "seconds": 2.406,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/wP.wav",
+      "sha256": "630bbb32f0a1041cedfcae1fb4594c30c42d1443edd247cb00ab6aa272016644"
+    },
+    "card": {
+      "seconds": 2.012,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/ZV.wav",
+      "sha256": "21bc154b565bf4fbfd562e0a873236c1d4c558f9ebb623766748e1360b9f3ec2"
+    },
+    "defeat": {
+      "seconds": 2.822,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/OL.wav",
+      "sha256": "f38cb690142aa07a285fa6d4e41342783bd888d5987baa60ed67377fe68cce18"
+    },
+    "digit": {
+      "seconds": 0.08,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/0K.wav",
+      "sha256": "4e394dd4ae22eb9f4aefcd92942d3069ef9a0bee80672004b9494378fbf12e95"
+    },
+    "erase": {
+      "seconds": 0.13,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/vA.wav",
+      "sha256": "75cce9afdc2a4b39c83f91587456c705150103a8dc57d6f87619ae7a57e3b2a9"
+    },
+    "fail": {
+      "seconds": 1.44,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/fR.wav",
+      "sha256": "e0d2925f6305abc0cc562c62c275c4cb00bf5f0763b4f5839ca850e368b60009"
+    },
+    "hint": {
+      "seconds": 1.891,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/m2.wav",
+      "sha256": "f2a735dd5e0391488da8fa29f2a852f900f956bab3ea07a631c8e57078240691"
+    },
+    "operator": {
+      "seconds": 0.241,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/Wl.wav",
+      "sha256": "b8c799cec8bae09f8d543256f3912763cd15ec9f256935e0471ddf69fdd7b78d"
+    },
+    "record": {
+      "seconds": 3.1,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/-0.wav",
+      "sha256": "924482755311772339acb4cc11ce773c4c650afe9921366da7635378624cb035"
+    },
+    "select": {
+      "seconds": 0.08,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/HI.wav",
+      "sha256": "c5c2ffcab583a88e410b199ae78a3008c5fbfcd9be013b81266137071b070dbe"
+    },
+    "success": {
+      "seconds": 1.912,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/-S.wav",
+      "sha256": "6d076c791b98f920d12b7bb6ca841ae79d392ad27cc382b5e2a8ed3ca91fa1ff"
+    },
+    "success1": {
+      "seconds": 1.726,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/mj.wav",
+      "sha256": "cc79292b079e2f26e047b2e4855d18716df8753a9ce4088ce385e5c0c5d394ed"
+    },
+    "success3": {
+      "seconds": 2.196,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/R6.wav",
+      "sha256": "c12decdb676324275262ffb858f51cecdeb7df21e407d9ead5990e6093cf2cb1"
+    },
+    "tick": {
+      "seconds": 0.08,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/rB.wav",
+      "sha256": "d4ec6dc319249b2a7d49e80436e766962095488826bfad1afce42d0c5ffa58c4"
+    },
+    "timeup": {
+      "seconds": 2.217,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/j-.wav",
+      "sha256": "3d940bc1c5493fb79596dbebae05f05f42e2a2f28a3ab010bd2b8fe29ca9d35f"
+    },
+    "upgrade": {
+      "seconds": 2.9,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/IC.wav",
+      "sha256": "a3a0c2f7b28af3d5869d9152d413a0f872a7b10e525261abc60e7c1b9a8050a2"
+    },
+    "victory": {
+      "seconds": 3.9,
+      "rate": 32000,
+      "channels": 1,
+      "bits": 16,
+      "apkEntry": "res/ih.wav",
+      "sha256": "9d1be296b2086ff9f8485cf9053a3ca5ec2110bfefbc74c0a55420635f17b220"
+    }
+  },
+  "officialLogoSha256": "66d0bc3849e97b9a6e73fa23dc5a29dd8bab988d21540e848a1f5290214db19f",
+  "apkHomeLogoEntry": "res/4z.png"
+}
