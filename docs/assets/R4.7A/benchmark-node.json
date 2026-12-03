@@ -1,0 +1,2185 @@
+{
+  "schemaVersion": 1,
+  "environment": {
+    "runtime": "Node",
+    "node": "v26.13.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "disclaimer": "Mesures locales d'un poste de développement. Les temps du solveur ne mesurent pas la difficulté humaine.",
+  "coldStartMs": 4.257534000000021,
+  "legacy": [
+    {
+      "name": "base",
+      "maxOperands": 6,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 9502,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 12.677449999999993,
+          "p95": 16.764631999999978,
+          "p99": 16.764631999999978,
+          "max": 16.764631999999978,
+          "mean": 13.239258571428573
+        }
+      },
+      "modern": {
+        "states": 6898,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.2517780000000016,
+          "p95": 2.6746100000000013,
+          "p99": 2.6746100000000013,
+          "max": 2.6746100000000013,
+          "mean": 1.5024367142857176
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 6,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 9982,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 9.579443999999967,
+          "p95": 12.540198999999973,
+          "p99": 12.540198999999973,
+          "max": 12.540198999999973,
+          "mean": 9.161600428571424
+        }
+      },
+      "modern": {
+        "states": 7378,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.1367269999999507,
+          "p95": 1.7973680000000058,
+          "p99": 1.7973680000000058,
+          "max": 1.7973680000000058,
+          "mean": 1.2263684285714151
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 7,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 24240,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 22.964934000000028,
+          "p95": 38.786422000000016,
+          "p99": 38.786422000000016,
+          "max": 38.786422000000016,
+          "mean": 26.015757428571444
+        }
+      },
+      "modern": {
+        "states": 15312,
+        "status": "complete",
+        "arrayBytes": 409600,
+        "ms": {
+          "n": 7,
+          "median": 2.6782400000000166,
+          "p95": 2.8823620000000574,
+          "p99": 2.8823620000000574,
+          "max": 2.8823620000000574,
+          "mean": 2.6783014285714444
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 7,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 27051,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 26.98349399999995,
+          "p95": 31.15222700000004,
+          "p99": 31.15222700000004,
+          "max": 31.15222700000004,
+          "mean": 27.092450428571446
+        }
+      },
+      "modern": {
+        "states": 18015,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 3.2299889999999323,
+          "p95": 3.5325829999999314,
+          "p99": 3.5325829999999314,
+          "max": 3.5325829999999314,
+          "mean": 3.280452142857111
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 8,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 51598,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 64.83075199999996,
+          "p95": 70.23680300000001,
+          "p99": 70.23680300000001,
+          "max": 70.23680300000001,
+          "mean": 65.21967671428571
+        }
+      },
+      "modern": {
+        "states": 27440,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 5.656464999999912,
+          "p95": 9.883347999999842,
+          "p99": 9.883347999999842,
+          "max": 9.883347999999842,
+          "mean": 6.255786714285705
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 8,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 63362,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 76.64148999999998,
+          "p95": 83.81836700000008,
+          "p99": 83.81836700000008,
+          "max": 83.81836700000008,
+          "mean": 77.87595542857146
+        }
+      },
+      "modern": {
+        "states": 37254,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 7.955678999999918,
+          "p95": 12.62789900000007,
+          "p99": 12.62789900000007,
+          "max": 12.62789900000007,
+          "mean": 9.203120571428567
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 9,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 92852,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 139.51406300000008,
+          "p95": 161.78032600000006,
+          "p99": 161.78032600000006,
+          "max": 161.78032600000006,
+          "mean": 143.49484242857145
+        }
+      },
+      "modern": {
+        "states": 40226,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 10.002989999999954,
+          "p95": 12.10832100000016,
+          "p99": 12.10832100000016,
+          "max": 12.10832100000016,
+          "mean": 10.298132999999941
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 9,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 128484,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 199.7387259999996,
+          "p95": 216.91497299999992,
+          "p99": 216.91497299999992,
+          "max": 216.91497299999992,
+          "mean": 201.94759199999984
+        }
+      },
+      "modern": {
+        "states": 64680,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 14.080592000000252,
+          "p95": 16.010549999999967,
+          "p99": 16.010549999999967,
+          "max": 16.010549999999967,
+          "mean": 14.321220714285833
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 10,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 144564,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 256.5537180000001,
+          "p95": 291.0226759999996,
+          "p99": 291.0226759999996,
+          "max": 291.0226759999996,
+          "mean": 261.7563335714284
+        }
+      },
+      "modern": {
+        "states": 49626,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 14.437495999999555,
+          "p95": 16.491076999999677,
+          "p99": 16.491076999999677,
+          "max": 16.491076999999677,
+          "mean": 14.62302942857111
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "base",
+      "maxOperands": 10,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 227166,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 407.867518,
+          "p95": 444.64684000000034,
+          "p99": 444.64684000000034,
+          "max": 444.64684000000034,
+          "mean": 412.50042057142844
+        }
+      },
+      "modern": {
+        "states": 95336,
+        "status": "complete",
+        "arrayBytes": 3276800,
+        "ms": {
+          "n": 7,
+          "median": 26.054030999999668,
+          "p95": 28.42660699999942,
+          "p99": 28.42660699999942,
+          "max": 28.42660699999942,
+          "mean": 25.998929999999746
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 6,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 11022,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 14.815762000000177,
+          "p95": 23.246768999999404,
+          "p99": 23.246768999999404,
+          "max": 23.246768999999404,
+          "mean": 17.08974928571453
+        }
+      },
+      "modern": {
+        "states": 7182,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.251938000001246,
+          "p95": 2.3324850000008155,
+          "p99": 2.3324850000008155,
+          "max": 2.3324850000008155,
+          "mean": 1.3653231428574404
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 6,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 11510,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 14.061910999998872,
+          "p95": 15.294239000000744,
+          "p99": 15.294239000000744,
+          "max": 15.294239000000744,
+          "mean": 14.237053714285919
+        }
+      },
+      "modern": {
+        "states": 7614,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.2171180000004824,
+          "p95": 1.2697390000012092,
+          "p99": 1.2697390000012092,
+          "max": 1.2697390000012092,
+          "mean": 1.2127584285715005
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 7,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 28382,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 43.632934999999634,
+          "p95": 45.35656999999992,
+          "p99": 45.35656999999992,
+          "max": 45.35656999999992,
+          "mean": 43.735936142856836
+        }
+      },
+      "modern": {
+        "states": 16392,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 3.44810200000029,
+          "p95": 3.769745999999941,
+          "p99": 3.769745999999941,
+          "max": 3.769745999999941,
+          "mean": 3.451117428571316
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 7,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 31279,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 48.24788400000034,
+          "p95": 50.14403200000015,
+          "p99": 50.14403200000015,
+          "max": 50.14403200000015,
+          "mean": 48.14023185714255
+        }
+      },
+      "modern": {
+        "states": 18950,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 3.505622000000585,
+          "p95": 5.967830000001413,
+          "p99": 5.967830000001413,
+          "max": 5.967830000001413,
+          "mean": 3.834614714285895
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 8,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 61202,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 103.71629599999869,
+          "p95": 131.1779179999994,
+          "p99": 131.1779179999994,
+          "max": 131.1779179999994,
+          "mean": 108.9891491428568
+        }
+      },
+      "modern": {
+        "states": 30286,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 6.267134000001533,
+          "p95": 6.509427999999389,
+          "p99": 6.509427999999389,
+          "max": 6.509427999999389,
+          "mean": 6.328598000000317
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 8,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 73538,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 123.9327089999988,
+          "p95": 147.44957199999953,
+          "p99": 147.44957199999953,
+          "max": 147.44957199999953,
+          "mean": 128.84005257142832
+        }
+      },
+      "modern": {
+        "states": 39995,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 8.651630000000296,
+          "p95": 11.899128999999448,
+          "p99": 11.899128999999448,
+          "max": 11.899128999999448,
+          "mean": 9.048965999999771
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 9,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 112222,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 235.38376199999948,
+          "p95": 249.3904110000003,
+          "p99": 249.3904110000003,
+          "max": 249.3904110000003,
+          "mean": 235.2646237142856
+        }
+      },
+      "modern": {
+        "states": 46046,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 13.081665999998222,
+          "p95": 18.432667000000947,
+          "p99": 18.432667000000947,
+          "max": 18.432667000000947,
+          "mean": 14.079305285714197
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 9,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 150306,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 313.59679399999914,
+          "p95": 330.1220630000007,
+          "p99": 330.1220630000007,
+          "max": 330.1220630000007,
+          "mean": 314.63722442857136
+        }
+      },
+      "modern": {
+        "states": 70984,
+        "status": "complete",
+        "arrayBytes": 3276800,
+        "ms": {
+          "n": 7,
+          "median": 17.727896000000328,
+          "p95": 18.250442999998995,
+          "p99": 18.250442999998995,
+          "max": 18.250442999998995,
+          "mean": 17.79690971428577
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 10,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 179288,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 426.70483100000274,
+          "p95": 479.6068649999979,
+          "p99": 479.6068649999979,
+          "max": 479.6068649999979,
+          "mean": 434.17247742857165
+        }
+      },
+      "modern": {
+        "states": 59638,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 16.272154999998747,
+          "p95": 17.264338000000862,
+          "p99": 17.264338000000862,
+          "max": 17.264338000000862,
+          "mean": 16.469947142858082
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 (7≥1)",
+      "maxOperands": 10,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 269330,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 659.2742509999989,
+          "p95": 689.9672409999985,
+          "p99": 689.9672409999985,
+          "max": 689.9672409999985,
+          "mean": 666.8913219999995
+        }
+      },
+      "modern": {
+        "states": 107464,
+        "status": "complete",
+        "arrayBytes": 3276800,
+        "ms": {
+          "n": 7,
+          "median": 27.210268999999244,
+          "p95": 40.00921000000017,
+          "p99": 40.00921000000017,
+          "max": 40.00921000000017,
+          "mean": 29.21694142857138
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 6,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 10455,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 9.213188000001537,
+          "p95": 16.018309999999474,
+          "p99": 16.018309999999474,
+          "max": 16.018309999999474,
+          "mean": 9.463807571428854
+        }
+      },
+      "modern": {
+        "states": 6770,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.065546000001632,
+          "p95": 1.2861790000024484,
+          "p99": 1.2861790000024484,
+          "max": 1.2861790000024484,
+          "mean": 1.0910807142858434
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 6,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 10939,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 7.481852000000799,
+          "p95": 7.949758999999176,
+          "p99": 7.949758999999176,
+          "max": 7.949758999999176,
+          "mean": 7.5056085714292875
+        }
+      },
+      "modern": {
+        "states": 7131,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.0607460000028368,
+          "p95": 1.1830579999987094,
+          "p99": 1.1830579999987094,
+          "max": 1.1830579999987094,
+          "mean": 1.0706602857150886
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 7,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 27034,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 25.32201999999961,
+          "p95": 27.7311460000019,
+          "p99": 27.7311460000019,
+          "max": 27.7311460000019,
+          "mean": 25.47378214285761
+        }
+      },
+      "modern": {
+        "states": 15766,
+        "status": "complete",
+        "arrayBytes": 409600,
+        "ms": {
+          "n": 7,
+          "median": 2.7228910000012547,
+          "p95": 2.9591350000009697,
+          "p99": 2.9591350000009697,
+          "max": 2.9591350000009697,
+          "mean": 2.751204428571197
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 7,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 29936,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 27.50072200000068,
+          "p95": 30.576748999999836,
+          "p99": 30.576748999999836,
+          "max": 30.576748999999836,
+          "mean": 28.210867428571095
+        }
+      },
+      "modern": {
+        "states": 18128,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 3.373290999999881,
+          "p95": 3.7621069999986503,
+          "p99": 3.7621069999986503,
+          "max": 3.7621069999986503,
+          "mean": 3.437647428571966
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 8,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 58437,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 70.91053400000237,
+          "p95": 86.66319999999905,
+          "p99": 86.66319999999905,
+          "max": 86.66319999999905,
+          "mean": 73.71505457142848
+        }
+      },
+      "modern": {
+        "states": 29478,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 6.004149999997026,
+          "p95": 8.566028000001097,
+          "p99": 8.566028000001097,
+          "max": 8.566028000001097,
+          "mean": 6.362590999999417
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 8,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 70869,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 90.8614720000005,
+          "p95": 97.22579899999982,
+          "p99": 97.22579899999982,
+          "max": 97.22579899999982,
+          "mean": 92.57908171428582
+        }
+      },
+      "modern": {
+        "states": 38783,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 8.199452999997447,
+          "p95": 8.419697000001179,
+          "p99": 8.419697000001179,
+          "max": 8.419697000001179,
+          "mean": 8.234146428572005
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 9,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 106931,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 166.14342300000135,
+          "p95": 192.7172610000016,
+          "p99": 192.7172610000016,
+          "max": 192.7172610000016,
+          "mean": 169.5307794285722
+        }
+      },
+      "modern": {
+        "states": 45143,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 11.185398000001442,
+          "p95": 13.175987999999052,
+          "p99": 13.175987999999052,
+          "max": 13.175987999999052,
+          "mean": 11.539161571428329
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 9,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 145541,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 227.5552839999982,
+          "p95": 247.2151789999989,
+          "p99": 247.2151789999989,
+          "max": 247.2151789999989,
+          "mean": 232.5646205714277
+        }
+      },
+      "modern": {
+        "states": 69655,
+        "status": "complete",
+        "arrayBytes": 3276800,
+        "ms": {
+          "n": 7,
+          "median": 16.855493000002753,
+          "p95": 18.643679000000702,
+          "p99": 18.643679000000702,
+          "max": 18.643679000000702,
+          "mean": 17.36926071428596
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 10,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 169176,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 300.4463170000017,
+          "p95": 318.327276,
+          "p99": 318.327276,
+          "max": 318.327276,
+          "mean": 303.32875085714267
+        }
+      },
+      "modern": {
+        "states": 58117,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 15.730066000000079,
+          "p95": 16.9824950000002,
+          "p99": 16.9824950000002,
+          "max": 16.9824950000002,
+          "mean": 15.857319142857055
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "T3 (−≥1)",
+      "maxOperands": 10,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 261005,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 501.61123600000064,
+          "p95": 514.4738979999966,
+          "p99": 514.4738979999966,
+          "max": 514.4738979999966,
+          "mean": 499.0244398571428
+        }
+      },
+      "modern": {
+        "states": 106318,
+        "status": "complete",
+        "arrayBytes": 3276800,
+        "ms": {
+          "n": 7,
+          "median": 28.420775999999023,
+          "p95": 29.921498999996402,
+          "p99": 29.921498999996402,
+          "max": 29.921498999996402,
+          "mean": 27.83068600000011
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 6,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 5346,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 6.025611000004574,
+          "p95": 12.51404800000455,
+          "p99": 12.51404800000455,
+          "max": 12.51404800000455,
+          "mean": 6.84323542857289
+        }
+      },
+      "modern": {
+        "states": 5346,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 0.9368240000039805,
+          "p95": 0.9817750000001979,
+          "p99": 0.9817750000001979,
+          "max": 0.9817750000001979,
+          "mean": 0.9261411428597057
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 6,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 5346,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 4.600119000002451,
+          "p95": 5.247587999998359,
+          "p99": 5.247587999998359,
+          "max": 5.247587999998359,
+          "mean": 4.730902285713195
+        }
+      },
+      "modern": {
+        "states": 5346,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 0.8549730000013369,
+          "p95": 0.9552949999997509,
+          "p99": 0.9552949999997509,
+          "max": 0.9552949999997509,
+          "mean": 0.8743359999997276
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 7,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 7204,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 8.982494000003499,
+          "p95": 9.264978999999585,
+          "p99": 9.264978999999585,
+          "max": 9.264978999999585,
+          "mean": 8.889851999999207
+        }
+      },
+      "modern": {
+        "states": 7204,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.3590899999981048,
+          "p95": 1.5051429999948596,
+          "p99": 1.5051429999948596,
+          "max": 1.5051429999948596,
+          "mean": 1.405202571427383
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 7,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 7204,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 8.647299999996903,
+          "p95": 9.526452999998583,
+          "p99": 9.526452999998583,
+          "max": 9.526452999998583,
+          "mean": 8.84250971428472
+        }
+      },
+      "modern": {
+        "states": 7204,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.4083019999961834,
+          "p95": 1.5336929999975837,
+          "p99": 1.5336929999975837,
+          "max": 1.5336929999975837,
+          "mean": 1.3932510000002887
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 8,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 8462,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 11.901778999999806,
+          "p95": 12.643230000001495,
+          "p99": 12.643230000001495,
+          "max": 12.643230000001495,
+          "mean": 11.784976857143713
+        }
+      },
+      "modern": {
+        "states": 8462,
+        "status": "complete",
+        "arrayBytes": 409600,
+        "ms": {
+          "n": 7,
+          "median": 1.959549999999581,
+          "p95": 2.0257300000012037,
+          "p99": 2.0257300000012037,
+          "max": 2.0257300000012037,
+          "mean": 1.9380934285706775
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 8,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 8462,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 11.508692999996128,
+          "p95": 11.681624999997439,
+          "p99": 11.681624999997439,
+          "max": 11.681624999997439,
+          "mean": 11.464863571427745
+        }
+      },
+      "modern": {
+        "states": 8462,
+        "status": "complete",
+        "arrayBytes": 409600,
+        "ms": {
+          "n": 7,
+          "median": 1.982350000005681,
+          "p95": 2.0151499999992666,
+          "p99": 2.0151499999992666,
+          "max": 2.0151499999992666,
+          "mean": 1.9509935714304447
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 9,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 9660,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 13.501403000002028,
+          "p95": 13.621774999999616,
+          "p99": 13.621774999999616,
+          "max": 13.621774999999616,
+          "mean": 13.4573664285729
+        }
+      },
+      "modern": {
+        "states": 9660,
+        "status": "complete",
+        "arrayBytes": 409600,
+        "ms": {
+          "n": 7,
+          "median": 2.194163000000117,
+          "p95": 2.2791139999972074,
+          "p99": 2.2791139999972074,
+          "max": 2.2791139999972074,
+          "mean": 2.1740912857120356
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 9,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 9660,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 13.722196000002441,
+          "p95": 13.862647999994806,
+          "p99": 13.862647999994806,
+          "max": 13.862647999994806,
+          "mean": 13.69616828571452
+        }
+      },
+      "modern": {
+        "states": 9660,
+        "status": "complete",
+        "arrayBytes": 409600,
+        "ms": {
+          "n": 7,
+          "median": 2.1523829999932786,
+          "p95": 2.194163000000117,
+          "p99": 2.194163000000117,
+          "max": 2.194163000000117,
+          "mean": 2.1584725714284496
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 10,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 10798,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 15.64744499999506,
+          "p95": 15.80671699999948,
+          "p99": 15.80671699999948,
+          "max": 15.80671699999948,
+          "mean": 15.640178857141498
+        }
+      },
+      "modern": {
+        "states": 10798,
+        "status": "complete",
+        "arrayBytes": 409600,
+        "ms": {
+          "n": 7,
+          "median": 2.38247599999886,
+          "p95": 2.4111159999956726,
+          "p99": 2.4111159999956726,
+          "max": 2.4111159999956726,
+          "mean": 2.3833971428570555
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D2 (×≤2)",
+      "maxOperands": 10,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 10798,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 15.40897099999711,
+          "p95": 15.681865000005928,
+          "p99": 15.681865000005928,
+          "max": 15.681865000005928,
+          "mean": 15.422344142859012
+        }
+      },
+      "modern": {
+        "states": 10798,
+        "status": "complete",
+        "arrayBytes": 409600,
+        "ms": {
+          "n": 7,
+          "median": 2.4167860000015935,
+          "p95": 2.775510999999824,
+          "p99": 2.775510999999824,
+          "max": 2.775510999999824,
+          "mean": 2.4954644285712027
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 6,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 3469,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 4.950534999996307,
+          "p95": 5.179467999994813,
+          "p99": 5.179467999994813,
+          "max": 5.179467999994813,
+          "mean": 4.95003457142801
+        }
+      },
+      "modern": {
+        "states": 2496,
+        "status": "complete",
+        "arrayBytes": 102400,
+        "ms": {
+          "n": 7,
+          "median": 0.5620780000026571,
+          "p95": 0.714879999999539,
+          "p99": 0.714879999999539,
+          "max": 0.714879999999539,
+          "mean": 0.5901644285705905
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 6,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 3469,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 4.9249140000029,
+          "p95": 5.196428000002925,
+          "p99": 5.196428000002925,
+          "max": 5.196428000002925,
+          "mean": 4.927935142857938
+        }
+      },
+      "modern": {
+        "states": 2496,
+        "status": "complete",
+        "arrayBytes": 102400,
+        "ms": {
+          "n": 7,
+          "median": 0.5509489999967627,
+          "p95": 0.5800579999995534,
+          "p99": 0.5800579999995534,
+          "max": 0.5800579999995534,
+          "mean": 0.5481569999995243
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 7,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 4440,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 7.881518000001961,
+          "p95": 8.172653000001446,
+          "p99": 8.172653000001446,
+          "max": 8.172653000001446,
+          "mean": 7.889485714286691
+        }
+      },
+      "modern": {
+        "states": 3627,
+        "status": "complete",
+        "arrayBytes": 102400,
+        "ms": {
+          "n": 7,
+          "median": 0.8151419999994687,
+          "p95": 0.8570130000007339,
+          "p99": 0.8570130000007339,
+          "max": 0.8570130000007339,
+          "mean": 0.8215279999993592
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 7,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 4440,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 8.478316999993694,
+          "p95": 13.168428000004496,
+          "p99": 13.168428000004496,
+          "max": 13.168428000004496,
+          "mean": 9.641847571427727
+        }
+      },
+      "modern": {
+        "states": 3627,
+        "status": "complete",
+        "arrayBytes": 102400,
+        "ms": {
+          "n": 7,
+          "median": 0.8347419999990962,
+          "p95": 1.2209179999990738,
+          "p99": 1.2209179999990738,
+          "max": 1.2209179999990738,
+          "mean": 0.9740617142857185
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 8,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 5313,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 10.137603000002855,
+          "p95": 10.602428999998665,
+          "p99": 10.602428999998665,
+          "max": 10.602428999998665,
+          "mean": 10.131356571428894
+        }
+      },
+      "modern": {
+        "states": 4589,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.092956000000413,
+          "p95": 1.3912510000009206,
+          "p99": 1.3912510000009206,
+          "max": 1.3912510000009206,
+          "mean": 1.1756432857146137
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 8,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 5313,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 10.095981999998912,
+          "p95": 10.342194999997446,
+          "p99": 10.342194999997446,
+          "max": 10.342194999997446,
+          "mean": 10.050132142856976
+        }
+      },
+      "modern": {
+        "states": 4589,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.1858779999965918,
+          "p95": 1.244568000001891,
+          "p99": 1.244568000001891,
+          "max": 1.244568000001891,
+          "mean": 1.1511342857141114
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 9,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 6183,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 12.132912000000942,
+          "p95": 13.165047000002232,
+          "p99": 13.165047000002232,
+          "max": 13.165047000002232,
+          "mean": 12.262296857144975
+        }
+      },
+      "modern": {
+        "states": 5472,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.4006309999967925,
+          "p95": 1.7254360000006272,
+          "p99": 1.7254360000006272,
+          "max": 1.7254360000006272,
+          "mean": 1.448334571428339
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 9,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 6183,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 12.237934000004316,
+          "p95": 12.459206999999878,
+          "p99": 12.459206999999878,
+          "max": 12.459206999999878,
+          "mean": 12.17734285714271
+        }
+      },
+      "modern": {
+        "states": 5472,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.3698310000036145,
+          "p95": 1.3859910000028322,
+          "p99": 1.3859910000028322,
+          "max": 1.3859910000028322,
+          "mean": 1.3508274285725617
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 10,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 7053,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 14.227243000001181,
+          "p95": 14.497136999998474,
+          "p99": 14.497136999998474,
+          "max": 14.497136999998474,
+          "mean": 14.15455342857084
+        }
+      },
+      "modern": {
+        "states": 6344,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.54210299999977,
+          "p95": 1.8562380000003031,
+          "p99": 1.8562380000003031,
+          "max": 1.8562380000003031,
+          "mean": 1.5735867142845694
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "D1 II + T3 + D2 II",
+      "maxOperands": 10,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 7053,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 14.541989000004833,
+          "p95": 15.106386999999813,
+          "p99": 15.106386999999813,
+          "max": 15.106386999999813,
+          "mean": 14.553067000000738
+        }
+      },
+      "modern": {
+        "states": 6344,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.5169429999950808,
+          "p95": 1.6169640000007348,
+          "p99": 1.6169640000007348,
+          "max": 1.6169640000007348,
+          "mean": 1.517901142856447
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 6,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 13626,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 17.692796000003,
+          "p95": 20.209033000006457,
+          "p99": 20.209033000006457,
+          "max": 20.209033000006457,
+          "mean": 18.162426857143664
+        }
+      },
+      "modern": {
+        "states": 7159,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.2528590000001714,
+          "p95": 1.3990310000008321,
+          "p99": 1.3990310000008321,
+          "max": 1.3990310000008321,
+          "mean": 1.2627991428577974
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 6,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 14126,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 17.275378999998793,
+          "p95": 18.60920900000201,
+          "p99": 18.60920900000201,
+          "max": 18.60920900000201,
+          "mean": 17.497335571428785
+        }
+      },
+      "modern": {
+        "states": 7460,
+        "status": "complete",
+        "arrayBytes": 204800,
+        "ms": {
+          "n": 7,
+          "median": 1.2745089999953052,
+          "p95": 1.3044200000003912,
+          "p99": 1.3044200000003912,
+          "max": 1.3044200000003912,
+          "mean": 1.2570901428553043
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 7,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 36381,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 61.48773299999448,
+          "p95": 75.64369500000612,
+          "p99": 75.64369500000612,
+          "max": 75.64369500000612,
+          "mean": 66.09453042857058
+        }
+      },
+      "modern": {
+        "states": 18185,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 3.9120479999983218,
+          "p95": 4.09980099999666,
+          "p99": 4.09980099999666,
+          "max": 4.09980099999666,
+          "mean": 3.9167199999989992
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 7,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 39439,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 65.88352500000474,
+          "p95": 68.24147200000152,
+          "p99": 68.24147200000152,
+          "max": 68.24147200000152,
+          "mean": 65.53527428571604
+        }
+      },
+      "modern": {
+        "states": 20324,
+        "status": "complete",
+        "arrayBytes": 819200,
+        "ms": {
+          "n": 7,
+          "median": 3.9769319999977597,
+          "p95": 4.1367949999985285,
+          "p99": 4.1367949999985285,
+          "max": 4.1367949999985285,
+          "mean": 4.023742285713005
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 8,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 81279,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 163.24671500000113,
+          "p95": 185.84737799999857,
+          "p99": 185.84737799999857,
+          "max": 185.84737799999857,
+          "mean": 167.35580257142905
+        }
+      },
+      "modern": {
+        "states": 36842,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 8.979360000004817,
+          "p95": 10.74849499999982,
+          "p99": 10.74849499999982,
+          "max": 10.74849499999982,
+          "mean": 9.387156714285084
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 8,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 94728,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 193.5225100000025,
+          "p95": 199.90941900000325,
+          "p99": 199.90941900000325,
+          "max": 199.90941900000325,
+          "mean": 192.65215057143047
+        }
+      },
+      "modern": {
+        "states": 45914,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 10.30639599999995,
+          "p95": 10.760386000001745,
+          "p99": 10.760386000001745,
+          "max": 10.760386000001745,
+          "mean": 10.308334857145383
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 9,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 154114,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 409.24622100000124,
+          "p95": 820.9235589999953,
+          "p99": 820.9235589999953,
+          "max": 820.9235589999953,
+          "mean": 466.8589334285695
+        }
+      },
+      "modern": {
+        "states": 61141,
+        "status": "complete",
+        "arrayBytes": 1638400,
+        "ms": {
+          "n": 7,
+          "median": 15.838667999996687,
+          "p95": 18.09175200000027,
+          "p99": 18.09175200000027,
+          "max": 18.09175200000027,
+          "mean": 16.245885285716213
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 9,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 197426,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 464.2122439999948,
+          "p95": 504.1221369999985,
+          "p99": 504.1221369999985,
+          "max": 504.1221369999985,
+          "mean": 472.3635982857127
+        }
+      },
+      "modern": {
+        "states": 86565,
+        "status": "complete",
+        "arrayBytes": 3276800,
+        "ms": {
+          "n": 7,
+          "median": 21.596731999998156,
+          "p95": 23.86063699999795,
+          "p99": 23.86063699999795,
+          "max": 23.86063699999795,
+          "mean": 21.77045085714365
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 10,
+      "magnitude": 500,
+      "maxTarget": 150,
+      "legacy": {
+        "states": 253045,
+        "complete": true,
+        "withinProductionBudget": true,
+        "ms": {
+          "n": 7,
+          "median": 725.5843720000048,
+          "p95": 767.8729910000038,
+          "p99": 767.8729910000038,
+          "max": 767.8729910000038,
+          "mean": 732.6243147142876
+        }
+      },
+      "modern": {
+        "states": 85331,
+        "status": "complete",
+        "arrayBytes": 3276800,
+        "ms": {
+          "n": 7,
+          "median": 24.552120000000286,
+          "p95": 25.949447999999393,
+          "p99": 25.949447999999393,
+          "max": 25.949447999999393,
+          "mean": 24.828190999999475
+        }
+      },
+      "mismatches": 0
+    },
+    {
+      "name": "boss pair 3≥1 5≥1 −≥1",
+      "maxOperands": 10,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "legacy": {
+        "states": 360018,
+        "complete": true,
+        "withinProductionBudget": false,
+        "ms": {
+          "n": 7,
+          "median": 1006.4952229999981,
+          "p95": 1081.3490449999954,
+          "p99": 1081.3490449999954,
+          "max": 1081.3490449999954,
+          "mean": 1027.6566662857128
+        }
+      },
+      "modern": {
+        "states": 138483,
+        "status": "complete",
+        "arrayBytes": 6553600,
+        "ms": {
+          "n": 7,
+          "median": 39.98741600000358,
+          "p95": 51.33957299999747,
+          "p99": 51.33957299999747,
+          "max": 51.33957299999747,
+          "mean": 41.28695471428676
+        }
+      },
+      "mismatches": 0
+    }
+  ],
+  "population": [
+    {
+      "maxOperands": 6,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "ms": {
+        "n": 150,
+        "median": 0.22840400000131922,
+        "p95": 2.0514800000019022,
+        "p99": 3.6131619999941904,
+        "max": 10.801955000002636,
+        "mean": 0.4981130400004622
+      },
+      "states": {
+        "n": 150,
+        "median": 1120,
+        "p95": 6276,
+        "p99": 11686,
+        "max": 12293,
+        "mean": 1924.6533333333334
+      },
+      "statuses": {
+        "complete": 130,
+        "unsatisfiable-within-bound": 9,
+        "contradictory": 11
+      }
+    },
+    {
+      "maxOperands": 8,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "ms": {
+        "n": 150,
+        "median": 0.8180960000026971,
+        "p95": 11.514908999997715,
+        "p99": 23.99066699999821,
+        "max": 27.917534999993222,
+        "mean": 2.8279183066668825
+      },
+      "states": {
+        "n": 150,
+        "median": 5707,
+        "p95": 59458,
+        "p99": 125816,
+        "max": 138126,
+        "mean": 15613.853333333333
+      },
+      "statuses": {
+        "complete": 130,
+        "unsatisfiable-within-bound": 9,
+        "contradictory": 11
+      }
+    },
+    {
+      "maxOperands": 10,
+      "magnitude": 1000,
+      "maxTarget": 500,
+      "ms": {
+        "n": 150,
+        "median": 3.2274640000032377,
+        "p95": 73.07261200000357,
+        "p99": 219.3707179999983,
+        "max": 398.8835889999973,
+        "mean": 19.23909208000007
+      },
+      "states": {
+        "n": 150,
+        "median": 18148,
+        "p95": 330685,
+        "p99": 733162,
+        "max": 937685,
+        "mean": 74276.79333333333
+      },
+      "statuses": {
+        "complete": 130,
+        "unsatisfiable-within-bound": 9,
+        "contradictory": 11
+      }
+    }
+  ],
+  "generation": {
+    "cold": {
+      "accepted": 40,
+      "ms": {
+        "n": 40,
+        "median": 0.09319099999993341,
+        "p95": 9.480788000000757,
+        "p99": 27.52313700000377,
+        "max": 27.52313700000377,
+        "mean": 2.2365226499998245
+      },
+      "cacheEntries": 15,
+      "cacheHits": 4515,
+      "cacheMisses": 15
+    },
+    "warm": {
+      "accepted": 40,
+      "ms": {
+        "n": 40,
+        "median": 0.07685199999832548,
+        "p95": 2.6008719999954337,
+        "p99": 3.01126999999542,
+        "max": 3.01126999999542,
+        "mean": 0.4583185750001576
+      },
+      "cacheEntries": 15,
+      "cacheHits": 9045,
+      "cacheMisses": 15
+    }
+  },
+  "chunking": [
+    {
+      "expansionsPerChunk": 500,
+      "chunks": 130,
+      "states": 95336,
+      "chunkMs": {
+        "n": 130,
+        "median": 0.16937400000460912,
+        "p95": 0.38239700000121957,
+        "p99": 1.2880650000006426,
+        "max": 1.8552169999966281,
+        "mean": 0.225674338461473
+      },
+      "totalMs": 29.33766399999149
+    },
+    {
+      "expansionsPerChunk": 2000,
+      "chunks": 33,
+      "states": 95336,
+      "chunkMs": {
+        "n": 33,
+        "median": 0.65740299999743,
+        "p95": 1.7830859999958193,
+        "p99": 2.4986299999945913,
+        "max": 2.4986299999945913,
+        "mean": 0.7524613333327138
+      },
+      "totalMs": 24.831223999979557
+    },
+    {
+      "expansionsPerChunk": 8000,
+      "chunks": 9,
+      "states": 95336,
+      "chunkMs": {
+        "n": 9,
+        "median": 2.7301140000054147,
+        "p95": 4.5378100000016275,
+        "p99": 4.5378100000016275,
+        "max": 4.5378100000016275,
+        "mean": 2.7421200000009978
+      },
+      "totalMs": 24.67908000000898
+    }
+  ],
+  "memory": [
+    {
+      "name": "base 6 (production domain)",
+      "states": 6898,
+      "status": "complete",
+      "retainedBytes": 463032,
+      "bytesPerState": 67,
+      "arrayBytes": 204800
+    },
+    {
+      "name": "base 8, magnitude 1000",
+      "states": 37254,
+      "status": "complete",
+      "retainedBytes": 3510304,
+      "bytesPerState": 94,
+      "arrayBytes": 1638400
+    },
+    {
+      "name": "base 10, magnitude 1000",
+      "states": 95336,
+      "status": "complete",
+      "retainedBytes": 6979584,
+      "bytesPerState": 73,
+      "arrayBytes": 3276800
+    },
+    {
+      "name": "3 = 5 = 7 counts, 10 operands",
+      "states": 74483,
+      "status": "complete",
+      "retainedBytes": 7010237,
+      "bytesPerState": 94,
+      "arrayBytes": 3276800
+    }
+  ],
+  "cacheMemory": {
+    "entries": 12,
+    "retainedBytes": 9394392
+  }
+}
