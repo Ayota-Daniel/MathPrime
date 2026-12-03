@@ -2,7 +2,7 @@ import { BALANCE, expire, puzzleScore, starsFor } from './cards';
 import { Generator } from './generator';
 import type { RogueGenerator } from './generator';
 import { RECENT_ENCOUNTERS } from './difficulty';
-import { progressiveHint } from './hints';
+import { catalogueHint, progressiveHint } from './hints';
 import { inspectPuzzleExpression, puzzleValue } from './r47/answer';
 import { DEFAULT_CONFIG, phaseAt, random, totalStages } from './model';
 import type { Config, Run, Puzzle } from './model';
@@ -58,7 +58,11 @@ function succeed(run: Run, stars: number, operands: number, generator: RogueGene
     run.defeatedBosses.push(phase.act);
     run.score += run.config.bossRewards[phase.act - 1];
     const bossPoints = run.config.bossRewards[phase.act - 1];
-    event(run, 'boss-defeated', { act: phase.act, points: bossPoints });
+    if (run.config.r47?.bossHintRecharge) {
+      const restored = Number(run.hints < run.config.hints);
+      run.hints += restored;
+      event(run, 'boss-defeated', { act: phase.act, points: bossPoints, hintRecharge: restored });
+    } else event(run, 'boss-defeated', { act: phase.act, points: bossPoints });
   }
   run.bestScore = Math.max(run.bestScore, run.score);
   if (run.stage === totalStages(run.config)) {
@@ -119,7 +123,8 @@ export function transition(previous: Run, action: Action, generator: RogueGenera
   }
   if (action.type === 'hint' && run.status === 'playing') {
     if (run.hints <= 0) throw new Error('no-hints');
-    const information = progressiveHint(run.current!, run.hintsUsed);
+    const information = run.config.r47?.progressiveHints ? catalogueHint(run.current!, run.hintsUsed) : progressiveHint(run.current!, run.hintsUsed);
+    if (!information) return run;
     run.hints--; run.hintsUsed++;
     event(run, 'hint', { information, hints: run.hints });
     return run;
