@@ -90,9 +90,10 @@ et `apps/mobile/assets/sfx/`. Le Web les joue par Web Audio, avec un bip de seco
 fichier n’est pas chargé ; Android les lit par Expo Audio. `npm run sfx` les régénère.
 Le choix du son pour chaque transition Rogue vient du moteur (`@shortest/engine/sound`).
 
-`tools/gen-music.cjs` produit une boucle synthétique de 12 secondes. Les quatre fichiers
-musicaux main/Rogue Web/mobile sont actuellement identiques : ce sont des placeholders,
-pas les compositions finales. `npm run assets` régénère bruitages et musique.
+Les musiques de fond sont les versions longues validées : « Cahier lo-fi » (69 s) pour le jeu et
+« Chiptune » (58 s) pour Rogue, `music.mp3` et `music-rogue.mp3`, mêmes fichiers sur les deux plateformes.
+Le Web les boucle par Web Audio, sans trou au raccord ; Android par Expo Audio. `npm run music`
+les régénère, `npm run assets` régénère bruitages et musiques.
 `branding/official/` contient le logo officiel ; `tools/brand/build_icons.py` en dérive les icônes
 Web et Android (voir [branding/README.md](branding/README.md)). Les concepts SVG historiques restent dans `branding/`.
 

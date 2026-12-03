@@ -1,6 +1,6 @@
 # MathPrime — Registre des décisions
 
-Mise à jour du 3 décembre 2026 pour R4.6.2. Ce registre complète les documents des anciens jalons sans les réécrire. Il distingue les décisions du projet, l’état implémenté et les propositions de production.
+Mise à jour du 3 décembre 2026 pour R4.6.3. Ce registre complète les documents des anciens jalons sans les réécrire. Il distingue les décisions du projet, l’état implémenté et les propositions de production.
 
 ## Décisions en vigueur depuis R4.6
 
@@ -40,7 +40,7 @@ Mise à jour du 3 décembre 2026 pour R4.6.2. Ce registre complète les document
 |---|---|
 | Validé et livré | Bruitages « Crayon » (choix du propriétaire, 2 décembre 2026) pour select, success, fail, tick, timeup et record. Les six sons sont repris à l’identique de la page d’écoute et partagés par le Web et Android. Ils remplacent les sons provisoires d’AU-01. |
 | Proposition branchée, à valider à l’écoute | Onze sons Crayon complémentaires : chiffre, opérateur, effacer, réussite 1 et 3 étoiles, indice, carte, amélioration, boss (aussi à l’entrée en survie), victoire officielle et défaite. Ils ne changent aucune règle et peuvent être retirés un par un. |
-| Proposition non intégrée | Musiques n° 1 en versions longues (jeu lo-fi 69 s, Rogue chiptune 58 s), demandées le 30 novembre et pas encore validées. Le jeu garde ses musiques et réglages actuels. Musique adaptative toujours à la feuille de route (AU-02). |
+| Validé le 3 décembre, livré en R4.6.3 | Musiques de fond : jeu n° 1 « Cahier lo-fi », version longue (69 s), et Rogue n° 1 « Chiptune », version longue (58 s), sur Web et Android. Elles remplacent les boucles provisoires de 12 s d’AU-01. Musique adaptative toujours à la feuille de route (AU-02). [Rapport R4.6.3](R4.6.3-background-music.md) |
 | Validé et livré | Logo officiel généré par Codex, archivé dans `branding/official/` et décliné sans retouche en favicon, icônes Web, icône et icône adaptative Android, écran de démarrage et logo de l’accueil. L’identifiant de l’application ne change pas. |
 
 [Rapport R4.6.2](R4.6.2-sound-brand-integration.md) · [Page d’écoute](https://claude.ai/artifact/J2rUsRZxowQRvJDEozha5D)
