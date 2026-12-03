@@ -31,7 +31,10 @@ export function Home() {
   return (
     <>
       <header className="flex items-center justify-between px-5 pt-[22px] pb-2.5">
-        <h1 className="hand m-0 text-[26px] font-black text-ink tracking-[-0.01em]">MathPrime</h1>
+        <h1 className="hand m-0 flex items-center gap-2.5 text-[26px] font-black text-ink tracking-[-0.01em]">
+          <img src={`${import.meta.env.BASE_URL}icon-192.png`} alt="" width={36} height={36} className="rounded-[9px] border-[1.5px] border-graphite" />
+          MathPrime
+        </h1>
         <div className="flex gap-2">
           {streak > 0 && <StreakPill value={streak} />}
           <Link to="/stats" className="pill gap-2" aria-label={`Rang ${rank}, voir mes statistiques`}>

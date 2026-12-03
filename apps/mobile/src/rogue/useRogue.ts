@@ -5,7 +5,9 @@ import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { RogueController } from "@shortest/engine/rogue-v1/controller";
 import type { RogueAction } from "@shortest/engine/rogue-v1/controller";
+import { rogueSoundCue } from "@shortest/engine/sound";
 import { createNativeRogueStorage } from "./adapter";
+import { audio } from "../audio";
 
 const adapter = createNativeRogueStorage(AsyncStorage);
 export function useRogue() {
@@ -46,6 +48,16 @@ export function useRogue() {
       listener.remove();
       controller.dispose();
     };
+  }, [controller]);
+  useEffect(() => {
+    // Sons Rogue : déduits du changement de vue, sans toucher au contrôleur.
+    let previous = controller.getSnapshot();
+    return controller.subscribe(() => {
+      const next = controller.getSnapshot();
+      const cue = rogueSoundCue(previous, next);
+      previous = next;
+      if (cue) void audio.play(cue);
+    });
   }, [controller]);
   async function send(action: RogueAction) {
     if (locked.current || !view.hydrated) return;

@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RogueWebController } from "./controller";
 import type { WebAction } from "./controller";
 import { rogueWebStorage } from "./storage";
+import { rogueSoundCue } from "@shortest/engine/sound";
+import { audio } from "../lib/audio";
 
 export function useRogueSession() {
   const [controller] = useState(
@@ -52,6 +54,16 @@ export function useRogueSession() {
       document.removeEventListener("visibilitychange", visibility);
       controller.dispose();
     };
+  }, [controller]);
+  useEffect(() => {
+    // Sons Rogue : déduits du changement de vue, sans toucher au contrôleur.
+    let previous = controller.getSnapshot();
+    return controller.subscribe(() => {
+      const next = controller.getSnapshot();
+      const cue = rogueSoundCue(previous, next);
+      previous = next;
+      if (cue) audio.play(cue);
+    });
   }, [controller]);
   function send(action: WebAction) {
     if (busyRef.current || !view.hydrated) return;

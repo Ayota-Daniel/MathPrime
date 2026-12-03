@@ -118,9 +118,9 @@ export function Play({ route, navigation }: NativeStackScreenProps<RootStack, 'P
             {s.rules.operations.map((o) => <Key key={o} label={sym(o)} aria={OP_NAME[o]} kind="op" disabled={sel !== null && !selOp} onPress={() => press(o, sel ?? undefined)} />)}
           </View>
           <View style={{ flexDirection: 'row', gap: 12 }}>
-            {allowHint && <Button label="Indice" height={48} style={{ flex: 1 }} icon={<Lightbulb size={18} color={C.graphite} />} onPress={hint} disabled={s.hintsUsed >= total} />}
-            <Button label="Effacer" height={48} style={{ flex: 1 }} icon={<Delete size={18} color={C.graphite} />} onPress={() => del(sel ?? undefined)} />
-            <Button label="Vider" height={48} style={{ flex: 1 }} icon={<RotateCcw size={17} color={C.graphite} />} onPress={clear} />
+            {allowHint && <Button label="Indice" height={48} style={{ flex: 1 }} icon={<Lightbulb size={18} color={C.graphite} />} sound="hint" onPress={hint} disabled={s.hintsUsed >= total} />}
+            <Button label="Effacer" height={48} style={{ flex: 1 }} icon={<Delete size={18} color={C.graphite} />} sound="erase" onPress={() => del(sel ?? undefined)} />
+            <Button label="Vider" height={48} style={{ flex: 1 }} icon={<RotateCcw size={17} color={C.graphite} />} sound="erase" onPress={clear} />
           </View>
           <Button variant="ink" label={s.dailySaving ? 'Enregistrement…' : 'Valider'} height={58} icon={<Check size={20} strokeWidth={2.6} color={C.white} />} onPress={submit} disabled={!s.input || s.dailySaving} />
           {!allowHint && <Text style={{ textAlign: 'center', color: C.mine, fontSize: 12.5 }}>En chrono, pas d'indice : chaque seconde compte.</Text>}
