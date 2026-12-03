@@ -55,10 +55,12 @@ export function mandatoryBossRules(phase: Phase): Constraint[] {
 }
 
 export function families(phase: Phase): Family[] {
-  const minimum = phase.survival ? (phase.survival <= 3 ? 6 : 7) : phase.act === 1 ? 3 : 5;
+  const tighter = phase.act === 2 ? phase.index === (phase.boss ? 1 : 2)
+    : phase.act === 3 && (phase.boss || phase.index > 0);
+  const minimum = phase.survival ? (phase.survival <= 3 ? 6 : 7) : phase.act === 1 ? 3 : tighter ? 6 : 5;
   const maximum = phase.survival ? 8 : phase.act === 1 ? 5 : phase.act === 2 ? 6 : 7;
   const option = (name: string, experimental: Constraint[]): Family => ({ name, minimum, maximum, experimental });
-  const window = option('fenêtre compatible', []);
+  const window = { ...option('fenêtre compatible', []), minimum: tighter ? 5 : minimum };
   const reserve = { ...window, name: 'secours compatible', minimum: 3, maximum: 8 };
   if (phase.act === 1) return [window, reserve];
   const alternation = option('alternance', [{ type: 'no-adjacent-equal-operators' }]);
