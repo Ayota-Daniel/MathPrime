@@ -5,7 +5,7 @@ import type { Puzzle } from './difficulty';
 import {
   BASE_RULES, validateAnswer, scorePuzzle, rankForXp, breaksStreak,
   classicCurriculum, dailyPuzzle, freeSkillPick, adjustLevel, dateKey, FREESKILL_START,
-  newRogueRun, rogueOnSolve, rogueOnFail, applyModifier, draftModifiers, isModifierCompatible, exprTokens, editExpression, hintStarCeiling,
+  newRogueRun, rogueOnSolve, rogueOnFail, applyModifier, draftModifiers, isModifierCompatible, exprTokens, editExpression, isExpressionOperator, operatorInsertionStart, hintStarCeiling,
   type Rules, type Mode, type Reason, type RogueRun, type RogueModifier,
 } from './game-engine';
 import { pickRoguePuzzle } from './rogue-puzzles';
@@ -24,7 +24,7 @@ export interface Feedback {
 
 export interface Session {
   mode: Mode; rules: Rules; table: Puzzle[];
-  puzzle: Puzzle; optimalOperands: number; input: string;
+  puzzle: Puzzle; optimalOperands: number; input: string; selectedToken: number | null;
   index: number; score: number;
   level: Diff; fails: number; secondsLeft: number; maxSeconds: number;
   streak: number;
@@ -47,6 +47,7 @@ export interface GameState extends Omit<SaveState, 'version'> {
   resetProgress: () => void;
   start: (mode: Mode, table: Puzzle[], classicIndex?: number) => void;
   /** `at` : indice d'un élément de l'expression à remplacer (press) ou à retirer (del) au lieu de la fin. */
+  selectToken: (at: number) => void;
   press: (tok: string, at?: number) => void; del: (at?: number) => void; clear: () => void;
   hint: () => void;
   submit: () => void; tick: () => void; next: () => void;
@@ -66,7 +67,7 @@ function pickTablePuzzle(mode: Exclude<Mode, 'rogue'>, table: Puzzle[], level: D
 }
 
 function stopRogueSelection(session: Session, run: RogueRun): Session {
-  return { ...session, rogue: { ...run, over: true }, draft: null, feedback: null, input: '' };
+  return { ...session, rogue: { ...run, over: true }, draft: null, feedback: null, input: '', selectedToken: null };
 }
 
 export function createGameStore(storage: Storage, leaderboard?: LeaderboardClient, now: () => Date = () => new Date()) {
@@ -133,7 +134,7 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
       set({
         rogueSelectionFailed: false,
         session: {
-          mode, rules, table, puzzle, optimalOperands, input: '', index, score: 0,
+          mode, rules, table, puzzle, optimalOperands, input: '', selectedToken: null, index, score: 0,
           level, fails: 0, secondsLeft: maxSeconds, maxSeconds, streak: get().streakByMode[mode] ?? 0,
           dailyDate: mode === 'daily' ? today : null,
           dailyTraining: mode === 'daily' && (get().dailyDone === today || pendingDailyRewards.has(today)),
@@ -144,21 +145,39 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
       });
     },
 
+    selectToken(at) {
+      const session = get().session;
+      if (!session || session.feedback || session.dailySaving) return;
+      if (!Number.isInteger(at) || at < 0 || at >= exprTokens(session.input).length) return;
+      set({ session: { ...session, selectedToken: session.selectedToken === at ? null : at } });
+    },
     press(tok, at) {
       const s = get().session;
       if (!s || s.feedback || s.dailySaving || s.draft || s.rogue?.over) return;
-      set({ session: { ...s, input: typeof at === 'number' ? editExpression(s.input, at, tok) : s.input + tok } });
+      const operator = isExpressionOperator(tok);
+      if (operator && (!s.input || !s.rules.operations.includes(tok))) return;
+      const input = typeof at === 'number'
+        ? editExpression(s.input, at, tok)
+        : s.input.slice(0, operator ? operatorInsertionStart(s.input, s.input.length) : s.input.length) + tok;
+      if (input !== s.input) set({ session: { ...s, input, selectedToken: null } });
     },
     del(at) {
-      set((st) => {
-        const s = st.session;
-        if (!s || s.dailySaving) return {};
-        // `at` n'est pris que s'il s'agit d'un nombre : un gestionnaire d'événement peut passer son événement.
-        const input = typeof at === 'number' ? editExpression(s.input, at, null) : s.input.replace(/[+\-*]?\d+$|.$/, '');
-        return { session: { ...s, input } };
-      });
+      const s = get().session;
+      if (!s || s.dailySaving) return;
+      if (typeof at !== 'number') {
+        set({ session: { ...s, input: s.input.replace(/\d+$|.$/, ''), selectedToken: null } });
+        return;
+      }
+      const input = editExpression(s.input, at, null);
+      if (input === s.input) return;
+      const remaining = exprTokens(input);
+      const deletedOperator = isExpressionOperator(exprTokens(s.input)[at]);
+      // Keep the equivalent editable cell on the right, or the nearest cell of its kind on the left.
+      let selectedToken = Math.min(at, remaining.length - 1);
+      if (selectedToken >= 0 && isExpressionOperator(remaining[selectedToken]) !== deletedOperator) selectedToken--;
+      set({ session: { ...s, input, selectedToken: selectedToken < 0 ? null : selectedToken } });
     },
-    clear() { set((st) => st.session && !st.session.dailySaving ? { session: { ...st.session, input: '' } } : {}); },
+    clear() { set((st) => st.session && !st.session.dailySaving ? { session: { ...st.session, input: '', selectedToken: null } } : {}); },
     clearSoftFeedback() { set((st) => st.session ? { session: { ...st.session, feedback: null } } : {}); },
 
     hint() {
@@ -174,7 +193,7 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
       if (s.mode === 'daily' && pendingDailyRewards.has(today)) return;
       if (s.mode === 'daily' && s.dailyDate !== today) {
         const puzzle = pickTablePuzzle('daily', s.table, s.level, s.index, now());
-        set({ session: { ...s, puzzle, optimalOperands: puzzle.operands, dailyDate: today, dailyTraining: st.dailyDone === today, input: '', feedback: null, hintsUsed: 0 } });
+        set({ session: { ...s, puzzle, optimalOperands: puzzle.operands, dailyDate: today, dailyTraining: st.dailyDone === today, input: '', selectedToken: null, feedback: null, hintsUsed: 0 } });
         return;
       }
       const dailyTraining = s.mode === 'daily' && st.dailyDone === today;
@@ -319,7 +338,7 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
         const today = dateKey(now());
         if (s.dailyDate !== today) {
           const puzzle = pickTablePuzzle('daily', s.table, s.level, s.index, now());
-          set({ session: { ...s, puzzle, optimalOperands: puzzle.operands, dailyDate: today, dailyTraining: st.dailyDone === today, input: '', feedback: null, hintsUsed: 0 } });
+          set({ session: { ...s, puzzle, optimalOperands: puzzle.operands, dailyDate: today, dailyTraining: st.dailyDone === today, input: '', selectedToken: null, feedback: null, hintsUsed: 0 } });
           return;
         }
         if (!s.feedback) return;
@@ -337,7 +356,7 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
           if (r.shouldDraft) {
             const draft = draftModifiers(Math.random, 3, run.rules);
             if (draft.length > 0) {
-              set({ session: { ...s, rogue: run, draft, feedback: null, input: '', hintsUsed: 0 } });
+              set({ session: { ...s, rogue: run, draft, feedback: null, input: '', selectedToken: null, hintsUsed: 0 } });
               return;
             }
           }
@@ -351,7 +370,7 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
           return;
         }
         const optimalOperands = puzzle.operands;
-        set({ session: { ...s, rogue: run, rules: run.rules, puzzle, optimalOperands, input: '', feedback: null, hintsUsed: 0 } });
+        set({ session: { ...s, rogue: run, rules: run.rules, puzzle, optimalOperands, input: '', selectedToken: null, feedback: null, hintsUsed: 0 } });
         return;
       }
 
@@ -361,14 +380,14 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
         if (advance) set({ classicProgress: Math.max(st.classicProgress, index) });
         const puzzle = pickTablePuzzle('classic', s.table, s.level, index);
         const optimalOperands = puzzle.operands;
-        set({ session: { ...s, index, puzzle, optimalOperands, input: '', feedback: null, hintsUsed: 0 } });
+        set({ session: { ...s, index, puzzle, optimalOperands, input: '', selectedToken: null, feedback: null, hintsUsed: 0 } });
         if (advance) save(get);
         return;
       }
 
       if (s.mode === 'daily') {
         const puzzle = pickTablePuzzle('daily', s.table, s.level, s.index, now());
-        set({ session: { ...s, index: s.index + 1, puzzle, optimalOperands: puzzle.operands, dailyTraining: st.dailyDone === s.dailyDate, input: '', feedback: null, hintsUsed: 0 } });
+        set({ session: { ...s, index: s.index + 1, puzzle, optimalOperands: puzzle.operands, dailyTraining: st.dailyDone === s.dailyDate, input: '', selectedToken: null, feedback: null, hintsUsed: 0 } });
         return;
       }
 
@@ -378,7 +397,7 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
       const puzzle = pickTablePuzzle(s.mode, s.table, level, index);
       const optimalOperands = puzzle.operands;
       const maxSeconds = s.mode === 'freeskill' ? FREE_BASE_SECONDS + (level - 1) * 8 : 0;
-      set({ session: { ...s, level, fails, index, puzzle, optimalOperands, input: '', feedback: null, hintsUsed: 0, secondsLeft: maxSeconds, maxSeconds } });
+      set({ session: { ...s, level, fails, index, puzzle, optimalOperands, input: '', selectedToken: null, feedback: null, hintsUsed: 0, secondsLeft: maxSeconds, maxSeconds } });
     },
 
     chooseModifier(mod) {
@@ -393,7 +412,7 @@ export function createGameStore(storage: Storage, leaderboard?: LeaderboardClien
         return;
       }
       const optimalOperands = puzzle.operands;
-      set({ session: { ...s, rogue: run, rules: run.rules, puzzle, optimalOperands, input: '', feedback: null, draft: null, hintsUsed: 0 } });
+      set({ session: { ...s, rogue: run, rules: run.rules, puzzle, optimalOperands, input: '', selectedToken: null, feedback: null, draft: null, hintsUsed: 0 } });
     },
 
     quit() { set({ session: null, rogueSelectionFailed: false }); },

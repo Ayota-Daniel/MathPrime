@@ -1,0 +1,611 @@
+{
+  "seed": 42,
+  "runsPerPolicy": 100,
+  "survivalPuzzles": 12,
+  "results": [
+    {
+      "policy": "prudent",
+      "summary": {
+        "officialVictories": 97,
+        "blocked": 0,
+        "meanScore": 8623.34,
+        "bestScore": 11953,
+        "maxProgress": 28,
+        "meanProgress": 26.47,
+        "bossVictories": [
+          99,
+          97,
+          97
+        ],
+        "endings": {
+          "simulation-survival-limit": 75,
+          "incorrect-terminal-answer": 14,
+          "timeout": 11
+        },
+        "chosenCards": {
+          "T4": 174,
+          "T2": 91,
+          "T5": 103,
+          "T3": 12,
+          "E3": 33,
+          "E2": 45,
+          "D1": 10,
+          "D3": 9,
+          "D4": 14,
+          "D2": 1
+        },
+        "warnings": 0
+      }
+    },
+    {
+      "policy": "equilibre",
+      "summary": {
+        "officialVictories": 69,
+        "blocked": 0,
+        "meanScore": 7129.5,
+        "bestScore": 14546,
+        "maxProgress": 28,
+        "meanProgress": 19.65,
+        "bossVictories": [
+          97,
+          88,
+          69
+        ],
+        "endings": {
+          "simulation-survival-limit": 28,
+          "timeout": 32,
+          "incorrect-terminal-answer": 40
+        },
+        "chosenCards": {
+          "T4": 148,
+          "T2": 68,
+          "T5": 41,
+          "D1": 37,
+          "E2": 56,
+          "D3": 51,
+          "T3": 31,
+          "D4": 17,
+          "E3": 6,
+          "D2": 3
+        },
+        "warnings": 0
+      }
+    },
+    {
+      "policy": "temeraire",
+      "summary": {
+        "officialVictories": 19,
+        "blocked": 0,
+        "meanScore": 2491.15,
+        "bestScore": 11320,
+        "maxProgress": 28,
+        "meanProgress": 9.85,
+        "bossVictories": [
+          77,
+          38,
+          19
+        ],
+        "endings": {
+          "timeout": 55,
+          "incorrect-terminal-answer": 42,
+          "simulation-survival-limit": 3
+        },
+        "chosenCards": {
+          "T1": 59,
+          "D2": 27,
+          "E2": 42,
+          "D1": 16,
+          "E3": 10,
+          "E1": 82,
+          "T3": 27,
+          "D4": 5,
+          "T4": 25,
+          "D3": 9
+        },
+        "warnings": 0
+      }
+    }
+  ],
+  "encounters": {
+    "act1": {
+      "attempts": 1690,
+      "operands": {
+        "mean": 4.01,
+        "min": 2,
+        "median": 4,
+        "max": 6
+      },
+      "constraints": {
+        "mean": 0.42,
+        "min": 0,
+        "median": 0,
+        "max": 2
+      },
+      "restrictionImpact": {
+        "restrictive": 716
+      },
+      "witnessShapes": 55,
+      "optimalSequences": {
+        "mean": 21.84,
+        "min": 1,
+        "median": 6,
+        "max": 327
+      },
+      "pools": {
+        "mean": 145.1,
+        "min": 141,
+        "median": 147,
+        "max": 150
+      },
+      "selectedPools": {
+        "mean": 110.01,
+        "min": 45,
+        "median": 134,
+        "max": 147
+      },
+      "precisionTwoStars": 0,
+      "seconds": {
+        "mean": 100.32,
+        "min": 80.75,
+        "median": 95,
+        "max": 125
+      },
+      "livesAtStart": {
+        "mean": 2.56,
+        "min": 1,
+        "median": 3,
+        "max": 3
+      },
+      "hintsAtStart": {
+        "mean": 2.66,
+        "min": 0,
+        "median": 3,
+        "max": 3
+      },
+      "activeEffects": {
+        "mean": 0.49,
+        "min": 0,
+        "median": 0,
+        "max": 1
+      }
+    },
+    "act2": {
+      "attempts": 1445,
+      "operands": {
+        "mean": 4.93,
+        "min": 3,
+        "median": 5,
+        "max": 6
+      },
+      "constraints": {
+        "mean": 1.03,
+        "min": 0,
+        "median": 1,
+        "max": 3
+      },
+      "restrictionImpact": {
+        "restrictive": 1488
+      },
+      "witnessShapes": 82,
+      "optimalSequences": {
+        "mean": 59.81,
+        "min": 1,
+        "median": 26,
+        "max": 684
+      },
+      "pools": {
+        "mean": 88.83,
+        "min": 19,
+        "median": 127,
+        "max": 149
+      },
+      "selectedPools": {
+        "mean": 57.83,
+        "min": 4,
+        "median": 49,
+        "max": 134
+      },
+      "precisionTwoStars": 0,
+      "seconds": {
+        "mean": 109.06,
+        "min": 87,
+        "median": 105,
+        "max": 130
+      },
+      "livesAtStart": {
+        "mean": 2.27,
+        "min": 1,
+        "median": 2,
+        "max": 3
+      },
+      "hintsAtStart": {
+        "mean": 1.8,
+        "min": 0,
+        "median": 2,
+        "max": 3
+      },
+      "activeEffects": {
+        "mean": 1.15,
+        "min": 0,
+        "median": 1,
+        "max": 2
+      }
+    },
+    "act3": {
+      "attempts": 1383,
+      "operands": {
+        "mean": 5.56,
+        "min": 4,
+        "median": 6,
+        "max": 6
+      },
+      "constraints": {
+        "mean": 2.15,
+        "min": 1,
+        "median": 2,
+        "max": 4
+      },
+      "restrictionImpact": {
+        "restrictive": 2649,
+        "already-satisfied-by-all-optima": 329
+      },
+      "witnessShapes": 58,
+      "optimalSequences": {
+        "mean": 108.79,
+        "min": 1,
+        "median": 64,
+        "max": 684
+      },
+      "pools": {
+        "mean": 67.39,
+        "min": 14,
+        "median": 27,
+        "max": 142
+      },
+      "selectedPools": {
+        "mean": 46.45,
+        "min": 10,
+        "median": 26,
+        "max": 99
+      },
+      "precisionTwoStars": 676,
+      "seconds": {
+        "mean": 117.45,
+        "min": 90.95,
+        "median": 115,
+        "max": 152
+      },
+      "livesAtStart": {
+        "mean": 2.25,
+        "min": 1,
+        "median": 2,
+        "max": 3
+      },
+      "hintsAtStart": {
+        "mean": 1.12,
+        "min": 0,
+        "median": 1,
+        "max": 3
+      },
+      "activeEffects": {
+        "mean": 1.32,
+        "min": 0,
+        "median": 1,
+        "max": 3
+      }
+    },
+    "survival1to3": {
+      "attempts": 588,
+      "operands": {
+        "mean": 6,
+        "min": 6,
+        "median": 6,
+        "max": 6
+      },
+      "constraints": {
+        "mean": 0.24,
+        "min": 0,
+        "median": 0,
+        "max": 2
+      },
+      "restrictionImpact": {
+        "restrictive": 142
+      },
+      "witnessShapes": 16,
+      "optimalSequences": {
+        "mean": 134.04,
+        "min": 36,
+        "median": 151,
+        "max": 438
+      },
+      "pools": {
+        "mean": 5.51,
+        "min": 2,
+        "median": 4,
+        "max": 35
+      },
+      "selectedPools": {
+        "mean": 5.12,
+        "min": 2,
+        "median": 4,
+        "max": 33
+      },
+      "precisionTwoStars": 0,
+      "seconds": {
+        "mean": 133.79,
+        "min": 121,
+        "median": 133,
+        "max": 147
+      },
+      "livesAtStart": {
+        "mean": 2.02,
+        "min": 1,
+        "median": 2,
+        "max": 3
+      },
+      "hintsAtStart": {
+        "mean": 0.66,
+        "min": 0,
+        "median": 0,
+        "max": 3
+      },
+      "activeEffects": {
+        "mean": 0.63,
+        "min": 0,
+        "median": 1,
+        "max": 2
+      }
+    },
+    "survival4to12": {
+      "attempts": 1357,
+      "operands": {
+        "mean": 6,
+        "min": 6,
+        "median": 6,
+        "max": 6
+      },
+      "constraints": {
+        "mean": 1.21,
+        "min": 1,
+        "median": 1,
+        "max": 3
+      },
+      "restrictionImpact": {
+        "restrictive": 1646
+      },
+      "witnessShapes": 24,
+      "optimalSequences": {
+        "mean": 145.24,
+        "min": 6,
+        "median": 104,
+        "max": 384
+      },
+      "pools": {
+        "mean": 21.22,
+        "min": 4,
+        "median": 20,
+        "max": 46
+      },
+      "selectedPools": {
+        "mean": 18.51,
+        "min": 3,
+        "median": 19,
+        "max": 30
+      },
+      "precisionTwoStars": 0,
+      "seconds": {
+        "mean": 122.14,
+        "min": 105,
+        "median": 123,
+        "max": 137
+      },
+      "livesAtStart": {
+        "mean": 1.87,
+        "min": 1,
+        "median": 2,
+        "max": 3
+      },
+      "hintsAtStart": {
+        "mean": 0.34,
+        "min": 0,
+        "median": 0,
+        "max": 3
+      },
+      "activeEffects": {
+        "mean": 0.56,
+        "min": 0,
+        "median": 0,
+        "max": 2
+      }
+    }
+  },
+  "cardFamilies": {
+    "D1": "math",
+    "D2": "math",
+    "T3": "math",
+    "D3": "precision",
+    "D4": "precision",
+    "T1": "time-score",
+    "T2": "time-score",
+    "T4": "life",
+    "E1": "life",
+    "E2": "life",
+    "T5": "hint",
+    "E3": "hint"
+  },
+  "offers": {
+    "drafts": 1252,
+    "sameCardsAsPrevious": 3,
+    "sameFamiliesAsPrevious": 38,
+    "familiesPerDraft": {
+      "1": 8,
+      "2": 503,
+      "3": 741
+    },
+    "offered": {
+      "T1": 473,
+      "T3": 503,
+      "T4": 465,
+      "T2": 506,
+      "E1": 408,
+      "T5": 284,
+      "E3": 389,
+      "D3": 150,
+      "D1": 143,
+      "D2": 127,
+      "E2": 187,
+      "D4": 121
+    },
+    "excluded": {
+      "lives-full": 701,
+      "unpayable-hint": 240,
+      "already-active": 155,
+      "purchase-limit": 23,
+      "hints-full": 484,
+      "unpayable-life": 224
+    },
+    "excludedByCard": {
+      "E2": 714,
+      "E3": 245,
+      "T4": 97,
+      "T3": 10,
+      "T5": 486,
+      "E1": 226,
+      "T2": 2,
+      "T1": 6
+    },
+    "signatures": 195,
+    "familySignatures": 32,
+    "byAct": {
+      "act1": {
+        "drafts": 572,
+        "T1": 211,
+        "T3": 210,
+        "T4": 222,
+        "T2": 236,
+        "E1": 207,
+        "E3": 212,
+        "T5": 66,
+        "D2": 66,
+        "D3": 85,
+        "D1": 85,
+        "E2": 54,
+        "D4": 62
+      },
+      "act2": {
+        "drafts": 470,
+        "T4": 180,
+        "E1": 118,
+        "T5": 144,
+        "T2": 171,
+        "D3": 65,
+        "T3": 190,
+        "D1": 58,
+        "T1": 155,
+        "E3": 122,
+        "D2": 61,
+        "D4": 59,
+        "E2": 87
+      },
+      "act3": {
+        "drafts": 210,
+        "T5": 74,
+        "E1": 83,
+        "T3": 103,
+        "T1": 107,
+        "T4": 63,
+        "T2": 99,
+        "E3": 55,
+        "E2": 46
+      }
+    },
+    "byBuild": {
+      "empty": {
+        "drafts": 824,
+        "T1": 303,
+        "T3": 299,
+        "T4": 316,
+        "T2": 324,
+        "E1": 270,
+        "T5": 156,
+        "E3": 263,
+        "D3": 122,
+        "D1": 118,
+        "D2": 107,
+        "E2": 98,
+        "D4": 96
+      },
+      "other": {
+        "drafts": 271,
+        "T5": 86,
+        "E1": 89,
+        "T3": 138,
+        "T2": 121,
+        "T4": 85,
+        "E2": 47,
+        "T1": 111,
+        "E3": 82,
+        "D3": 19,
+        "D4": 15,
+        "D2": 10,
+        "D1": 10
+      },
+      "math": {
+        "drafts": 157,
+        "T5": 42,
+        "E1": 49,
+        "T4": 64,
+        "T3": 66,
+        "D3": 9,
+        "T1": 59,
+        "T2": 61,
+        "D1": 15,
+        "E2": 42,
+        "D4": 10,
+        "E3": 44,
+        "D2": 10
+      }
+    }
+  },
+  "hintBudgets": [
+    {
+      "name": "current",
+      "initial": 3,
+      "restock": false,
+      "used": 909,
+      "missed": 1045,
+      "recovered": 0,
+      "lostAtCap": 0,
+      "t5Incompatible": 12,
+      "e3Incompatible": 6,
+      "missedInSurvival": 555,
+      "emptyAtSurvival": 165
+    },
+    {
+      "name": "A",
+      "initial": 3,
+      "restock": true,
+      "used": 1423,
+      "missed": 531,
+      "recovered": 628,
+      "lostAtCap": 53,
+      "t5Incompatible": 33,
+      "e3Incompatible": 3,
+      "missedInSurvival": 319,
+      "emptyAtSurvival": 0
+    },
+    {
+      "name": "B",
+      "initial": 4,
+      "restock": false,
+      "used": 1132,
+      "missed": 822,
+      "recovered": 0,
+      "lostAtCap": 0,
+      "t5Incompatible": 12,
+      "e3Incompatible": 4,
+      "missedInSurvival": 515,
+      "emptyAtSurvival": 134
+    }
+  ]
+}

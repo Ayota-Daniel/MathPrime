@@ -22,6 +22,7 @@ import {
   loadSave,
   EMPTY_SAVE,
   editExpression,
+  exprTokens,
   webStorage,
   type Puzzle,
   type RogueRun,
@@ -571,7 +572,7 @@ test('press et del acceptent un indice et ignorent un événement', () => {
   store.getState().del(2);
   assert.equal(store.getState().session?.input, '5+5');
   store.getState().del({ type: 'click' } as unknown as number);
-  assert.equal(store.getState().session?.input, '5');
+  assert.equal(store.getState().session?.input, '5+');
 });
 
 test('validateAnswer rejette les caractères non tokenisés', () => {
@@ -974,4 +975,67 @@ test('R4.6 Classic restaure le niveau suivant depuis une ancienne victoire à un
   assert.deepEqual(store.getState().classicStars, previous.classicStars);
   assert.deepEqual(store.getState().stats, { played: 3, perfect: 2 });
   assert.equal((await loadSave(storage)).classicProgress, 3);
+});
+
+test('R4.6.1 replaces every trailing operator and erases one token in each shared mode', () => {
+  const table = JSON.parse(readFileSync(new URL('../data/puzzles.base.json', import.meta.url), 'utf8')) as Puzzle[];
+  const store = createGameStore(createMemoryStorage());
+  const operators = ['+', '-', '*'] as const;
+  const input = () => store.getState().session?.input;
+  for (const mode of ['classic', 'daily', 'freeskill', 'big3', 'big5', 'big7'] as const) {
+    store.getState().start(mode, table);
+    const { clear, press, del, submit } = store.getState();
+    for (const first of operators) {
+      for (const second of operators) {
+        clear();
+        for (const token of ['7', '+', '5', first, second]) press(token);
+        assert.equal(input(), '7+5' + second, mode);
+      }
+    }
+    clear();
+    press('*');
+    assert.equal(input(), '');
+    for (const token of '7+5*3') press(token);
+    for (const expected of ['7+5*', '7+5', '7+']) {
+      del();
+      assert.equal(input(), expected, mode);
+    }
+    submit();
+    assert.equal(store.getState().session?.feedback?.reason, 'incomplete');
+    assert.equal(store.getState().session?.feedback?.soft, true);
+  }
+});
+
+test('R4.6.1 selects and edits actual tokens past the optimal marker', () => {
+  const store = createGameStore(createMemoryStorage());
+  const table = [puzzle(23, '3*5+5+3', 4, 1)];
+  const current = () => store.getState().session!;
+  for (const operands of [5, 8, 24]) {
+    const expression = Array.from({ length: operands }, (_, i) => i % 2 ? '5' : '7').join('+');
+    const indices = [0, 6, 8, 2 * (operands - 2), 2 * (operands - 1)];
+    for (const at of indices) {
+      store.getState().start('classic', table);
+      const { press, selectToken, del, clear } = store.getState();
+      press(expression);
+      selectToken(at);
+      assert.equal(current().selectedToken, at);
+      del(at);
+      const remaining = exprTokens(current().input);
+      assert.equal(remaining.length, operands * 2 - 3);
+      assert.equal(current().selectedToken, Math.min(at, remaining.length - 1));
+      press('3', current().selectedToken!);
+      assert.equal(exprTokens(current().input)[Math.min(at, remaining.length - 1)], '3');
+      assert.equal(current().selectedToken, null);
+      press('*');
+      assert.match(current().input, /\*$/);
+      selectToken(0);
+      clear();
+      assert.equal(current().selectedToken, null);
+    }
+  }
+  store.getState().press('7+5*3');
+  store.getState().selectToken(1);
+  store.getState().del(1);
+  assert.equal(current().input, '7*3');
+  assert.equal(current().selectedToken, 1);
 });

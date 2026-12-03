@@ -1,0 +1,452 @@
+{
+  "gates": [
+    {
+      "after": 19,
+      "stars": 50
+    },
+    {
+      "after": 19,
+      "stars": 40
+    },
+    {
+      "after": 19,
+      "stars": 40,
+      "perfect": 4
+    },
+    {
+      "after": 20,
+      "stars": 38
+    },
+    {
+      "after": 20,
+      "stars": 42
+    },
+    {
+      "after": 20,
+      "perfect": 5
+    },
+    {
+      "after": 20,
+      "stars": 42,
+      "perfect": 5
+    },
+    {
+      "after": 20,
+      "stars": 45,
+      "perfect": 8
+    },
+    {
+      "after": 40,
+      "stars": 82,
+      "perfect": 10
+    }
+  ],
+  "campaigns": [
+    {
+      "name": "one",
+      "states": {
+        "19": {
+          "openThrough": 20,
+          "completed": 19,
+          "stars": 19,
+          "perfect": 0,
+          "stats": {
+            "played": 19,
+            "perfect": 0
+          }
+        },
+        "20": {
+          "openThrough": 21,
+          "completed": 20,
+          "stars": 20,
+          "perfect": 0,
+          "stats": {
+            "played": 20,
+            "perfect": 0
+          }
+        },
+        "21": {
+          "openThrough": 22,
+          "completed": 21,
+          "stars": 21,
+          "perfect": 0,
+          "stats": {
+            "played": 21,
+            "perfect": 0
+          }
+        },
+        "39": {
+          "openThrough": 40,
+          "completed": 39,
+          "stars": 39,
+          "perfect": 0,
+          "stats": {
+            "played": 39,
+            "perfect": 0
+          }
+        },
+        "40": {
+          "openThrough": 41,
+          "completed": 40,
+          "stars": 40,
+          "perfect": 0,
+          "stats": {
+            "played": 40,
+            "perfect": 0
+          }
+        },
+        "41": {
+          "openThrough": 42,
+          "completed": 41,
+          "stars": 41,
+          "perfect": 0,
+          "stats": {
+            "played": 41,
+            "perfect": 0
+          }
+        },
+        "100": {
+          "openThrough": 100,
+          "completed": 100,
+          "stars": 100,
+          "perfect": 0,
+          "stats": {
+            "played": 100,
+            "perfect": 0
+          }
+        }
+      },
+      "minimumPerfectReplays": [
+        16,
+        11,
+        11,
+        9,
+        11,
+        5,
+        11,
+        13,
+        21
+      ]
+    },
+    {
+      "name": "two",
+      "states": {
+        "19": {
+          "openThrough": 20,
+          "completed": 19,
+          "stars": 38,
+          "perfect": 0,
+          "stats": {
+            "played": 19,
+            "perfect": 0
+          }
+        },
+        "20": {
+          "openThrough": 21,
+          "completed": 20,
+          "stars": 40,
+          "perfect": 0,
+          "stats": {
+            "played": 20,
+            "perfect": 0
+          }
+        },
+        "21": {
+          "openThrough": 22,
+          "completed": 21,
+          "stars": 42,
+          "perfect": 0,
+          "stats": {
+            "played": 21,
+            "perfect": 0
+          }
+        },
+        "39": {
+          "openThrough": 40,
+          "completed": 39,
+          "stars": 78,
+          "perfect": 0,
+          "stats": {
+            "played": 39,
+            "perfect": 0
+          }
+        },
+        "40": {
+          "openThrough": 41,
+          "completed": 40,
+          "stars": 80,
+          "perfect": 0,
+          "stats": {
+            "played": 40,
+            "perfect": 0
+          }
+        },
+        "41": {
+          "openThrough": 42,
+          "completed": 41,
+          "stars": 82,
+          "perfect": 0,
+          "stats": {
+            "played": 41,
+            "perfect": 0
+          }
+        },
+        "100": {
+          "openThrough": 100,
+          "completed": 100,
+          "stars": 200,
+          "perfect": 0,
+          "stats": {
+            "played": 100,
+            "perfect": 0
+          }
+        }
+      },
+      "minimumPerfectReplays": [
+        12,
+        2,
+        4,
+        0,
+        2,
+        5,
+        5,
+        8,
+        10
+      ]
+    },
+    {
+      "name": "three",
+      "states": {
+        "19": {
+          "openThrough": 20,
+          "completed": 19,
+          "stars": 57,
+          "perfect": 19,
+          "stats": {
+            "played": 19,
+            "perfect": 19
+          }
+        },
+        "20": {
+          "openThrough": 21,
+          "completed": 20,
+          "stars": 60,
+          "perfect": 20,
+          "stats": {
+            "played": 20,
+            "perfect": 20
+          }
+        },
+        "21": {
+          "openThrough": 22,
+          "completed": 21,
+          "stars": 63,
+          "perfect": 21,
+          "stats": {
+            "played": 21,
+            "perfect": 21
+          }
+        },
+        "39": {
+          "openThrough": 40,
+          "completed": 39,
+          "stars": 117,
+          "perfect": 39,
+          "stats": {
+            "played": 39,
+            "perfect": 39
+          }
+        },
+        "40": {
+          "openThrough": 41,
+          "completed": 40,
+          "stars": 120,
+          "perfect": 40,
+          "stats": {
+            "played": 40,
+            "perfect": 40
+          }
+        },
+        "41": {
+          "openThrough": 42,
+          "completed": 41,
+          "stars": 123,
+          "perfect": 41,
+          "stats": {
+            "played": 41,
+            "perfect": 41
+          }
+        },
+        "100": {
+          "openThrough": 100,
+          "completed": 100,
+          "stars": 300,
+          "perfect": 100,
+          "stats": {
+            "played": 100,
+            "perfect": 100
+          }
+        }
+      },
+      "minimumPerfectReplays": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mixed",
+      "states": {
+        "19": {
+          "openThrough": 20,
+          "completed": 19,
+          "stars": 33,
+          "perfect": 3,
+          "stats": {
+            "played": 19,
+            "perfect": 3
+          }
+        },
+        "20": {
+          "openThrough": 21,
+          "completed": 20,
+          "stars": 36,
+          "perfect": 4,
+          "stats": {
+            "played": 20,
+            "perfect": 4
+          }
+        },
+        "21": {
+          "openThrough": 22,
+          "completed": 21,
+          "stars": 37,
+          "perfect": 4,
+          "stats": {
+            "played": 21,
+            "perfect": 4
+          }
+        },
+        "39": {
+          "openThrough": 40,
+          "completed": 39,
+          "stars": 69,
+          "perfect": 7,
+          "stats": {
+            "played": 39,
+            "perfect": 7
+          }
+        },
+        "40": {
+          "openThrough": 41,
+          "completed": 40,
+          "stars": 72,
+          "perfect": 8,
+          "stats": {
+            "played": 40,
+            "perfect": 8
+          }
+        },
+        "41": {
+          "openThrough": 42,
+          "completed": 41,
+          "stars": 73,
+          "perfect": 8,
+          "stats": {
+            "played": 41,
+            "perfect": 8
+          }
+        },
+        "100": {
+          "openThrough": 100,
+          "completed": 100,
+          "stars": 180,
+          "perfect": 20,
+          "stats": {
+            "played": 100,
+            "perfect": 20
+          }
+        }
+      },
+      "minimumPerfectReplays": [
+        9,
+        4,
+        4,
+        1,
+        3,
+        1,
+        3,
+        5,
+        5
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "openThrough": 41,
+      "completed": 40,
+      "stars": 40,
+      "perfect": 0,
+      "stats": {
+        "played": 40,
+        "perfect": 0
+      }
+    },
+    {
+      "openThrough": 41,
+      "completed": 40,
+      "stars": 45,
+      "perfect": 0,
+      "stats": {
+        "played": 40,
+        "perfect": 0
+      }
+    },
+    {
+      "openThrough": 41,
+      "completed": 40,
+      "stars": 50,
+      "perfect": 5,
+      "stats": {
+        "played": 40,
+        "perfect": 5
+      }
+    }
+  ],
+  "after250PerfectReplays": {
+    "openThrough": 41,
+    "completed": 40,
+    "stars": 50,
+    "perfect": 5,
+    "stats": {
+      "played": 40,
+      "perfect": 5
+    }
+  },
+  "legacy": {
+    "openThrough": 20,
+    "completed": 2,
+    "stars": 4,
+    "perfect": 1,
+    "stats": {
+      "played": 2,
+      "perfect": 1
+    }
+  },
+  "grandfathered": {
+    "openThrough": 41,
+    "completed": 2,
+    "stars": 2,
+    "perfect": 0,
+    "stats": {
+      "played": 2,
+      "perfect": 0
+    }
+  }
+}

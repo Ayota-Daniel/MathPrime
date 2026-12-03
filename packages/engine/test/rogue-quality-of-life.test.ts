@@ -269,7 +269,7 @@ test("R4.1: smart operators respect selection, allowed operations, cursor, erase
   });
   assert.equal(insert("3+5", 1, 2, "−").text, "3-5");
   // A selection replacement never consumes an additional, unselected operator.
-  assert.equal(insert("3+5", 2, 3, "*").text, "3+*");
+  assert.equal(insert("3+5", 2, 3, "*").text, "3+5");
   assert.equal(insert("3+5", 1, 3, "7").text, "37");
   assert.equal(insert("3+", 2, 2, "*", ["+"]).text, "3+");
   assert.equal(insert("", 0, 0, "+").text, "");
@@ -526,4 +526,21 @@ test("R4.6: same-seed playtests keep distinct archives isolated from release", a
   assert.equal(f.view().history.length, 0);
   assert.equal(f.view().hasSaved, false);
   dev.dispose();
+});
+
+test("R4.6.1: Rogue replaces all trailing operators and uses real character offsets", () => {
+  for (const first of ["+", "-", "*"]) {
+    for (const second of ["+", "-", "*"]) {
+      assert.equal(
+        editExpression(`7+5${first}`, { start: 4, end: 4 }, { type: "insert", token: second }).text,
+        `7+5${second}`,
+      );
+    }
+  }
+  const text = "7+5+7+5+7+5+7+5+7+5";
+  for (const end of [6, 8, 10, 16, text.length]) {
+    const edited = editExpression(text, { start: end - 1, end }, { type: "erase" });
+    assert.equal(edited.text, text.slice(0, end - 1) + text.slice(end));
+    assert.deepEqual(edited.selection, { start: end - 1, end: end - 1 });
+  }
 });

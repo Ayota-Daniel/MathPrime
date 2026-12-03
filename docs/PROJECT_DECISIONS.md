@@ -1,6 +1,6 @@
 # MathPrime — Registre des décisions
 
-Mise à jour du 25 novembre 2026 pour R4.6. Ce registre complète les documents des anciens jalons sans les réécrire. Il distingue les décisions du projet, l’état implémenté et les propositions de production.
+Mise à jour du 3 décembre 2026 pour R4.6.1. Ce registre complète les documents des anciens jalons sans les réécrire. Il distingue les décisions du projet, l’état implémenté et les propositions de production.
 
 ## Décisions en vigueur depuis R4.6
 
@@ -21,6 +21,18 @@ Mise à jour du 25 novembre 2026 pour R4.6. Ce registre complète les documents 
 - En survie, explorer cycles, boss, malus combinés, cartes dédiées et tension sur les ressources. Toute extension du solveur exige des mesures de performance et une garantie de solvabilité.
 - Enrichir les statistiques locales avec meilleur score, progression, optimalité, historique détaillé, builds, cartes, temps et causes d’échec. Garder la graine invisible en public.
 - Produire ultérieurement le modèle et les animations de la mascotte, les compositions originales, la musique adaptative, les effets sonores et le polish final. L’identité exacte de la mascotte reste à confirmer.
+
+## Retours du playtest R4.6.1
+
+| Statut | Décision ou constat |
+|---|---|
+| Validé et livré | Une touche opérateur remplace l’opérateur final, Effacer en fin enlève un élément et la sélection interne suit les cases éditables. Une expression incomplète reste éditable. |
+| Observé sur téléphone | Le propriétaire a trouvé les indices peu généreux, l’acte III trop facile et le début de survie intéressant. Des offres numériquement distinctes peuvent donner le même type de choix. |
+| Direction validée pour R4.7 | Acte I stimulant et accessible. Acte II proche de l’acte III actuel, acte III proche ou légèrement en deçà du début de survie actuel. Survie plus difficile, avec progression et malus complexes à éprouver. |
+| Direction validée pour R4.8 | Environ trente cartes par lots, avec davantage d’actions qui changent le déroulement du tour ou de la run. Les identités émergent des choix. |
+| Propositions à valider | Comparer recharge d’indice après boss et réserve élargie, puis tester une aide progressive fondée sur le témoin. Comparer les paliers Classic de score, de maîtrise et combinés. Les seuils restent illustratifs. |
+
+[Résultats, simulations et pistes R4.7 et R4.8](R4.6.1-playtest-feedback.md)
 
 ## Sources et priorité historiques de R4.3
 
