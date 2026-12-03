@@ -42,27 +42,48 @@ export interface CompiledConstraints {
 
 export type CompileResult =
   | { ok: true; automaton: CompiledConstraints }
-  | { ok: false; status: "invalid"; reasons: string[] }
+  | { ok: false; status: "invalid" | "cancelled"; reasons: string[] }
   | { ok: false; status: "contradictory"; reasons: string[] }
   | { ok: false; status: "unsatisfiable-within-bound"; reasons: string[] }
   | { ok: false; status: "automaton-budget-exhausted"; reasons: string[] };
 
 const UNREACHABLE = 0x3fffffff;
+// Paired with magnitude ≤ 100,000 this keeps packed search keys below 2^53.
+const AUTOMATON_STATE_LIMIT = 200_000;
+
+export function languageErrors(
+  digitsInput: readonly number[],
+  operatorsInput: readonly Operator[],
+  constraints: Constraint[],
+  maxOperands: number,
+): string[] {
+  const invalid: string[] = [];
+  if (!Array.isArray(constraints)) invalid.push("invalid-constraints");
+  else for (const constraint of constraints) invalid.push(...constraintShapeErrors(constraint));
+  if (!Array.isArray(digitsInput) || !digitsInput.length
+    || [...digitsInput].some((d) => !Number.isInteger(d) || d < 1 || d > 9)) invalid.push("invalid-digits");
+  if (!Array.isArray(operatorsInput) || [...operatorsInput].some((op) => !["+", "-", "*"].includes(op))) invalid.push("invalid-operators");
+  if (!Number.isInteger(maxOperands) || maxOperands < 1 || maxOperands > 24) invalid.push("invalid-max-operands");
+  return invalid;
+}
 
 export function compileConstraints(
   digitsInput: readonly number[],
   operatorsInput: readonly Operator[],
   constraints: Constraint[],
   maxOperands: number,
-  maxAutomatonStates = 200_000,
+  maxAutomatonStates = AUTOMATON_STATE_LIMIT,
+  shouldCancel?: () => boolean,
 ): CompileResult {
+  const invalid = languageErrors(digitsInput, operatorsInput, constraints, maxOperands);
+  if (!Number.isInteger(maxAutomatonStates) || maxAutomatonStates < 1 || maxAutomatonStates > AUTOMATON_STATE_LIMIT)
+    invalid.push("invalid-automaton-budget");
+  if (shouldCancel !== undefined && typeof shouldCancel !== "function") invalid.push("invalid-cancellation");
+  if (invalid.length) return { ok: false, status: "invalid", reasons: invalid };
+  const cancellation = (): CompileResult => ({ ok: false, status: "cancelled", reasons: ["search-cancelled"] });
+  if (shouldCancel?.()) return cancellation();
   const digits = [...new Set(digitsInput)].sort((a, b) => a - b);
   const operators = (["+", "-", "*"] as Operator[]).filter((op) => operatorsInput.includes(op));
-  const invalid = constraints.flatMap(constraintShapeErrors);
-  if (!digits.length || digits.some((d) => !Number.isInteger(d) || d < 1 || d > 9)) invalid.push("invalid-digits");
-  if (operatorsInput.some((op) => !["+", "-", "*"].includes(op))) invalid.push("invalid-operators");
-  if (!Number.isInteger(maxOperands) || maxOperands < 1 || maxOperands > 24) invalid.push("invalid-max-operands");
-  if (invalid.length) return { ok: false, status: "invalid", reasons: invalid };
   const contradictions = staticContradictions(digits, operators, constraints, maxOperands);
   if (contradictions.length) return { ok: false, status: "contradictory", reasons: contradictions };
 
@@ -169,6 +190,7 @@ export function compileConstraints(
   }
   const edgeList: number[] = [];
   for (let q = 0; q < features.length && !overflow; q++) {
+    if ((q & 255) === 0 && shouldCancel?.()) return cancellation();
     const base = q * fan;
     const explore = depthOf[q] < maxOperands;
     for (let o = 0; o < nO; o++) for (let d = 0; d < nD; d++) {
@@ -194,18 +216,21 @@ export function compileConstraints(
   const states = features.length;
   const edges = Int32Array.from(edgeList);
   const accepting = new Uint8Array(states);
-  for (let q = 0; q < states; q++) accepting[q] = isAccepting(features[q]) ? 1 : 0;
-
   // Reverse BFS from accepting states gives exact distances to acceptance.
   const reverse: number[][] = Array.from({ length: states }, () => []);
-  for (let q = 0; q < states; q++) for (let k = 0; k < fan; k++) {
-    const r = edges[q * fan + k];
-    if (r >= 0) reverse[r].push(q);
+  for (let q = 0; q < states; q++) {
+    if ((q & 255) === 0 && shouldCancel?.()) return cancellation();
+    accepting[q] = isAccepting(features[q]) ? 1 : 0;
+    for (let k = 0; k < fan; k++) {
+      const r = edges[q * fan + k];
+      if (r >= 0) reverse[r].push(q);
+    }
   }
   const distance = new Int32Array(states).fill(UNREACHABLE);
   const queue: number[] = [];
   for (let q = 0; q < states; q++) if (accepting[q]) { distance[q] = 0; queue.push(q); }
   for (let head = 0; head < queue.length; head++) {
+    if ((head & 255) === 0 && shouldCancel?.()) return cancellation();
     const q = queue[head];
     for (const p of reverse[q]) if (distance[p] === UNREACHABLE) { distance[p] = distance[q] + 1; queue.push(p); }
   }

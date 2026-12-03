@@ -26,8 +26,8 @@
  * The search is incremental: `run(maxExpansions)` returns after a bounded
  * amount of work so that an interface can yield between chunks.
  */
-import { compileConstraints } from "./automaton";
-import type { CompileResult, CompiledConstraints } from "./automaton";
+import { compileConstraints, languageErrors } from "./automaton";
+import type { CompiledConstraints } from "./automaton";
 import type { Constraint } from "./constraints";
 import { canonicalConstraints } from "./constraints";
 import { formatExpression } from "./grammar";
@@ -59,9 +59,12 @@ export type SearchStatus =
   | "unsatisfiable-within-bound"
   | "automaton-budget-exhausted";
 
+/** An exact integer: a number up to MAX_SAFE_INTEGER, otherwise a decimal string. */
+export type OptimalCount = number | string;
+
 export type TargetOutcome =
   /** Minimal within D(spec). `optimalSequences` counts written sequences, not structures. */
-  | { kind: "solved"; operands: number; witness: string; optimalSequences: number }
+  | { kind: "solved"; operands: number; witness: string; optimalSequences: OptimalCount }
   /** Search completed: no expression of D(spec) has this value. */
   | { kind: "none-within-bound"; maxOperands: number; closedDomain: boolean }
   /** Search interrupted. Only "no solution with ≤ searchedOperands operands" is proven. */
@@ -78,16 +81,23 @@ export function specKey(spec: SearchSpec): string {
 }
 
 export function specErrors(spec: SearchSpec): string[] {
+  if (!spec || typeof spec !== "object") return ["invalid-spec"];
   const errors: string[] = [];
   if (!Number.isInteger(spec.magnitude) || spec.magnitude < 1 || spec.magnitude > 100_000) errors.push("invalid-magnitude");
-  if (!Number.isInteger(spec.minTarget) || !Number.isInteger(spec.maxTarget) || spec.minTarget > spec.maxTarget) errors.push("invalid-target-range");
-  if (Math.abs(spec.minTarget) > 1_000_000 || Math.abs(spec.maxTarget) > 1_000_000) errors.push("invalid-target-range");
-  return errors;
+  if (!Number.isInteger(spec.minTarget) || !Number.isInteger(spec.maxTarget) || spec.minTarget > spec.maxTarget
+    || Math.abs(spec.minTarget) > 1_000_000 || Math.abs(spec.maxTarget) > 1_000_000) errors.push("invalid-target-range");
+  return errors.concat(languageErrors(spec.digits, spec.operators, spec.constraints, spec.maxOperands));
+}
+
+function budgetErrors(budget: SearchBudget): string[] {
+  if (!Number.isInteger(budget?.maxStates) || budget.maxStates < 1 || budget.maxStates > 5_000_000)
+    return ["invalid-state-budget"];
+  return budget.shouldCancel !== undefined && typeof budget.shouldCancel !== "function" ? ["invalid-cancellation"] : [];
 }
 
 export class ExpressionSearch {
-  readonly spec: SearchSpec;
-  readonly compile: CompileResult;
+  private readonly spec: SearchSpec;
+  private readonly budget: SearchBudget;
   status: SearchStatus = "running";
   reasons: string[] = [];
   /** Deepest layer fully built and recorded. */
@@ -98,7 +108,7 @@ export class ExpressionSearch {
   boundCuts = 0;
 
   private automaton: CompiledConstraints | null = null;
-  private readonly width: number;
+  private width = 0;
   private readonly visited = new Map<number, number>();
   private size = 0;
   private capacity = 0;
@@ -108,35 +118,44 @@ export class ExpressionSearch {
   private parent = new Int32Array(0);
   private token = new Uint8Array(0);
   private count = new Float64Array(0);
+  // Only allocate map entries for counts beyond the safe integer range.
+  // Nonnegative keys are states; negative keys are target slots (-1 - slot).
+  private readonly largeCounts = new Map<number, bigint>();
+  private countsMayOverflow = false;
   private layerStart: number[] = [0, 0];
   /** False while analysis passes re-traverse stored layers. */
   private tally = true;
   private cursor = 0;
   private depth = 1;
-  private readonly targetLength: Int32Array;
-  private readonly targetWitness: Int32Array;
-  private readonly targetCount: Float64Array;
+  private targetOffset = 0;
+  private targetLength = new Int32Array(0);
+  private targetWitness = new Int32Array(0);
+  private targetCount = new Float64Array(0);
 
-  constructor(spec: SearchSpec, readonly budget: SearchBudget) {
-    this.spec = { ...spec, digits: [...spec.digits], operators: [...spec.operators], constraints: [...spec.constraints] };
-    this.width = 2 * spec.magnitude + 1;
-    const span = Math.max(0, spec.maxTarget - spec.minTarget + 1);
-    this.targetLength = new Int32Array(Math.min(span, 2_000_001));
-    this.targetWitness = new Int32Array(this.targetLength.length).fill(-1);
-    this.targetCount = new Float64Array(this.targetLength.length);
-    const errors = specErrors(spec);
-    if (!Number.isInteger(budget.maxStates) || budget.maxStates < 1) errors.push("invalid-state-budget");
+  constructor(spec: SearchSpec, budget: SearchBudget) {
+    this.spec = { ...spec };
+    this.budget = { ...budget };
+    const errors = specErrors(spec).concat(budgetErrors(budget));
     if (errors.length) {
-      this.compile = { ok: false, status: "invalid", reasons: errors };
-    } else {
-      this.compile = compileConstraints(spec.digits, spec.operators, spec.constraints, spec.maxOperands);
-    }
-    if (!this.compile.ok) {
-      this.status = this.compile.status;
-      this.reasons = this.compile.reasons;
+      this.status = "invalid";
+      this.reasons = errors;
       return;
     }
-    this.automaton = this.compile.automaton;
+    this.width = 2 * spec.magnitude + 1;
+    const compiled = compileConstraints(spec.digits, spec.operators, spec.constraints, spec.maxOperands, undefined, this.budget.shouldCancel);
+    if (!compiled.ok) {
+      this.status = compiled.status;
+      this.reasons = compiled.reasons;
+      return;
+    }
+    this.automaton = compiled.automaton;
+    const { digits, operators } = this.automaton;
+    this.countsMayOverflow = digits.length * (digits.length * operators.length) ** (spec.maxOperands - 1) > Number.MAX_SAFE_INTEGER;
+    this.targetOffset = Math.max(spec.minTarget, -2 * spec.magnitude);
+    const span = Math.max(0, Math.min(spec.maxTarget, 2 * spec.magnitude) - this.targetOffset + 1);
+    this.targetLength = new Int32Array(span);
+    this.targetWitness = new Int32Array(span).fill(-1);
+    this.targetCount = new Float64Array(span);
     this.seed();
   }
 
@@ -146,9 +165,11 @@ export class ExpressionSearch {
   get done(): boolean {
     return this.status !== "running";
   }
-  /** Bytes held by typed arrays (the visited map is measured separately by benchmarks). */
+  /** Retained typed arrays only, including the dense target index and automaton. */
   get arrayBytes(): number {
-    return this.capacity * (4 * 4 + 1 + 8);
+    const A = this.automaton;
+    const automatonBytes = A ? A.start.byteLength + A.edges.byteLength + A.accepting.byteLength + A.distance.byteLength : 0;
+    return this.capacity * (4 * 4 + 1 + 8) + this.targetLength.length * 16 + automatonBytes;
   }
 
   private grow(): void {
@@ -181,9 +202,26 @@ export class ExpressionSearch {
     this.auto[i] = a;
     this.parent[i] = parent;
     this.token[i] = token;
-    this.count[i] = count;
+    if (parent < 0) this.count[i] = count;
+    else this.addCount(this.count, i, i, parent, count);
     this.visited.set(this.key(a, total, term), i);
     return true;
+  }
+
+  private addCount(array: Float64Array, slot: number, key: number, source: number, count: number): void {
+    const sum = array[slot] + count;
+    if (!this.countsMayOverflow || sum <= Number.MAX_SAFE_INTEGER) {
+      array[slot] = sum;
+      return;
+    }
+    const previous = this.largeCounts.get(key) ?? BigInt(array[slot]);
+    const added = this.largeCounts.get(source) ?? BigInt(count);
+    this.largeCounts.set(key, previous + added);
+    array[slot] = Number.MAX_SAFE_INTEGER + 1;
+  }
+
+  private optimalCount(slot: number): OptimalCount {
+    return this.largeCounts.get(-1 - slot)?.toString() ?? this.targetCount[slot];
   }
 
   private seed(): void {
@@ -193,7 +231,7 @@ export class ExpressionSearch {
       const digit = A.digits[d];
       if (a < 0 || digit > this.spec.magnitude) continue;
       if (1 + A.distance[a] > this.spec.maxOperands) { this.boundCuts++; continue; }
-      if (!this.add(a, 0, digit, -1, d, 1)) { this.status = "budget-exhausted"; return; }
+      if (!this.add(a, 0, digit, -1, d, 1)) { this.exhaustBudget(); return; }
     }
     this.layerStart = [0, 0, this.size];
     this.finishLayer();
@@ -207,12 +245,12 @@ export class ExpressionSearch {
       if (!A.accepting[this.auto[i]]) continue;
       const value = this.total[i] + this.term[i];
       if (value < this.spec.minTarget || value > this.spec.maxTarget) continue;
-      const slot = value - this.spec.minTarget;
+      const slot = value - this.targetOffset;
       if (this.targetWitness[slot] < 0) {
         this.targetWitness[slot] = i;
         this.targetLength[slot] = this.depth;
       }
-      if (this.targetLength[slot] === this.depth) this.targetCount[slot] += this.count[i];
+      if (this.targetLength[slot] === this.depth) this.addCount(this.targetCount, slot, -1 - slot, i, this.count[i]);
     }
     this.completedDepth = this.depth;
     this.cursor = from;
@@ -243,8 +281,15 @@ export class ExpressionSearch {
 
   /** Performs at most `maxExpansions` parent expansions. Returns true when finished. */
   run(maxExpansions = Infinity): boolean {
+    if (maxExpansions !== Infinity && (!Number.isSafeInteger(maxExpansions) || maxExpansions < 1))
+      throw new RangeError("invalid-expansion-budget");
     let work = 0;
     while (this.status === "running") {
+      if ((work === 0 || (this.expansions & 2047) === 0) && this.budget.shouldCancel?.()) {
+        this.status = "cancelled";
+        this.reasons = ["search-cancelled"];
+        break;
+      }
       const end = this.layerStart[this.depth + 1];
       if (this.cursor === end) {
         this.layerStart[this.depth + 2] = this.size;
@@ -253,17 +298,13 @@ export class ExpressionSearch {
         continue;
       }
       if (work >= maxExpansions) return false;
-      if ((this.expansions & 2047) === 0 && this.budget.shouldCancel?.()) {
-        this.status = "cancelled";
-        break;
-      }
       const i = this.cursor++;
       const nextStart = end;
       const c = this.count[i];
       let ok = true;
       this.children(i, this.depth, (child, token, a, total, term) => {
         if (child >= 0) {
-          if (child >= nextStart) this.count[child] += c;
+          if (child >= nextStart) this.addCount(this.count, child, child, i, c);
           return true;
         }
         ok = this.add(a, total, term, i, token, c);
@@ -271,11 +312,14 @@ export class ExpressionSearch {
       });
       this.expansions++;
       work++;
-      if (!ok) this.status = "budget-exhausted";
+      if (!ok) this.exhaustBudget();
     }
-    if (this.status === "budget-exhausted") this.reasons = [`state-budget-exhausted:${this.budget.maxStates}`];
-    if (this.status === "cancelled") this.reasons = ["search-cancelled"];
     return true;
+  }
+
+  private exhaustBudget(): void {
+    this.status = "budget-exhausted";
+    this.reasons = [`state-budget-exhausted:${this.budget.maxStates}`];
   }
 
   private expression(i: number): string {
@@ -292,11 +336,11 @@ export class ExpressionSearch {
   }
 
   outcome(target: number): TargetOutcome {
-    if (!this.compile.ok) return { kind: "rejected", status: this.status, reasons: this.reasons };
+    if (!this.automaton && this.status !== "cancelled") return { kind: "rejected", status: this.status, reasons: this.reasons };
     if (!Number.isInteger(target) || target < this.spec.minTarget || target > this.spec.maxTarget) return { kind: "out-of-range" };
-    const slot = target - this.spec.minTarget;
+    const slot = target - this.targetOffset;
     const w = this.targetWitness[slot];
-    if (w >= 0) return { kind: "solved", operands: this.targetLength[slot], witness: this.expression(w), optimalSequences: this.targetCount[slot] };
+    if (w >= 0) return { kind: "solved", operands: this.targetLength[slot], witness: this.expression(w), optimalSequences: this.optimalCount(slot) };
     if (this.status === "complete")
       return { kind: "none-within-bound", maxOperands: this.spec.maxOperands, closedDomain: this.completedDepth < this.spec.maxOperands && this.boundCuts === 0 };
     const reason = this.status === "cancelled" ? "cancelled" : this.status === "running" ? "running" : "budget-exhausted";
@@ -304,11 +348,11 @@ export class ExpressionSearch {
   }
 
   /** Targets proven minimal so far, by increasing value. */
-  solvedTargets(): { target: number; operands: number; optimalSequences: number }[] {
-    const out: { target: number; operands: number; optimalSequences: number }[] = [];
+  solvedTargets(): { target: number; operands: number; optimalSequences: OptimalCount }[] {
+    const out: { target: number; operands: number; optimalSequences: OptimalCount }[] = [];
     for (let slot = 0; slot < this.targetWitness.length; slot++)
       if (this.targetWitness[slot] >= 0)
-        out.push({ target: slot + this.spec.minTarget, operands: this.targetLength[slot], optimalSequences: this.targetCount[slot] });
+        out.push({ target: slot + this.targetOffset, operands: this.targetLength[slot], optimalSequences: this.optimalCount(slot) });
     return out;
   }
 
@@ -395,6 +439,7 @@ export class ExpressionSearch {
 
   /** Enumerates optimal written sequences of `target`, up to `limit`. */
   optimalSolutions(target: number, limit = 2000): { expressions: string[]; complete: boolean } | null {
+    if (!Number.isSafeInteger(limit) || limit < 1) throw new RangeError("invalid-enumeration-limit");
     const graph = this.optimalGraph(target);
     if (!graph) return null;
     this.tally = false;
@@ -443,17 +488,21 @@ export class SearchCache {
   private readonly entries = new Map<string, ExpressionSearch>();
   hits = 0;
   misses = 0;
-  constructor(readonly capacity = 16) {}
+  constructor(readonly capacity = 16) {
+    if (!Number.isSafeInteger(capacity) || capacity < 0) throw new RangeError("invalid-cache-capacity");
+  }
   get(spec: SearchSpec, budget: SearchBudget): ExpressionSearch {
+    if (specErrors(spec).length || budgetErrors(budget).length) return solve(spec, budget);
     const key = specKey(spec) + "|" + budget.maxStates;
     const found = this.entries.get(key);
     if (found && found.status !== "cancelled") {
+      if (budget.shouldCancel?.()) return solve(spec, { ...budget, shouldCancel: () => true });
       this.hits++;
       return found;
     }
     this.misses++;
     const search = solve(spec, budget);
-    if (search.status === "cancelled") return search;
+    if (this.capacity === 0 || search.status === "cancelled") return search;
     if (this.entries.size >= this.capacity) this.entries.delete(this.entries.keys().next().value!);
     this.entries.set(key, search);
     return search;

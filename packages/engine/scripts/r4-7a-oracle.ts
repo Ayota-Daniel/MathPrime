@@ -1,7 +1,7 @@
 /**
  * Offline differential campaign: R4.7A solver vs the independent exhaustive
  * oracle (test/math-oracle.ts) on lengths too costly for the unit tests.
- * `npm run oracle:r4-7a -w @shortest/engine -- [--quick] [--out file]`
+ * `npm run oracle:r4-7a -w @shortest/engine -- [--quick | --review-only] [--out file]`
  */
 import { writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
@@ -31,9 +31,13 @@ const cases: [string, SearchSpec][] = [
     { digits: [5, 7], operators: ["-", "*"], maxOperands: 10, minTarget: -300, maxTarget: 300 }),
   ...(quick ? [] : [make("8 operands, no constraint, targets 1–500, magnitude 1000", [], { maxOperands: 8, maxTarget: 500, magnitude: 1000 })]),
 ];
+const reviewCases = [make("8 operands, full alphabet, counts/comparison/position/adjacency", [
+  atLeast(7, 2), atLeast("-", 2), compare("-", "<=", "*"), { type: "last-operator", operator: "-" },
+  { type: "no-adjacent-equal-digits" },
+], { maxOperands: 8, minTarget: -150, maxTarget: 300, magnitude: 1000 })];
 
 const results = [];
-for (const [name, spec] of cases) {
+for (const [name, spec] of args.includes("--review-only") ? reviewCases : cases) {
   const t0 = performance.now();
   const oracle = oracleSolve(spec);
   const oracleMs = performance.now() - t0;
@@ -62,7 +66,7 @@ for (const [name, spec] of cases) {
       enumerated++;
     }
     lengths[o.operands] = (lengths[o.operands] ?? 0) + 1;
-    optimalSequences += o.optimalSequences;
+    optimalSequences += expected.expressions.length;
     solved++;
   }
   const row = { name, maxOperands: spec.maxOperands, solved, absent, lengths, optimalSequences, optimalSetsCompared: enumerated,

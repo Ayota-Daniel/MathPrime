@@ -23,7 +23,7 @@ export interface ParsedExpression {
 
 /** Strict syntax: single-digit operands 1–9 separated by binary operators. */
 export function parseExpression(expression: string): ParsedExpression | null {
-  if (!/^[1-9](?:[+*-][1-9])*$/.test(expression)) return null;
+  if (typeof expression !== "string" || !/^[1-9](?:[+*-][1-9])*$/.test(expression)) return null;
   const digits: number[] = [];
   const operators: Operator[] = [];
   for (let i = 0; i < expression.length; i++) {
@@ -44,7 +44,8 @@ export function formatExpression(digits: number[], operators: Operator[]): strin
  * quantities as the search: `total` (sum of completed signed terms) and
  * `term` (current signed partial product). `withinMagnitude` is false when one
  * of them leaves [-magnitude, magnitude] after any operand, the domain rule
- * also applied to player input by the legacy `inspectExpression`.
+ * also applied to player input by the legacy `inspectExpression`. The value
+ * is exact when `withinMagnitude` is true, including with the default bound.
  */
 export function evaluateParsed(
   parsed: ParsedExpression,
@@ -52,7 +53,7 @@ export function evaluateParsed(
 ): { value: number; withinMagnitude: boolean } {
   let total = 0;
   let term = parsed.digits[0];
-  let within = Math.abs(term) <= magnitude;
+  let within = Number.isSafeInteger(term) && Math.abs(term) <= magnitude;
   for (let i = 0; i < parsed.operators.length; i++) {
     const op = parsed.operators[i];
     const digit = parsed.digits[i + 1];
@@ -61,9 +62,11 @@ export function evaluateParsed(
       total += term;
       term = op === "-" ? -digit : digit;
     }
-    if (Math.abs(total) > magnitude || Math.abs(term) > magnitude) within = false;
+    if (!Number.isSafeInteger(total) || !Number.isSafeInteger(term)
+      || Math.abs(total) > magnitude || Math.abs(term) > magnitude) within = false;
   }
-  return { value: total + term, withinMagnitude: within };
+  const value = total + term;
+  return { value, withinMagnitude: within && Number.isSafeInteger(value) };
 }
 
 /**

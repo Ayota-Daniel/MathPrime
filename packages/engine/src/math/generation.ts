@@ -5,10 +5,11 @@
  * and a proven optimal length; a candidate whose proof is missing is rejected,
  * never repaired by dropping a constraint.
  */
-import { constraintImpacts } from "./analysis";
-import { constraintLabel, violatedConstraints } from "./constraints";
+import { prepareConstraintImpacts } from "./analysis";
+import { canonicalConstraints, constraintLabel, constraintShapeErrors, violatedConstraints } from "./constraints";
+import type { Constraint } from "./constraints";
 import { evaluateParsed, operatorShape, parseExpression } from "./grammar";
-import type { SearchBudget, SearchCache, SearchSpec, SearchStatus } from "./solver";
+import type { ExpressionSearch, OptimalCount, SearchBudget, SearchCache, SearchSpec, SearchStatus } from "./solver";
 
 export interface EncounterSpec extends SearchSpec {
   name: string;
@@ -25,12 +26,13 @@ export type RejectionCause =
   | Exclude<SearchStatus, "running" | "complete">
   | "no-target-in-length-window"
   | "insufficient-pool"
-  | "no-new-target";
+  | "no-new-target"
+  | "active-constraint-missing";
 
 export interface EncounterCandidate {
   target: number;
   operands: number;
-  optimalSequences: number;
+  optimalSequences: OptimalCount;
 }
 
 export interface GeneratedEncounter {
@@ -38,7 +40,7 @@ export interface GeneratedEncounter {
   target: number;
   operands: number;
   witness: string;
-  optimalSequences: number;
+  optimalSequences: OptimalCount;
   constraints: string[];
   pool: number;
   diagnostics: string[];
@@ -53,10 +55,35 @@ export interface RecentEncounterShape {
   witness: string;
 }
 
-export function encounterPool(spec: EncounterSpec, cache: SearchCache, budget: SearchBudget):
+interface EncounterContext {
+  random: number;
+  recent: RecentEncounterShape[];
+  cache: SearchCache;
+  budget: SearchBudget;
+  /** Required build obligations, kept explicitly in every alternative spec. */
+  activeConstraints?: readonly Constraint[];
+}
+
+type PoolResult =
   | { ok: true; candidates: EncounterCandidate[]; diagnostics: string[] }
-  | { ok: false; cause: RejectionCause; diagnostics: string[] } {
-  const search = cache.get(spec, budget);
+  | { ok: false; cause: RejectionCause; diagnostics: string[] };
+
+function encounterErrors(spec: EncounterSpec): string[] {
+  if (!spec || typeof spec.name !== "string" || !spec.name || typeof spec.requireRestrictive !== "boolean")
+    return ["invalid-encounter-spec"];
+  const errors: string[] = [];
+  const { minimumOptimalOperands: lo, maximumOptimalOperands: hi } = spec;
+  if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo < 1 || hi < lo || hi > spec.maxOperands) errors.push("invalid-optimal-window");
+  if (!Number.isSafeInteger(spec.minimumPool) || spec.minimumPool < 1) errors.push("invalid-minimum-pool");
+  return errors;
+}
+
+export function encounterPool(spec: EncounterSpec, cache: SearchCache, budget: SearchBudget): PoolResult {
+  const errors = encounterErrors(spec);
+  return errors.length ? { ok: false, cause: "invalid", diagnostics: errors } : buildPool(spec, cache.get(spec, budget), cache, budget);
+}
+
+function buildPool(spec: EncounterSpec, search: ExpressionSearch, cache: SearchCache, budget: SearchBudget): PoolResult {
   if (search.status !== "complete")
     return { ok: false, cause: search.status as RejectionCause, diagnostics: search.reasons };
   const solved = search.solvedTargets();
@@ -65,10 +92,12 @@ export function encounterPool(spec: EncounterSpec, cache: SearchCache, budget: S
   if (!inWindow.length) return { ok: false, cause: "no-target-in-length-window", diagnostics };
   let candidates = inWindow;
   if (spec.requireRestrictive && spec.constraints.length) {
+    const impactsFor = prepareConstraintImpacts(spec, cache, budget);
+    if (impactsFor.cancelled) return { ok: false, cause: "cancelled", diagnostics: ["impact-search-cancelled"] };
     const redundant = new Map<string, number>();
     let unmeasured = 0;
     candidates = inWindow.filter((c) => {
-      const impacts = constraintImpacts(spec, c.target, c.operands, c.optimalSequences, cache, budget);
+      const impacts = impactsFor.at(c.target, c.operands, c.optimalSequences);
       for (const impact of impacts) {
         if (impact.status === "redundant") redundant.set(impact.label, (redundant.get(impact.label) ?? 0) + 1);
         if (impact.status === "unmeasured") unmeasured++;
@@ -87,29 +116,44 @@ export function encounterPool(spec: EncounterSpec, cache: SearchCache, budget: S
 }
 
 /** Picks a target from a validated pool; avoids recent targets and recent witness shapes when the pool allows it. */
-export function generateEncounter(
-  spec: EncounterSpec,
-  context: { random: number; recent: RecentEncounterShape[]; cache: SearchCache; budget: SearchBudget },
-): GenerationResult {
-  const pool = encounterPool(spec, context.cache, context.budget);
+export function generateEncounter(spec: EncounterSpec, context: EncounterContext): GenerationResult {
+  const errors = encounterErrors(spec);
+  if (!Number.isFinite(context.random) || context.random < 0 || context.random >= 1) errors.push("invalid-random");
+  if (!Array.isArray(context.recent)) errors.push("invalid-recent-encounters");
+  const active = context.activeConstraints ?? [];
+  if (!Array.isArray(active) || [...active].some((c) => constraintShapeErrors(c).length)) errors.push("invalid-active-constraints");
+  if (errors.length) return { ok: false, spec: spec?.name ?? "none", cause: "invalid", diagnostics: errors };
+  const recent = [...context.recent].map((r) => ({ target: r?.target, parsed: typeof r?.witness === "string" ? parseExpression(r.witness) : null }));
+  if (recent.some((r) => !Number.isInteger(r.target) || !r.parsed))
+    return { ok: false, spec: spec.name, cause: "invalid", diagnostics: ["invalid-recent-encounter"] };
+  const search = context.cache.get(spec, context.budget);
+  if (search.status === "complete") {
+    const keys = new Set(spec.constraints.map((c) => canonicalConstraints([c])));
+    const missing = active.filter((c) => !keys.has(canonicalConstraints([c])));
+    if (missing.length)
+      return { ok: false, spec: spec.name, cause: "active-constraint-missing", diagnostics: missing.map(constraintLabel) };
+  }
+  const pool = buildPool(spec, search, context.cache, context.budget);
   if (!pool.ok) return { ok: false, spec: spec.name, cause: pool.cause, diagnostics: pool.diagnostics };
   const diagnostics = [...pool.diagnostics];
-  const recentTargets = new Set(context.recent.map((r) => r.target));
+  const recentTargets = new Set(recent.map((r) => r.target));
   let choices = pool.candidates.filter((c) => !recentTargets.has(c.target));
   if (!choices.length) return { ok: false, spec: spec.name, cause: "no-new-target", diagnostics };
-  const search = context.cache.get(spec, context.budget);
-  const shapes = new Set(context.recent.slice(-3).map((r) => operatorShape(parseExpression(r.witness)!)));
+  const shapes = new Set(recent.slice(-3).map((r) => operatorShape(r.parsed!)));
   const fresh = choices.filter((c) => {
     const outcome = search.outcome(c.target);
     return outcome.kind === "solved" && !shapes.has(operatorShape(parseExpression(outcome.witness)!));
   });
   if (fresh.length) choices = fresh;
   else if (shapes.size) diagnostics.push("recent-shape-preference-relaxed");
-  const chosen = choices[Math.min(choices.length - 1, Math.floor(context.random * choices.length))];
+  const chosen = choices[Math.floor(context.random * choices.length)];
   const outcome = search.outcome(chosen.target);
   if (outcome.kind !== "solved") throw new Error("pool-target-lost");
   // Defensive re-check of the witness against the direct specification.
-  const parsed = parseExpression(outcome.witness)!;
+  const parsed = parseExpression(outcome.witness);
+  if (!parsed || parsed.digits.length !== outcome.operands || parsed.digits.length > spec.maxOperands
+    || !parsed.digits.every((d) => spec.digits.includes(d)) || !parsed.operators.every((o) => spec.operators.includes(o)))
+    throw new Error(`invalid-witness:${outcome.witness}`);
   const value = evaluateParsed(parsed, spec.magnitude);
   if (value.value !== chosen.target || !value.withinMagnitude || violatedConstraints(outcome.witness, spec.constraints)!.length)
     throw new Error(`invalid-witness:${outcome.witness}`);
@@ -134,13 +178,17 @@ export function generateEncounter(
  */
 export function generateWithAlternatives(
   specs: EncounterSpec[],
-  context: { random: number; recent: RecentEncounterShape[]; cache: SearchCache; budget: SearchBudget },
+  context: EncounterContext & { activeConstraints: readonly Constraint[] },
 ): { result: GenerationResult; rejections: { spec: string; cause: RejectionCause; diagnostics: string[] }[] } {
   const rejections: { spec: string; cause: RejectionCause; diagnostics: string[] }[] = [];
+  if (!Array.isArray(context.activeConstraints)) {
+    return { result: { ok: false, spec: "none", cause: "invalid", diagnostics: ["missing-active-constraints"] }, rejections };
+  }
   for (const spec of specs) {
     const result = generateEncounter(spec, context);
     if (result.ok) return { result, rejections };
     rejections.push({ spec: result.spec, cause: result.cause, diagnostics: result.diagnostics });
+    if (result.cause === "cancelled") return { result, rejections };
   }
   const last = rejections[rejections.length - 1];
   return {

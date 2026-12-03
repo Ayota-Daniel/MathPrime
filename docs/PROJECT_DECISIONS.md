@@ -55,7 +55,7 @@ Mise à jour du 3 décembre 2026 pour R4.7A (moteur mathématique, non branché 
 | Garanties | Un résultat interrompu (budget, annulation) ne prouve que l’absence de solution jusqu’à la profondeur explorée. La minimalité est relative au domaine annoncé, magnitude incluse. Aucune contrainte n’est retirée silencieusement. Oracle indépendant : 0 divergence jusqu’à 8 opérandes (alphabet complet) et 10 (alphabet restreint). |
 | Proposition pour R4.7B, à valider | Survie à 7–8 opérandes par contraintes restrictives combinées, fenêtre de longueurs au lieu de l’optimum à la borne, budget de 400 000 états, exécution par tranches et pré-calcul de la rencontre suivante. Nouveau `ruleset` obligatoire : les anciennes runs gardent leur contrat. Mesure sur téléphone ARM et playtest avant tout durcissement. |
 
-[Rapport R4.7A](R4.7A-mathematical-engine-expansion.md)
+[Rapport R4.7A](R4.7A-mathematical-engine-expansion.md) · [Revue indépendante R4.7A-R](R4.7A-independent-review.md)
 
 ## Sources et priorité historiques de R4.3
 

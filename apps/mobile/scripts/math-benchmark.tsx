@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ScrollView, Text } from "react-native";
 import { registerRootComponent } from "expo";
 import { runMathBenchmark } from "@shortest/engine/math/benchmark";
+import { runIndependentBenchmark } from "@shortest/engine/math/review-benchmark";
 
 // Hermes provides this timer; the native TypeScript config intentionally excludes DOM types.
 declare const performance: { now(): number };
@@ -24,8 +25,10 @@ function Benchmark() {
         const workload = runMathBenchmark(() => performance.now(), {
           repeats: 3, bounds: [6, 8, 10], population: 60, populationBounds: [6, 8, 10], generationSteps: 40, legacyMaxStates: 5_000_000,
         });
+        const afterBaseline = heap();
+        const independent = runIndependentBenchmark(() => performance.now());
         const report = JSON.stringify({
-          runtime: "Android Hermes, release, x86_64 emulator", totalMs: performance.now() - started, heapBefore: before, heapAfter: heap(), ...workload,
+          runtime: "Android Hermes, release, x86_64 emulator", totalMs: performance.now() - started, heapBefore: before, heapAfterBaseline: afterBaseline, heapAfter: heap(), independent, ...workload,
         });
         // Logcat truncates long lines: emit the report in numbered chunks.
         for (let i = 0; i * 3000 < report.length; i++) console.info(`MATH_BENCHMARK ${i} ${report.slice(i * 3000, (i + 1) * 3000)}`);
