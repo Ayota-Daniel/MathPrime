@@ -1,0 +1,429 @@
+{
+  "apkSource": "152a614141938b92b90c871d592ea5e0230d9420",
+  "apkBytes": 71618290,
+  "apkSha256": "65407866b659ddbe893ed3d5fd350476cfe853cd8ace226bcf54706462094c99",
+  "platform": {
+    "device": "Pixel 4 XL émulé",
+    "api": 30,
+    "abi": "x86_64"
+  },
+  "earlierCampaign": {
+    "stages": [
+      {
+        "stage": 0,
+        "target": 34,
+        "operands": 4
+      },
+      {
+        "stage": 1,
+        "target": 47,
+        "operands": 4
+      },
+      {
+        "stage": 2,
+        "target": 60,
+        "operands": 4
+      },
+      {
+        "stage": 3,
+        "target": 11,
+        "operands": 3
+      },
+      {
+        "stage": 4,
+        "target": 14,
+        "operands": 3
+      },
+      {
+        "stage": 5,
+        "target": 36,
+        "operands": 6
+      },
+      {
+        "stage": 6,
+        "target": 30,
+        "operands": 5
+      },
+      {
+        "stage": 7,
+        "target": 62,
+        "operands": 6
+      },
+      {
+        "stage": 8,
+        "target": 7,
+        "operands": 5
+      },
+      {
+        "stage": 9,
+        "target": 70,
+        "operands": 6
+      },
+      {
+        "stage": 10,
+        "target": 34,
+        "operands": 5
+      },
+      {
+        "stage": 11,
+        "target": 50,
+        "operands": 6
+      },
+      {
+        "stage": 12,
+        "target": 110,
+        "operands": 7
+      },
+      {
+        "stage": 13,
+        "target": 48,
+        "operands": 6
+      },
+      {
+        "stage": 14,
+        "target": 4,
+        "operands": 6
+      },
+      {
+        "stage": 15,
+        "target": 95,
+        "operands": 7
+      },
+      {
+        "stage": 16,
+        "target": 71,
+        "operands": 7
+      },
+      {
+        "stage": 17,
+        "target": 69,
+        "operands": 7
+      },
+      {
+        "stage": 18,
+        "target": 92,
+        "operands": 7
+      }
+    ],
+    "bossRecharges": [
+      "Réserve rechargée : +1 indice.",
+      "Réserve d’indices déjà pleine.",
+      "Réserve d’indices déjà pleine."
+    ],
+    "forceStopRestored": true
+  },
+  "finalApkResume": {
+    "offline": {
+      "wifi_on": "0",
+      "mobile_data": "0"
+    },
+    "target": 97,
+    "allocatedSeconds": 129,
+    "firstVisibleSeconds": 128,
+    "resumeVisibleSeconds": 120,
+    "backgroundIntervalSeconds": 5,
+    "revealedHintsAfterForceStop": 3,
+    "cursorEditAtEight": true,
+    "officialVictoryAfterDefeat": "Victoire officielle conservée",
+    "archive": "Victoire · 6660 points",
+    "summary": "20 réussites · 3 échecs · 3/3 boss"
+  },
+  "runtime": {
+    "engine": "r4.7a-exact/catalogue-1",
+    "selections": 22,
+    "decodes": 21,
+    "evictions": 21,
+    "estimatedBytes": 896344,
+    "peakEstimatedBytes": 896344,
+    "limitBytes": 1600000,
+    "samples": 22,
+    "p50Ms": 0.42411900009028614,
+    "p95Ms": 0.6248170000035316,
+    "p99Ms": 1.0420560000929981,
+    "maxMs": 1.0420560000929981,
+    "contract": "rogue-v1-r4.7-1",
+    "stage": 20,
+    "screen": "result",
+    "pool": null,
+    "family": null,
+    "refusals": []
+  },
+  "frames": {
+    "count": 718,
+    "janky": 712,
+    "p50Ms": 32,
+    "p95Ms": 57,
+    "p99Ms": 150
+  },
+  "processMemoryKiB": {
+    "pss": 202568,
+    "rss": 327032
+  },
+  "packagedMedia": {
+    "sfx/boss.wav": {
+      "sha256": "630bbb32f0a1041cedfcae1fb4594c30c42d1443edd247cb00ab6aa272016644",
+      "exactApkEntry": "res/wP.wav"
+    },
+    "sfx/card.wav": {
+      "sha256": "21bc154b565bf4fbfd562e0a873236c1d4c558f9ebb623766748e1360b9f3ec2",
+      "exactApkEntry": "res/ZV.wav"
+    },
+    "sfx/defeat.wav": {
+      "sha256": "f38cb690142aa07a285fa6d4e41342783bd888d5987baa60ed67377fe68cce18",
+      "exactApkEntry": "res/OL.wav"
+    },
+    "sfx/digit.wav": {
+      "sha256": "4e394dd4ae22eb9f4aefcd92942d3069ef9a0bee80672004b9494378fbf12e95",
+      "exactApkEntry": "res/0K.wav"
+    },
+    "sfx/erase.wav": {
+      "sha256": "75cce9afdc2a4b39c83f91587456c705150103a8dc57d6f87619ae7a57e3b2a9",
+      "exactApkEntry": "res/vA.wav"
+    },
+    "sfx/fail.wav": {
+      "sha256": "e0d2925f6305abc0cc562c62c275c4cb00bf5f0763b4f5839ca850e368b60009",
+      "exactApkEntry": "res/fR.wav"
+    },
+    "sfx/hint.wav": {
+      "sha256": "f2a735dd5e0391488da8fa29f2a852f900f956bab3ea07a631c8e57078240691",
+      "exactApkEntry": "res/m2.wav"
+    },
+    "sfx/operator.wav": {
+      "sha256": "b8c799cec8bae09f8d543256f3912763cd15ec9f256935e0471ddf69fdd7b78d",
+      "exactApkEntry": "res/Wl.wav"
+    },
+    "sfx/record.wav": {
+      "sha256": "924482755311772339acb4cc11ce773c4c650afe9921366da7635378624cb035",
+      "exactApkEntry": "res/-0.wav"
+    },
+    "sfx/select.wav": {
+      "sha256": "c5c2ffcab583a88e410b199ae78a3008c5fbfcd9be013b81266137071b070dbe",
+      "exactApkEntry": "res/HI.wav"
+    },
+    "sfx/success.wav": {
+      "sha256": "6d076c791b98f920d12b7bb6ca841ae79d392ad27cc382b5e2a8ed3ca91fa1ff",
+      "exactApkEntry": "res/-S.wav"
+    },
+    "sfx/success1.wav": {
+      "sha256": "cc79292b079e2f26e047b2e4855d18716df8753a9ce4088ce385e5c0c5d394ed",
+      "exactApkEntry": "res/mj.wav"
+    },
+    "sfx/success3.wav": {
+      "sha256": "c12decdb676324275262ffb858f51cecdeb7df21e407d9ead5990e6093cf2cb1",
+      "exactApkEntry": "res/R6.wav"
+    },
+    "sfx/tick.wav": {
+      "sha256": "d4ec6dc319249b2a7d49e80436e766962095488826bfad1afce42d0c5ffa58c4",
+      "exactApkEntry": "res/rB.wav"
+    },
+    "sfx/timeup.wav": {
+      "sha256": "3d940bc1c5493fb79596dbebae05f05f42e2a2f28a3ab010bd2b8fe29ca9d35f",
+      "exactApkEntry": "res/j-.wav"
+    },
+    "sfx/upgrade.wav": {
+      "sha256": "a3a0c2f7b28af3d5869d9152d413a0f872a7b10e525261abc60e7c1b9a8050a2",
+      "exactApkEntry": "res/IC.wav"
+    },
+    "sfx/victory.wav": {
+      "sha256": "9d1be296b2086ff9f8485cf9053a3ca5ec2110bfefbc74c0a55420635f17b220",
+      "exactApkEntry": "res/ih.wav"
+    },
+    "music-rogue.mp3": {
+      "sha256": "a93066e5e971b7c7ae3a0fb564047182ad7eebc18750b11f50146d1d32fdbaf6",
+      "exactApkEntry": "res/mK.mp3"
+    },
+    "music.mp3": {
+      "sha256": "9a0887068aab5f9d0acffea8e6c56eb9535afc52333db80ecd0af763d2928911",
+      "exactApkEntry": "res/wo.mp3"
+    },
+    "logo.png": {
+      "sha256": "685dde6666329842a7b7655b334a4255f7907ba41621d308540acbc992245ca1",
+      "exactApkEntry": "res/4z.png"
+    }
+  },
+  "offlineFinalCampaign": {
+    "network": {
+      "wifi_on": "0",
+      "mobile_data": "0"
+    },
+    "attempts": [
+      {
+        "stage": 0,
+        "target": 44,
+        "operands": 3,
+        "pool": "1n0:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 1,
+        "target": 1,
+        "operands": 3,
+        "pool": "1n1:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 2,
+        "target": 16,
+        "operands": 3,
+        "pool": "1n2:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 3,
+        "target": 50,
+        "operands": 4,
+        "pool": "1b0:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 4,
+        "target": 18,
+        "operands": 3,
+        "pool": "1b1:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 5,
+        "target": 22,
+        "operands": 5,
+        "pool": "2n0:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 6,
+        "target": 30,
+        "operands": 5,
+        "pool": "2n1:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 7,
+        "target": 48,
+        "operands": 6,
+        "pool": "2n2:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 8,
+        "target": 27,
+        "operands": 5,
+        "pool": "2b0:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 9,
+        "target": 60,
+        "operands": 6,
+        "pool": "2b1:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 10,
+        "target": 29,
+        "operands": 5,
+        "pool": "3n0:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 11,
+        "target": 55,
+        "operands": 7,
+        "pool": "3n1:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 12,
+        "target": 114,
+        "operands": 7,
+        "pool": "3n2:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 13,
+        "target": 84,
+        "operands": 6,
+        "pool": "3b0:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 14,
+        "target": 2,
+        "operands": 6,
+        "pool": "3b1:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 15,
+        "target": 95,
+        "operands": 7,
+        "pool": "3b2:0:x:0",
+        "effects": {}
+      },
+      {
+        "stage": 16,
+        "target": 83,
+        "operands": 7,
+        "pool": "s00:0:x:0",
+        "effects": {}
+      }
+    ],
+    "bossRecharges": [
+      "Réserve rechargée : +1 indice.",
+      "Réserve rechargée : +1 indice.",
+      "Réserve rechargée : +1 indice."
+    ],
+    "runtime": {
+      "engine": "r4.7a-exact/catalogue-1",
+      "selections": 18,
+      "decodes": 18,
+      "evictions": 18,
+      "estimatedBytes": 884080,
+      "peakEstimatedBytes": 896344,
+      "limitBytes": 1600000,
+      "samples": 18,
+      "p50Ms": 0.336638999870047,
+      "p95Ms": 0.7645469999406487,
+      "p99Ms": 0.7645469999406487,
+      "maxMs": 0.7645469999406487,
+      "contract": "rogue-v1-r4.7-1",
+      "stage": 17,
+      "screen": "preparation",
+      "pool": 16,
+      "family": "occurrences combinées",
+      "refusals": []
+    },
+    "frames": {
+      "count": 4304,
+      "janky": 4233,
+      "p50Ms": 31,
+      "p95Ms": 48,
+      "p99Ms": 73
+    },
+    "processMemoryKiB": {
+      "pss": 199759,
+      "rss": 325452
+    }
+  },
+  "liveCardCheck": {
+    "card": "T3",
+    "level": 1,
+    "validated": {
+      "stage": 2,
+      "pool": "1n2:0:x:1",
+      "target": 66,
+      "operands": 5,
+      "prep": []
+    },
+    "combinedBoss": {
+      "stage": 3,
+      "pool": "1b0:0:x:1",
+      "target": 57,
+      "operands": 5,
+      "prep": [
+        "Acte 1 · boss, phase 1/2",
+        "Acte 1 · boss, phase 1/2",
+        "• Boss · 3 : au moins 1"
+      ]
+    }
+  }
+}
