@@ -1,8 +1,9 @@
 import { BALANCE, expire, puzzleScore, starsFor } from './cards';
 import { Generator } from './generator';
+import type { RogueGenerator } from './generator';
 import { RECENT_ENCOUNTERS } from './difficulty';
 import { progressiveHint } from './hints';
-import { expressionValue, inspectExpression } from './math';
+import { inspectPuzzleExpression, puzzleValue } from './r47/answer';
 import { DEFAULT_CONFIG, phaseAt, random, totalStages } from './model';
 import type { Config, Run, Puzzle } from './model';
 import { applyOffer, draft } from './rewards';
@@ -40,7 +41,7 @@ function fail(run: Run, cause: string): void {
   run.status = run.lives > 0 ? 'ready' : 'ended';
   if (!run.lives) run.endCause = cause;
 }
-function succeed(run: Run, stars: number, operands: number, generator: Generator): void {
+function succeed(run: Run, stars: number, operands: number, generator: RogueGenerator): void {
   const phase = phaseAt(run.stage, run.config);
   const points = puzzleScore(run.config, run.effects, stars, run.hintsUsed, phase.difficulty);
   run.score += points;
@@ -56,7 +57,8 @@ function succeed(run: Run, stars: number, operands: number, generator: Generator
   if (bossWon && !run.defeatedBosses.includes(phase.act)) {
     run.defeatedBosses.push(phase.act);
     run.score += run.config.bossRewards[phase.act - 1];
-    event(run, 'boss-defeated', { act: phase.act, points: run.config.bossRewards[phase.act - 1] });
+    const bossPoints = run.config.bossRewards[phase.act - 1];
+    event(run, 'boss-defeated', { act: phase.act, points: bossPoints });
   }
   run.bestScore = Math.max(run.bestScore, run.score);
   if (run.stage === totalStages(run.config)) {
@@ -75,7 +77,14 @@ function succeed(run: Run, stars: number, operands: number, generator: Generator
   } else run.status = 'ready';
 }
 /** Pure state transition with an explicit, session-owned solver cache. No real timers. */
-export function transition(previous: Run, action: Action, generator = new Generator()): Run {
+export function recentPuzzles(run: Run): Puzzle[] {
+  const recent: Puzzle[] = [];
+  for (let i = run.events.length - 1; i >= 0 && recent.length < RECENT_ENCOUNTERS; i--)
+    if (run.events[i].type === 'puzzle') recent.push(run.events[i].detail as Puzzle);
+  return recent.reverse();
+}
+
+export function transition(previous: Run, action: Action, generator: RogueGenerator = new Generator()): Run {
   const run: Run = { ...previous, effects: previous.effects.map(effect => ({ ...effect })),
     defeatedBosses: [...previous.defeatedBosses], purchases: { ...previous.purchases }, events: [...previous.events] };
   if (action.type === 'advance') {
@@ -87,11 +96,8 @@ export function transition(previous: Run, action: Action, generator = new Genera
   }
   if (action.type === 'start' && run.status === 'ready') {
     const [value, seed] = random(run.seed);
-    run.seed = seed;
-    const recent = run.events
-      .filter(event => event.type === 'puzzle')
-      .slice(-RECENT_ENCOUNTERS)
-      .map(event => event.detail as Puzzle);
+    if (!run.config.r47) run.seed = seed;
+    const recent = recentPuzzles(run);
     const result = generator.generate(
       run.config, run.effects, phaseAt(run.stage, run.config),
       value, run.nextSeconds, run.lastTarget, recent,
@@ -101,6 +107,7 @@ export function transition(previous: Run, action: Action, generator = new Genera
       event(run, 'generation-refused', result.diagnostics);
       return run;
     }
+    run.seed = seed;
     run.current = result.puzzle;
     run.lastTarget = result.puzzle.target;
     run.nextSeconds = 0;
@@ -120,9 +127,9 @@ export function transition(previous: Run, action: Action, generator = new Genera
   if (action.type === 'submit' && run.status === 'playing') {
     const puzzle = run.current!;
     event(run, 'submission', { expression: action.expression });
-    const solution = inspectExpression(action.expression, puzzle.rules, run.config.search.magnitude);
+    const solution = inspectPuzzleExpression(action.expression, puzzle, run.config.search.magnitude);
     const stars = solution ? starsFor(solution.operands, puzzle.operands) : 0;
-    if (!solution || expressionValue(action.expression) !== puzzle.target || stars < puzzle.minimumStars) fail(run, 'incorrect-terminal-answer');
+    if (!solution || puzzleValue(action.expression, puzzle) !== puzzle.target || stars < puzzle.minimumStars) fail(run, 'incorrect-terminal-answer');
     else succeed(run, stars, solution.operands, generator);
     return run;
   }

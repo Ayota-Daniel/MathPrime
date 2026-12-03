@@ -16,7 +16,15 @@ export interface RogueStorage {
 }
 /** Isolate playtests, including reads of pre-migration session keys. */
 export function developmentStorage(adapter: RogueStorage): RogueStorage {
-  const keyFor = (key: string) => `dev:${key}`;
+  return prefixedStorage(adapter, "dev");
+}
+
+export function r47PlaytestStorage(adapter: RogueStorage): RogueStorage {
+  return prefixedStorage(adapter, "playtest-r47");
+}
+
+function prefixedStorage(adapter: RogueStorage, prefix: string): RogueStorage {
+  const keyFor = (key: string) => `${prefix}:${key}`;
   return {
     exclusive: adapter.exclusive,
     storage: {

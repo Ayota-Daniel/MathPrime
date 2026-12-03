@@ -15,6 +15,7 @@ import type { ExpressionAction, Rules } from "@shortest/engine/rogue-v1";
 import { Button } from "../ui";
 import { ActiveEffects } from "./RogueCards";
 import type { RogueView, WebAction, WebPuzzle } from "../../rogue/controller";
+import { constraintStatus } from "@shortest/engine/rogue-v1/controller";
 
 export const BOSS_NAMES = [
   "Le Gardien du rythme",
@@ -28,7 +29,7 @@ export function encounterName(view: RogueView): string {
     : `Acte ${view.phase.act} · puzzle ${view.phase.index + 1} sur 3`;
 }
 function PuzzleConstraints({ puzzle }: { puzzle: WebPuzzle }) {
-  const constraints = Object.entries(puzzle.rules.minimumOccurrences)
+  let constraints = Object.entries(puzzle.rules.minimumOccurrences)
     .filter(([, count]) => count > 0)
     .map(([digit, count]) => `Au moins ${count} fois le chiffre ${digit}`);
   if (puzzle.rules.requireSubtraction)
@@ -37,6 +38,10 @@ function PuzzleConstraints({ puzzle }: { puzzle: WebPuzzle }) {
     constraints.push(
       `Au maximum ${puzzle.rules.maxMultiplications} multiplication(s)`,
     );
+  if (puzzle.constraints) {
+    constraints = constraintStatus("", puzzle.constraints).map(({ label }) => label);
+    constraints.push(`Maximum ${puzzle.maximumOperands} chiffres`);
+  }
   if (puzzle.minimumStars > 1)
     constraints.push(
       `Au moins ${puzzle.minimumStars} étoiles : un seul chiffre de plus que le minimum`,
@@ -84,6 +89,7 @@ export function PuzzleRules({
 }
 /** Short labels for the chips under the target, as on mobile. */
 function compactConstraints(puzzle: WebPuzzle): string[] {
+  if (puzzle.constraints) return puzzle.minimumStars > 1 ? [`Minimum ${puzzle.minimumStars} étoiles`] : [];
   const rules = puzzle.rules;
   const labels = Object.entries(rules.minimumOccurrences)
     .filter(([, count]) => count > 0)
@@ -234,6 +240,7 @@ export function RogueExpressionInput({
     .replace(/−/g, "-");
   const complete = /^[357](?:[+*\-][357])*$/.test(normalized);
   const value = complete ? evaluate(normalized) : undefined;
+  const encounter = game?.view.puzzle;
   const digitCount = (input.match(/[0-9]/g) ?? []).length;
   const erase = (
     <Button
@@ -335,6 +342,14 @@ export function RogueExpressionInput({
         )}
       </div>
       <div className="rogue-controls">
+        {encounter?.constraints && (
+          <ul className="rogue-constraints" aria-label="Obligations de l’expression">
+            {constraintStatus(normalized, encounter.constraints).map(({ label, satisfied }) => (
+              <li key={label}>{satisfied === null ? "·" : satisfied ? "✓" : "○"} {label}</li>
+            ))}
+            <li>{(normalized.length + 1) / 2 > encounter.maximumOperands! ? "○" : "·"} Maximum {encounter.maximumOperands} chiffres</li>
+          </ul>
+        )}
         <RogueKeypad
           rules={rules}
           busy={busy}
@@ -347,7 +362,7 @@ export function RogueExpressionInput({
             <Button
               type="button"
               className="rogue-hint-button"
-              disabled={busy || game.view.hints === 0}
+              disabled={busy || game.view.hints === 0 || game.view.hintMessages.length >= 3}
               icon={<Lightbulb size={20} />}
               aria-describedby="rogue-hint-cost"
               sound={null}
