@@ -10,6 +10,13 @@ import { buildObligations, catalogueRules, encounterKey, mandatoryBossRules, pha
 const MAX_SHARDS = 2;
 const MAX_ESTIMATED_BYTES = 1_600_000;
 const encodedBytes = Object.values(cataloguePayload).reduce((sum, shard) => sum + shard.length * 2, 0) + catalogueKeys.length * 96;
+const keys = new Set(catalogueKeys);
+// The decoded catalogue is immutable. Replay and foreground sessions share
+// the same cache and memory budget, including during archive replacement.
+const shards = new Map<string, { bytes: number; data: Catalogue }>();
+let retainedBytes = encodedBytes;
+let peakBytes = encodedBytes;
+
 function solution(row: CatalogueRow): Solution {
   const expression = row[1];
   return { expression, operands: (expression.length + 1) / 2, multiplications: [...expression].filter((x) => x === '*').length };
@@ -17,14 +24,10 @@ function solution(row: CatalogueRow): Solution {
 
 /** No search, automaton, graph or RNG is allocated in the playtest runtime. */
 export class CatalogueGenerator implements RogueGenerator {
-  private readonly keys = new Set(catalogueKeys);
-  private shards = new Map<string, { bytes: number; data: Catalogue }>();
   private decodeCount = 0;
   private evictions = 0;
   private selections = 0;
-  private highestBytes = encodedBytes;
   private samples: number[] = [];
-  private retained = encodedBytes;
   private reserved: { key: string; result: ReturnType<RogueGenerator['generate']> } | null = null;
 
   constructor(private readonly now: () => number = Date.now) {}
@@ -33,16 +36,16 @@ export class CatalogueGenerator implements RogueGenerator {
     const sorted = [...this.samples].sort((a, b) => a - b);
     const percentile = (fraction: number) => sorted[Math.ceil(sorted.length * fraction) - 1] ?? 0;
     return { engine: R47_ENGINE, selections: this.selections, decodes: this.decodeCount, evictions: this.evictions,
-      estimatedBytes: this.retained, peakEstimatedBytes: this.highestBytes, limitBytes: MAX_ESTIMATED_BYTES,
+      estimatedBytes: retainedBytes, peakEstimatedBytes: peakBytes, limitBytes: MAX_ESTIMATED_BYTES,
       samples: sorted.length, p50Ms: percentile(0.5), p95Ms: percentile(0.95), p99Ms: percentile(0.99), maxMs: percentile(1) };
   }
 
   private load(phase: Phase): Catalogue | null {
     const key = phaseKey(phase);
-    const existing = this.shards.get(key);
+    const existing = shards.get(key);
     if (existing) {
-      this.shards.delete(key);
-      this.shards.set(key, existing);
+      shards.delete(key);
+      shards.set(key, existing);
       return existing.data;
     }
     const raw = cataloguePayload[key];
@@ -50,17 +53,17 @@ export class CatalogueGenerator implements RogueGenerator {
     // Includes string storage plus a conservative multiplier for decoded objects and arrays.
     const bytes = raw.length * 14;
     if (encodedBytes + bytes > MAX_ESTIMATED_BYTES) return null;
-    while (this.shards.size >= MAX_SHARDS || this.retained + bytes > MAX_ESTIMATED_BYTES) {
-      const oldest = this.shards.keys().next().value!;
-      this.retained -= this.shards.get(oldest)!.bytes;
-      this.shards.delete(oldest);
+    while (shards.size >= MAX_SHARDS || retainedBytes + bytes > MAX_ESTIMATED_BYTES) {
+      const oldest = shards.keys().next().value!;
+      retainedBytes -= shards.get(oldest)!.bytes;
+      shards.delete(oldest);
       this.evictions++;
     }
     const data = JSON.parse(raw) as Catalogue;
-    this.shards.set(key, { bytes, data });
+    shards.set(key, { bytes, data });
     this.decodeCount++;
-    this.retained += bytes;
-    this.highestBytes = Math.max(this.highestBytes, this.retained);
+    retainedBytes += bytes;
+    peakBytes = Math.max(peakBytes, retainedBytes);
     return data;
   }
 
@@ -70,7 +73,7 @@ export class CatalogueGenerator implements RogueGenerator {
       config.search.maxTarget === R47_SEARCH.maxTarget && config.rules.numbers.join(',') === '3,5,7' &&
       config.rules.operations.join(',') === '+,-,*' &&
       Object.entries(config.rules.minimumOccurrences).every(([digit, count]) => digit === '7' || count === 0) &&
-      this.keys.has(encounterKey(phase, catalogueRules(config, effects, phase)));
+      keys.has(encounterKey(phase, catalogueRules(config, effects, phase)));
   }
 
   pool(config: Config, effects: Effect[], phase: Phase): Pool {

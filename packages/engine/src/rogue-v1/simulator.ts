@@ -1,5 +1,6 @@
-import { inspectExpression } from './math';
 import { Generator } from './generator';
+import { CatalogueGenerator } from './r47/catalogue';
+import { inspectPuzzleExpression } from './r47/answer';
 import { DEFAULT_CONFIG, random } from './model';
 import type { CardId, Config, Puzzle, Run } from './model';
 import { newRun, transition } from './run';
@@ -16,7 +17,8 @@ export const POLICY_PARAMETERS = {
   temeraire: { errorRate: 0.23, timeFraction: 0.40, hintRate: 0.05, nonOptimalRate: 0.40 },
 };
 export interface SimulationOptions {
-  generationProfile?: import('./difficulty').GenerationProfile;
+  generationProfile?: import('./difficulty').GenerationProfile | 'r4.7';
+  varyHintDepth?: boolean;
   seed?: number;
   runs?: number;
   policy?: Policy;
@@ -33,6 +35,7 @@ export interface SimulationReport {
   };
   diagnostics: ReturnType<typeof summarizeDiagnostics>;
   generator: { searches: number; cacheHits: number; states: number; maximumSearchStates: number };
+  runtime?: ReturnType<CatalogueGenerator['diagnostics']>;
   runs: Run[];
 }
 function summarizeDiagnostics(runs: Run[]) {
@@ -59,7 +62,10 @@ function summarizeDiagnostics(runs: Run[]) {
 export function simulate(options: SimulationOptions = {}): SimulationReport {
   const { seed = 1, runs = 5, policy = 'equilibre', survivalPuzzles = 0, config = DEFAULT_CONFIG } = options;
   if (!Number.isInteger(runs) || runs < 1 || runs > 1000 || !Number.isInteger(survivalPuzzles) || survivalPuzzles < 0 || survivalPuzzles > 100 || !PREFERENCES[policy]) throw new Error('invalid-simulation-options');
-  const generator = new Generator(options.generationProfile ?? 'r4.2');
+  const timer = (globalThis as { performance?: { now(): number } }).performance;
+  const generator = options.generationProfile === 'r4.7'
+    ? new CatalogueGenerator(() => timer?.now() ?? Date.now())
+    : new Generator(options.generationProfile ?? 'r4.2');
   const results: Run[] = [];
   const chosenCards: Partial<Record<CardId, number>> = {};
   const parameters = POLICY_PARAMETERS[policy];
@@ -86,7 +92,9 @@ export function simulate(options: SimulationOptions = {}): SimulationReport {
       } else if (run.status === 'playing') {
         const [value, nextSeed] = random(run.seed);
         run = { ...run, seed: nextSeed };
-        if (run.hints > 0 && value < parameters.hintRate) run = transition(run, { type: 'hint' }, generator);
+        const depth = value < parameters.hintRate ? options.varyHintDepth ? 1 + (nextSeed % 3) : 1 : 0;
+        if (options.varyHintDepth && depth) run.events.push({ type: 'hint-demand', stage: run.stage, detail: depth });
+        for (let i = 0; i < depth && run.hints > 0; i++) run = transition(run, { type: 'hint' }, generator);
         const puzzle = run.current!;
         // Synthetic agents know the witness. Errors/timeouts are controlled experimental assumptions.
         const [error, errorSeed] = random(run.seed);
@@ -99,7 +107,7 @@ export function simulate(options: SimulationOptions = {}): SimulationReport {
           const digit = puzzle.rules.numbers[0];
           const longer = `${puzzle.expression}+${digit}-${digit}`;
           const nonOptimal = quality < parameters.nonOptimalRate && puzzle.minimumStars === 1
-            && inspectExpression(longer, puzzle.rules, config.search.magnitude);
+            && inspectPuzzleExpression(longer, puzzle, config.search.magnitude);
           const expression = error < parameters.errorRate ? 'invalid' : nonOptimal ? longer : puzzle.expression;
           run = transition(run, { type: 'submit', expression }, generator);
         }
@@ -124,7 +132,10 @@ export function simulate(options: SimulationOptions = {}): SimulationReport {
       warnings: results.reduce((sum, run) => sum + run.events.filter(event => event.type === 'puzzle' && (event.detail as { warnings: string[] }).warnings.length).length, 0),
     },
     diagnostics: summarizeDiagnostics(results),
-    generator: { searches: generator.searches, cacheHits: generator.cacheHits, states: generator.states, maximumSearchStates: generator.maximumSearchStates },
+    generator: generator instanceof Generator
+      ? { searches: generator.searches, cacheHits: generator.cacheHits, states: generator.states, maximumSearchStates: generator.maximumSearchStates }
+      : { searches: 0, cacheHits: 0, states: 0, maximumSearchStates: 0 },
+    ...(generator instanceof CatalogueGenerator && { runtime: generator.diagnostics() }),
     runs: results,
   };
 }

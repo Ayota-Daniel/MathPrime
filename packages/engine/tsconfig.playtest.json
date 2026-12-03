@@ -15,6 +15,9 @@
     "scripts/r4-7a-examples.ts",
     "test/math-oracle.ts",
     "test/math-engine.test.ts",
-    "test/math-independent-review.test.ts"
+    "test/math-independent-review.test.ts",
+    "scripts/build-r47-catalogue.ts",
+    "scripts/simulate-r47-rogue.ts",
+    "test/rogue-r47.test.ts"
   ]
 }
