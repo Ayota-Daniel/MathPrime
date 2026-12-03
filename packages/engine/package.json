@@ -8,6 +8,9 @@
   "exports": {
     ".": "./src/index.ts",
     "./solver": "./src/solver.ts",
+    "./math": "./src/math/index.ts",
+    "./math/benchmark": "./src/math/benchmark.ts",
+    "./math/review-benchmark": "./src/math/review-benchmark.ts",
     "./package.json": "./package.json",
     "./rogue-v1": "./src/rogue-v1/index.ts",
     "./rogue-v1/session": "./src/rogue-v1/playtest/session.ts",
@@ -18,11 +21,15 @@
   },
   "scripts": {
     "build:puzzles": "tsx scripts/build-puzzles.ts",
-    "test": "node --import tsx --input-type=module -e \"await import('./test/characterization.test.ts'); await import('./test/competitive.test.ts'); await import('./test/rogue-v1.test.ts'); await import('./test/rogue-playtest.test.ts'); await import('./test/rogue-persistence.test.ts'); await import('./test/rogue-quality-of-life.test.ts'); await import('./test/rogue-difficulty.test.ts'); await import('./test/sound.test.ts')\"",
+    "test": "node --import tsx --input-type=module -e \"await import('./test/characterization.test.ts'); await import('./test/competitive.test.ts'); await import('./test/rogue-v1.test.ts'); await import('./test/rogue-playtest.test.ts'); await import('./test/rogue-persistence.test.ts'); await import('./test/rogue-quality-of-life.test.ts'); await import('./test/rogue-difficulty.test.ts'); await import('./test/sound.test.ts'); await import('./test/math-engine.test.ts'); await import('./test/math-independent-review.test.ts')\"",
     "typecheck": "tsc --noEmit && tsc --noEmit -p ../../supabase/tsconfig.json && tsc --noEmit -p tsconfig.playtest.json",
     "compare:rogue-difficulty": "node --import tsx scripts/compare-rogue-difficulty.ts",
     "simulate:rogue-v1": "node --import tsx scripts/simulate-rogue-v1.ts",
-    "playtest:rogue-v1": "node --import tsx scripts/playtest-rogue-v1.ts"
+    "playtest:rogue-v1": "node --import tsx scripts/playtest-rogue-v1.ts",
+    "benchmark:r4-7a-review": "node --expose-gc --import tsx scripts/r4-7a-review-benchmark.ts",
+    "benchmark:r4-7a": "node --expose-gc --import tsx scripts/r4-7a-benchmark.ts",
+    "oracle:r4-7a": "node --import tsx scripts/r4-7a-oracle.ts",
+    "examples:r4-7a": "node --import tsx scripts/r4-7a-examples.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.118.0",

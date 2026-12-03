@@ -8,6 +8,13 @@
     "scripts/rogue-playtest-log.ts",
     "scripts/compare-rogue-difficulty.ts",
     "scripts/audit-r4-6-1-classic.ts",
-    "scripts/audit-r4-6-1-rogue.ts"
+    "scripts/audit-r4-6-1-rogue.ts",
+    "scripts/r4-7a-benchmark.ts",
+    "scripts/r4-7a-review-benchmark.ts",
+    "scripts/r4-7a-oracle.ts",
+    "scripts/r4-7a-examples.ts",
+    "test/math-oracle.ts",
+    "test/math-engine.test.ts",
+    "test/math-independent-review.test.ts"
   ]
 }

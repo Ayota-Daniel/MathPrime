@@ -1,0 +1,1549 @@
+{
+  "schemaVersion": 1,
+  "showcase": [
+    {
+      "spec": "historical-6",
+      "seed": 7012,
+      "draw": 0,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 6,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 146,
+      "witness": "3*7+5*5*5",
+      "optimalOperands": 5,
+      "optimalSequences": 4,
+      "structures": 1,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        2,
+        2
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 4
+      },
+      "pool": 56,
+      "diagnostics": [
+        "solved-targets:150",
+        "length-window:56",
+        "pool:56"
+      ],
+      "search": {
+        "states": 6898,
+        "coldGenerationMs": 7.27
+      }
+    },
+    {
+      "spec": "historical-6",
+      "seed": 7012,
+      "draw": 1,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 6,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 91,
+      "witness": "3*5*7-7-7",
+      "optimalOperands": 5,
+      "optimalSequences": 20,
+      "structures": 3,
+      "multiplications": [
+        2,
+        2
+      ],
+      "terms": [
+        3,
+        3
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 20
+      },
+      "pool": 56,
+      "diagnostics": [
+        "solved-targets:150",
+        "length-window:56",
+        "pool:56"
+      ],
+      "search": {
+        "states": 6898,
+        "coldGenerationMs": 3.86
+      }
+    },
+    {
+      "spec": "historical-6",
+      "seed": 7012,
+      "draw": 2,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 6,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 149,
+      "witness": "3*7*7+5-3",
+      "optimalOperands": 5,
+      "optimalSequences": 24,
+      "structures": 2,
+      "multiplications": [
+        2,
+        2
+      ],
+      "terms": [
+        3,
+        3
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 24
+      },
+      "pool": 56,
+      "diagnostics": [
+        "solved-targets:150",
+        "length-window:56",
+        "pool:56"
+      ],
+      "search": {
+        "states": 6898,
+        "coldGenerationMs": 2.87
+      }
+    },
+    {
+      "spec": "long-7-wide-targets",
+      "seed": 7019,
+      "draw": 0,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          151,
+          500
+        ]
+      },
+      "target": 495,
+      "witness": "3*3*7*7+5+7*7",
+      "optimalOperands": 7,
+      "optimalSequences": 201,
+      "structures": 5,
+      "multiplications": [
+        4,
+        4
+      ],
+      "terms": [
+        3,
+        3
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 7,
+        "optimalSequences": 201
+      },
+      "pool": 72,
+      "diagnostics": [
+        "solved-targets:350",
+        "length-window:72",
+        "pool:72"
+      ],
+      "search": {
+        "states": 37254,
+        "coldGenerationMs": 18.68
+      }
+    },
+    {
+      "spec": "long-7-wide-targets",
+      "seed": 7019,
+      "draw": 1,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          151,
+          500
+        ]
+      },
+      "target": 486,
+      "witness": "3*3*5+3*3*7*7",
+      "optimalOperands": 7,
+      "optimalSequences": 36,
+      "structures": 1,
+      "multiplications": [
+        5,
+        5
+      ],
+      "terms": [
+        2,
+        2
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 7,
+        "optimalSequences": 36
+      },
+      "pool": 72,
+      "diagnostics": [
+        "solved-targets:350",
+        "length-window:72",
+        "pool:72"
+      ],
+      "search": {
+        "states": 37254,
+        "coldGenerationMs": 13.76
+      }
+    },
+    {
+      "spec": "long-7-wide-targets",
+      "seed": 7019,
+      "draw": 2,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          151,
+          500
+        ]
+      },
+      "target": 467,
+      "witness": "3*3*7*7+3*7+5",
+      "optimalOperands": 7,
+      "optimalSequences": 72,
+      "structures": 1,
+      "multiplications": [
+        4,
+        4
+      ],
+      "terms": [
+        3,
+        3
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 7,
+        "optimalSequences": 72
+      },
+      "pool": 72,
+      "diagnostics": [
+        "solved-targets:350",
+        "length-window:72",
+        "pool:72"
+      ],
+      "search": {
+        "states": 37254,
+        "coldGenerationMs": 13.53
+      }
+    },
+    {
+      "spec": "long-8-wide-targets",
+      "seed": 7019,
+      "draw": 0,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          151,
+          500
+        ]
+      },
+      "target": 496,
+      "witness": "3+3+3*3*7*7+7*7",
+      "optimalOperands": 8,
+      "optimalSequences": 738,
+      "structures": 7,
+      "multiplications": [
+        4,
+        4
+      ],
+      "terms": [
+        4,
+        4
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 8,
+        "optimalSequences": 738
+      },
+      "pool": 12,
+      "diagnostics": [
+        "solved-targets:350",
+        "length-window:12",
+        "pool:12"
+      ],
+      "search": {
+        "states": 37254,
+        "coldGenerationMs": 8.13
+      }
+    },
+    {
+      "spec": "long-8-wide-targets",
+      "seed": 7019,
+      "draw": 1,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          151,
+          500
+        ]
+      },
+      "target": 494,
+      "witness": "3*3*7*7+7+7*7-3",
+      "optimalOperands": 8,
+      "optimalSequences": 783,
+      "structures": 7,
+      "multiplications": [
+        4,
+        4
+      ],
+      "terms": [
+        4,
+        4
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 8,
+        "optimalSequences": 783
+      },
+      "pool": 12,
+      "diagnostics": [
+        "solved-targets:350",
+        "length-window:12",
+        "pool:12"
+      ],
+      "search": {
+        "states": 37254,
+        "coldGenerationMs": 7.95
+      }
+    },
+    {
+      "spec": "long-8-wide-targets",
+      "seed": 7019,
+      "draw": 2,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          151,
+          500
+        ]
+      },
+      "target": 491,
+      "witness": "3*3*5+3*3*7*7+5",
+      "optimalOperands": 8,
+      "optimalSequences": 414,
+      "structures": 6,
+      "multiplications": [
+        5,
+        5
+      ],
+      "terms": [
+        3,
+        3
+      ],
+      "constraintImpacts": [],
+      "unconstrained": {
+        "operands": 8,
+        "optimalSequences": 414
+      },
+      "pool": 12,
+      "diagnostics": [
+        "solved-targets:350",
+        "length-window:12",
+        "pool:12"
+      ],
+      "search": {
+        "states": 37254,
+        "coldGenerationMs": 7.64
+      }
+    },
+    {
+      "spec": "alternating-operators-7-8",
+      "seed": 7025,
+      "draw": 0,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "no-adjacent-equal-operators"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 149,
+      "witness": "5+7*7+7*7+7*7-3",
+      "optimalOperands": 8,
+      "optimalSequences": 20,
+      "structures": 2,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "no-adjacent-equal-operators",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 24
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 24
+      },
+      "pool": 34,
+      "diagnostics": [
+        "solved-targets:149",
+        "length-window:34",
+        "pool:34"
+      ],
+      "search": {
+        "states": 3987,
+        "coldGenerationMs": 9.24
+      }
+    },
+    {
+      "spec": "alternating-operators-7-8",
+      "seed": 7025,
+      "draw": 1,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "no-adjacent-equal-operators"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 129,
+      "witness": "3+3*7+7*7+7*7+7",
+      "optimalOperands": 8,
+      "optimalSequences": 117,
+      "structures": 6,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "no-adjacent-equal-operators",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 4
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 4
+      },
+      "pool": 34,
+      "diagnostics": [
+        "solved-targets:149",
+        "length-window:34",
+        "pool:34"
+      ],
+      "search": {
+        "states": 3987,
+        "coldGenerationMs": 11.04
+      }
+    },
+    {
+      "spec": "alternating-operators-7-8",
+      "seed": 7025,
+      "draw": 2,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "no-adjacent-equal-operators"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 144,
+      "witness": "7*7+7*7+7*7-3",
+      "optimalOperands": 7,
+      "optimalSequences": 3,
+      "structures": 1,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        4,
+        4
+      ],
+      "constraintImpacts": [
+        {
+          "label": "no-adjacent-equal-operators",
+          "status": "lengthens",
+          "relaxedOperands": 4,
+          "relaxedOptimalSequences": 3
+        }
+      ],
+      "unconstrained": {
+        "operands": 4,
+        "optimalSequences": 3
+      },
+      "pool": 34,
+      "diagnostics": [
+        "solved-targets:149",
+        "length-window:34",
+        "pool:34"
+      ],
+      "search": {
+        "states": 3987,
+        "coldGenerationMs": 10.3
+      }
+    },
+    {
+      "spec": "operator-cycle-8",
+      "seed": 7016,
+      "draw": 0,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "operatorCycle(+*)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 145,
+      "witness": "5+5*7+7*7+7*7+7",
+      "optimalOperands": 8,
+      "optimalSequences": 12,
+      "structures": 1,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "operatorCycle(+*)",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 24
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 24
+      },
+      "pool": 27,
+      "diagnostics": [
+        "solved-targets:137",
+        "length-window:27",
+        "pool:27"
+      ],
+      "search": {
+        "states": 663,
+        "coldGenerationMs": 8.21
+      }
+    },
+    {
+      "spec": "operator-cycle-8",
+      "seed": 7016,
+      "draw": 1,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "operatorCycle(+*)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 129,
+      "witness": "3+3*7+7*7+7*7+7",
+      "optimalOperands": 8,
+      "optimalSequences": 57,
+      "structures": 5,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "operatorCycle(+*)",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 4
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 4
+      },
+      "pool": 27,
+      "diagnostics": [
+        "solved-targets:137",
+        "length-window:27",
+        "pool:27",
+        "recent-shape-preference-relaxed"
+      ],
+      "search": {
+        "states": 663,
+        "coldGenerationMs": 8.97
+      }
+    },
+    {
+      "spec": "operator-cycle-8",
+      "seed": 7016,
+      "draw": 2,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "operatorCycle(+*)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 133,
+      "witness": "3+5*5+7*7+7*7+7",
+      "optimalOperands": 8,
+      "optimalSequences": 27,
+      "structures": 4,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "operatorCycle(+*)",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 9
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 9
+      },
+      "pool": 27,
+      "diagnostics": [
+        "solved-targets:137",
+        "length-window:27",
+        "pool:27",
+        "recent-shape-preference-relaxed"
+      ],
+      "search": {
+        "states": 663,
+        "coldGenerationMs": 10.11
+      }
+    },
+    {
+      "spec": "without-seven-7",
+      "seed": 7015,
+      "draw": 0,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "forbid(7)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 149,
+      "witness": "3*3+3*3*3*5+5",
+      "optimalOperands": 7,
+      "optimalSequences": 40,
+      "structures": 3,
+      "multiplications": [
+        4,
+        4
+      ],
+      "terms": [
+        3,
+        3
+      ],
+      "constraintImpacts": [
+        {
+          "label": "forbid(7)",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 24
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 24
+      },
+      "pool": 11,
+      "diagnostics": [
+        "solved-targets:150",
+        "length-window:11",
+        "pool:11"
+      ],
+      "search": {
+        "states": 6284,
+        "coldGenerationMs": 13.89
+      }
+    },
+    {
+      "spec": "without-seven-7",
+      "seed": 7015,
+      "draw": 1,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "forbid(7)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 108,
+      "witness": "3+3*5*5+5+5*5",
+      "optimalOperands": 7,
+      "optimalSequences": 126,
+      "structures": 6,
+      "multiplications": [
+        3,
+        5
+      ],
+      "terms": [
+        2,
+        4
+      ],
+      "constraintImpacts": [
+        {
+          "label": "forbid(7)",
+          "status": "lengthens",
+          "relaxedOperands": 4,
+          "relaxedOptimalSequences": 12
+        }
+      ],
+      "unconstrained": {
+        "operands": 4,
+        "optimalSequences": 12
+      },
+      "pool": 11,
+      "diagnostics": [
+        "solved-targets:150",
+        "length-window:11",
+        "pool:11"
+      ],
+      "search": {
+        "states": 6284,
+        "coldGenerationMs": 11.47
+      }
+    },
+    {
+      "spec": "without-seven-7",
+      "seed": 7015,
+      "draw": 2,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "forbid(7)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 92,
+      "witness": "3+3+3*3*3*3+5",
+      "optimalOperands": 7,
+      "optimalSequences": 234,
+      "structures": 5,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        4,
+        4
+      ],
+      "constraintImpacts": [
+        {
+          "label": "forbid(7)",
+          "status": "lengthens",
+          "relaxedOperands": 6,
+          "relaxedOptimalSequences": 159
+        }
+      ],
+      "unconstrained": {
+        "operands": 6,
+        "optimalSequences": 159
+      },
+      "pool": 11,
+      "diagnostics": [
+        "solved-targets:150",
+        "length-window:11",
+        "pool:11"
+      ],
+      "search": {
+        "states": 6284,
+        "coldGenerationMs": 10.93
+      }
+    },
+    {
+      "spec": "multi-constraint-6-8",
+      "seed": 7020,
+      "draw": 0,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "atLeast(7,2)",
+          "atLeast(-,1)",
+          "no-adjacent-equal-digits",
+          "atMost(*,2)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          1,
+          300
+        ]
+      },
+      "target": 185,
+      "witness": "3+5*7*5+3+7-3",
+      "optimalOperands": 7,
+      "optimalSequences": 22,
+      "structures": 4,
+      "multiplications": [
+        2,
+        2
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "atLeast(7,2)",
+          "status": "narrows",
+          "relaxedOperands": 7,
+          "relaxedOptimalSequences": 28
+        },
+        {
+          "label": "atLeast(-,1)",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 6
+        },
+        {
+          "label": "no-adjacent-equal-digits",
+          "status": "narrows",
+          "relaxedOperands": 7,
+          "relaxedOptimalSequences": 720
+        },
+        {
+          "label": "atMost(*,2)",
+          "status": "narrows",
+          "relaxedOperands": 7,
+          "relaxedOptimalSequences": 24
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 27
+      },
+      "pool": 29,
+      "diagnostics": [
+        "solved-targets:243",
+        "length-window:152",
+        "redundant-constraint:atMost(*,2):58",
+        "redundant-constraint:atLeast(-,1):65",
+        "redundant-constraint:atLeast(7,2):91",
+        "pool:29"
+      ],
+      "search": {
+        "states": 9683,
+        "coldGenerationMs": 23.07
+      }
+    },
+    {
+      "spec": "multi-constraint-6-8",
+      "seed": 7020,
+      "draw": 1,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "atLeast(7,2)",
+          "atLeast(-,1)",
+          "no-adjacent-equal-digits",
+          "atMost(*,2)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          1,
+          300
+        ]
+      },
+      "target": 41,
+      "witness": "3+5+7*5-7+5",
+      "optimalOperands": 6,
+      "optimalSequences": 101,
+      "structures": 4,
+      "multiplications": [
+        1,
+        1
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "atLeast(7,2)",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 2
+        },
+        {
+          "label": "atLeast(-,1)",
+          "status": "narrows",
+          "relaxedOperands": 6,
+          "relaxedOptimalSequences": 165
+        },
+        {
+          "label": "no-adjacent-equal-digits",
+          "status": "lengthens",
+          "relaxedOperands": 4,
+          "relaxedOptimalSequences": 2
+        },
+        {
+          "label": "atMost(*,2)",
+          "status": "narrows",
+          "relaxedOperands": 6,
+          "relaxedOptimalSequences": 124
+        }
+      ],
+      "unconstrained": {
+        "operands": 4,
+        "optimalSequences": 8
+      },
+      "pool": 29,
+      "diagnostics": [
+        "solved-targets:243",
+        "length-window:152",
+        "redundant-constraint:atMost(*,2):58",
+        "redundant-constraint:atLeast(-,1):65",
+        "redundant-constraint:atLeast(7,2):91",
+        "pool:29"
+      ],
+      "search": {
+        "states": 9683,
+        "coldGenerationMs": 20.68
+      }
+    },
+    {
+      "spec": "multi-constraint-6-8",
+      "seed": 7020,
+      "draw": 2,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "atLeast(7,2)",
+          "atLeast(-,1)",
+          "no-adjacent-equal-digits",
+          "atMost(*,2)"
+        ],
+        "maxOperands": 8,
+        "magnitude": 1000,
+        "targets": [
+          1,
+          300
+        ]
+      },
+      "target": 85,
+      "witness": "3*5*7-3-5-7-5",
+      "optimalOperands": 7,
+      "optimalSequences": 42,
+      "structures": 4,
+      "multiplications": [
+        2,
+        2
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "atLeast(7,2)",
+          "status": "narrows",
+          "relaxedOperands": 7,
+          "relaxedOptimalSequences": 60
+        },
+        {
+          "label": "atLeast(-,1)",
+          "status": "narrows",
+          "relaxedOperands": 7,
+          "relaxedOptimalSequences": 144
+        },
+        {
+          "label": "no-adjacent-equal-digits",
+          "status": "narrows",
+          "relaxedOperands": 7,
+          "relaxedOptimalSequences": 828
+        },
+        {
+          "label": "atMost(*,2)",
+          "status": "narrows",
+          "relaxedOperands": 7,
+          "relaxedOptimalSequences": 89
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 27
+      },
+      "pool": 29,
+      "diagnostics": [
+        "solved-targets:243",
+        "length-window:152",
+        "redundant-constraint:atMost(*,2):58",
+        "redundant-constraint:atLeast(-,1):65",
+        "redundant-constraint:atLeast(7,2):91",
+        "pool:29"
+      ],
+      "search": {
+        "states": 9683,
+        "coldGenerationMs": 19.48
+      }
+    },
+    {
+      "spec": "structural-6-8",
+      "seed": 7014,
+      "draw": 0,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "first-last-digit-equal",
+          "lastOperator(-)",
+          "no-adjacent-equal-operators"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 137,
+      "witness": "7*7+7*7-3+7*7-7",
+      "optimalOperands": 8,
+      "optimalSequences": 2,
+      "structures": 1,
+      "multiplications": [
+        3,
+        3
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "first-last-digit-equal",
+          "status": "narrows",
+          "relaxedOperands": 8,
+          "relaxedOptimalSequences": 18
+        },
+        {
+          "label": "lastOperator(-)",
+          "status": "narrows",
+          "relaxedOperands": 8,
+          "relaxedOptimalSequences": 46
+        },
+        {
+          "label": "no-adjacent-equal-operators",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 3
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 15
+      },
+      "pool": 69,
+      "diagnostics": [
+        "solved-targets:133",
+        "length-window:70",
+        "redundant-constraint:first-last-digit-equal:1",
+        "pool:69"
+      ],
+      "search": {
+        "states": 10243,
+        "coldGenerationMs": 23.87
+      }
+    },
+    {
+      "spec": "structural-6-8",
+      "seed": 7014,
+      "draw": 1,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "first-last-digit-equal",
+          "lastOperator(-)",
+          "no-adjacent-equal-operators"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 96,
+      "witness": "7*7+7*7+5-7",
+      "optimalOperands": 6,
+      "optimalSequences": 1,
+      "structures": 1,
+      "multiplications": [
+        2,
+        2
+      ],
+      "terms": [
+        4,
+        4
+      ],
+      "constraintImpacts": [
+        {
+          "label": "first-last-digit-equal",
+          "status": "narrows",
+          "relaxedOperands": 6,
+          "relaxedOptimalSequences": 4
+        },
+        {
+          "label": "lastOperator(-)",
+          "status": "narrows",
+          "relaxedOperands": 6,
+          "relaxedOptimalSequences": 3
+        },
+        {
+          "label": "no-adjacent-equal-operators",
+          "status": "narrows",
+          "relaxedOperands": 6,
+          "relaxedOptimalSequences": 16
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 18
+      },
+      "pool": 69,
+      "diagnostics": [
+        "solved-targets:133",
+        "length-window:70",
+        "redundant-constraint:first-last-digit-equal:1",
+        "pool:69"
+      ],
+      "search": {
+        "states": 10243,
+        "coldGenerationMs": 19.6
+      }
+    },
+    {
+      "spec": "structural-6-8",
+      "seed": 7014,
+      "draw": 2,
+      "rules": {
+        "digits": [
+          3,
+          5,
+          7
+        ],
+        "operators": [
+          "+",
+          "-",
+          "*"
+        ],
+        "constraints": [
+          "first-last-digit-equal",
+          "lastOperator(-)",
+          "no-adjacent-equal-operators"
+        ],
+        "maxOperands": 8,
+        "magnitude": 500,
+        "targets": [
+          1,
+          150
+        ]
+      },
+      "target": 93,
+      "witness": "3+7*7-5+7*7-3",
+      "optimalOperands": 7,
+      "optimalSequences": 12,
+      "structures": 4,
+      "multiplications": [
+        2,
+        2
+      ],
+      "terms": [
+        5,
+        5
+      ],
+      "constraintImpacts": [
+        {
+          "label": "first-last-digit-equal",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 1
+        },
+        {
+          "label": "lastOperator(-)",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 1
+        },
+        {
+          "label": "no-adjacent-equal-operators",
+          "status": "lengthens",
+          "relaxedOperands": 5,
+          "relaxedOptimalSequences": 4
+        }
+      ],
+      "unconstrained": {
+        "operands": 5,
+        "optimalSequences": 14
+      },
+      "pool": 69,
+      "diagnostics": [
+        "solved-targets:133",
+        "length-window:70",
+        "redundant-constraint:first-last-digit-equal:1",
+        "pool:69"
+      ],
+      "search": {
+        "states": 10243,
+        "coldGenerationMs": 24.58
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "spec": "contradictory",
+      "constraints": [
+        "atLeast(7,1)",
+        "forbid(7)"
+      ],
+      "cause": "contradictory",
+      "diagnostics": [
+        "count-bounds-conflict:7:1>0"
+      ]
+    },
+    {
+      "spec": "unsatisfiable-language",
+      "constraints": [
+        "operatorCycle(+)",
+        "atLeast(*,1)"
+      ],
+      "cause": "unsatisfiable-within-bound",
+      "diagnostics": [
+        "no-expression-of-at-most-8-operands-satisfies-the-constraints"
+      ]
+    }
+  ],
+  "interrupted": {
+    "spec": "multi-constraint-6-8",
+    "budget": 5000,
+    "status": "budget-exhausted",
+    "completedDepth": 6,
+    "outcomeOf79": {
+      "kind": "unknown",
+      "reason": "budget-exhausted",
+      "searchedOperands": 6
+    },
+    "outcomeOf1": {
+      "kind": "solved",
+      "operands": 5,
+      "witness": "3+7+3-5-7",
+      "optimalSequences": 34
+    },
+    "note": "Seules les cibles des couches complètes sont résolues ; les autres sont « unknown » avec la profondeur explorée, jamais « impossible »."
+  }
+}

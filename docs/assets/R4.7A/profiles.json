@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "disclaimer": "Mesures structurelles de l'espace des solutions. Aucune validation de la difficulté humaine sans playtest.",
+  "reference": {
+    "campaign": "r4.2, 3 politiques × 100 runs, graines 42–141, ≤ 12 rencontres de survie (identique à R4.6.1)",
+    "ms": 28789,
+    "phases": {
+      "act1": {
+        "puzzles": 1690,
+        "operands": {
+          "mean": 4.01,
+          "distribution": {
+            "2": 110,
+            "3": 463,
+            "4": 528,
+            "5": 472,
+            "6": 117
+          }
+        },
+        "optimalSequences": {
+          "median": 6,
+          "mean": 21.84
+        },
+        "structures": {
+          "median": 2,
+          "mean": 2.14
+        },
+        "singleStructureShare": 0.473,
+        "operatorShapes": {
+          "median": 3
+        },
+        "maxMultiplications": {
+          "mean": 1.65
+        },
+        "longestProduct": {
+          "mean": 2.51
+        },
+        "digitRepetition": {
+          "mean": 2.13
+        },
+        "additiveOptimumShare": 0.098,
+        "twoTermOptimumShare": 0.571,
+        "constraints": {
+          "mean": 0.42,
+          "impacts": {
+            "lengthens": 304,
+            "narrows": 412
+          }
+        },
+        "lengthGainOverUnconstrained": {
+          "mean": 0.24
+        },
+        "distinctTargets": 146
+      },
+      "act2": {
+        "puzzles": 1445,
+        "operands": {
+          "mean": 4.93,
+          "distribution": {
+            "3": 76,
+            "4": 361,
+            "5": 600,
+            "6": 408
+          }
+        },
+        "optimalSequences": {
+          "median": 26,
+          "mean": 59.81
+        },
+        "structures": {
+          "median": 3,
+          "mean": 3.39
+        },
+        "singleStructureShare": 0.261,
+        "operatorShapes": {
+          "median": 5
+        },
+        "maxMultiplications": {
+          "mean": 1.75
+        },
+        "longestProduct": {
+          "mean": 2.62
+        },
+        "digitRepetition": {
+          "mean": 2.43
+        },
+        "additiveOptimumShare": 0.033,
+        "twoTermOptimumShare": 0.248,
+        "constraints": {
+          "mean": 1.03,
+          "impacts": {
+            "narrows": 569,
+            "lengthens": 919
+          }
+        },
+        "lengthGainOverUnconstrained": {
+          "mean": 0.72
+        },
+        "distinctTargets": 143
+      },
+      "act3": {
+        "puzzles": 1383,
+        "operands": {
+          "mean": 5.56,
+          "distribution": {
+            "4": 68,
+            "5": 478,
+            "6": 837
+          }
+        },
+        "optimalSequences": {
+          "median": 64,
+          "mean": 108.79
+        },
+        "structures": {
+          "median": 4,
+          "mean": 4.5
+        },
+        "singleStructureShare": 0.15,
+        "operatorShapes": {
+          "median": 10
+        },
+        "maxMultiplications": {
+          "mean": 2.06
+        },
+        "longestProduct": {
+          "mean": 2.9
+        },
+        "digitRepetition": {
+          "mean": 2.51
+        },
+        "additiveOptimumShare": 0.002,
+        "twoTermOptimumShare": 0.14,
+        "constraints": {
+          "mean": 2.15,
+          "impacts": {
+            "narrows": 1165,
+            "lengthens": 1484,
+            "redundant": 329
+          }
+        },
+        "lengthGainOverUnconstrained": {
+          "mean": 1.25
+        },
+        "distinctTargets": 115
+      },
+      "survival1to3": {
+        "puzzles": 588,
+        "operands": {
+          "mean": 6,
+          "distribution": {
+            "6": 588
+          }
+        },
+        "optimalSequences": {
+          "median": 151,
+          "mean": 134.04
+        },
+        "structures": {
+          "median": 5,
+          "mean": 5.18
+        },
+        "singleStructureShare": 0,
+        "operatorShapes": {
+          "median": 20
+        },
+        "maxMultiplications": {
+          "mean": 2.87
+        },
+        "longestProduct": {
+          "mean": 3.28
+        },
+        "digitRepetition": {
+          "mean": 2.44
+        },
+        "additiveOptimumShare": 0,
+        "twoTermOptimumShare": 0.413,
+        "constraints": {
+          "mean": 0.24,
+          "impacts": {
+            "lengthens": 84,
+            "narrows": 58
+          }
+        },
+        "lengthGainOverUnconstrained": {
+          "mean": 0.15
+        },
+        "distinctTargets": 21
+      },
+      "survival4to12": {
+        "puzzles": 1357,
+        "operands": {
+          "mean": 6,
+          "distribution": {
+            "6": 1357
+          }
+        },
+        "optimalSequences": {
+          "median": 104,
+          "mean": 145.24
+        },
+        "structures": {
+          "median": 5,
+          "mean": 6.15
+        },
+        "singleStructureShare": 0.001,
+        "operatorShapes": {
+          "median": 16
+        },
+        "maxMultiplications": {
+          "mean": 2.68
+        },
+        "longestProduct": {
+          "mean": 3.25
+        },
+        "digitRepetition": {
+          "mean": 2.53
+        },
+        "additiveOptimumShare": 0,
+        "twoTermOptimumShare": 0.191,
+        "constraints": {
+          "mean": 1.21,
+          "impacts": {
+            "lengthens": 1293,
+            "narrows": 353
+          }
+        },
+        "lengthGainOverUnconstrained": {
+          "mean": 1.1
+        },
+        "distinctTargets": 48
+      }
+    }
+  },
+  "experimental": {
+    "historical-6": {
+      "puzzles": 30,
+      "operands": {
+        "mean": 5.03,
+        "distribution": {
+          "5": 29,
+          "6": 1
+        }
+      },
+      "optimalSequences": {
+        "median": 20,
+        "mean": 30.43
+      },
+      "structures": {
+        "median": 2,
+        "mean": 2.7
+      },
+      "singleStructureShare": 0.3,
+      "operatorShapes": {
+        "median": 4
+      },
+      "maxMultiplications": {
+        "mean": 2.3
+      },
+      "longestProduct": {
+        "mean": 3.07
+      },
+      "digitRepetition": {
+        "mean": 2.5
+      },
+      "additiveOptimumShare": 0,
+      "twoTermOptimumShare": 0.267,
+      "constraints": {
+        "mean": 0,
+        "impacts": {}
+      },
+      "lengthGainOverUnconstrained": {
+        "mean": 0
+      },
+      "distinctTargets": 27,
+      "coldGenerationMs": {
+        "median": 1.9374690000004193,
+        "max": 7.269078999997873
+      }
+    },
+    "long-7-wide-targets": {
+      "puzzles": 30,
+      "operands": {
+        "mean": 7,
+        "distribution": {
+          "7": 30
+        }
+      },
+      "optimalSequences": {
+        "median": 192,
+        "mean": 190.1
+      },
+      "structures": {
+        "median": 5,
+        "mean": 5.17
+      },
+      "singleStructureShare": 0.2,
+      "operatorShapes": {
+        "median": 17
+      },
+      "maxMultiplications": {
+        "mean": 3.97
+      },
+      "longestProduct": {
+        "mean": 4.17
+      },
+      "digitRepetition": {
+        "mean": 3.23
+      },
+      "additiveOptimumShare": 0,
+      "twoTermOptimumShare": 0.2,
+      "constraints": {
+        "mean": 0,
+        "impacts": {}
+      },
+      "lengthGainOverUnconstrained": {
+        "mean": 0
+      },
+      "distinctTargets": 28,
+      "coldGenerationMs": {
+        "median": 11.67893499999991,
+        "max": 18.679779999998573
+      }
+    },
+    "long-8-wide-targets": {
+      "puzzles": 30,
+      "operands": {
+        "mean": 8,
+        "distribution": {
+          "8": 30
+        }
+      },
+      "optimalSequences": {
+        "median": 783,
+        "mean": 819.3
+      },
+      "structures": {
+        "median": 7,
+        "mean": 7
+      },
+      "singleStructureShare": 0,
+      "operatorShapes": {
+        "median": 42
+      },
+      "maxMultiplications": {
+        "mean": 4.53
+      },
+      "longestProduct": {
+        "mean": 4.13
+      },
+      "digitRepetition": {
+        "mean": 3.07
+      },
+      "additiveOptimumShare": 0,
+      "twoTermOptimumShare": 0.133,
+      "constraints": {
+        "mean": 0,
+        "impacts": {}
+      },
+      "lengthGainOverUnconstrained": {
+        "mean": 0
+      },
+      "distinctTargets": 12,
+      "coldGenerationMs": {
+        "median": 9.038485000000946,
+        "max": 14.923232999997708
+      }
+    },
+    "alternating-operators-7-8": {
+      "puzzles": 30,
+      "operands": {
+        "mean": 7.47,
+        "distribution": {
+          "7": 16,
+          "8": 14
+        }
+      },
+      "optimalSequences": {
+        "median": 24,
+        "mean": 106
+      },
+      "structures": {
+        "median": 2,
+        "mean": 3.53
+      },
+      "singleStructureShare": 0.233,
+      "operatorShapes": {
+        "median": 5
+      },
+      "maxMultiplications": {
+        "mean": 3.03
+      },
+      "longestProduct": {
+        "mean": 2
+      },
+      "digitRepetition": {
+        "mean": 4.63
+      },
+      "additiveOptimumShare": 0,
+      "twoTermOptimumShare": 0,
+      "constraints": {
+        "mean": 1,
+        "impacts": {
+          "lengthens": 30
+        }
+      },
+      "lengthGainOverUnconstrained": {
+        "mean": 2.73
+      },
+      "distinctTargets": 22,
+      "coldGenerationMs": {
+        "median": 9.010095000001456,
+        "max": 11.35457000000315
+      }
+    },
+    "operator-cycle-8": {
+      "puzzles": 30,
+      "operands": {
+        "mean": 8,
+        "distribution": {
+          "8": 30
+        }
+      },
+      "optimalSequences": {
+        "median": 86,
+        "mean": 81.27
+      },
+      "structures": {
+        "median": 5,
+        "mean": 4.47
+      },
+      "singleStructureShare": 0.167,
+      "operatorShapes": {
+        "median": 1
+      },
+      "maxMultiplications": {
+        "mean": 3
+      },
+      "longestProduct": {
+        "mean": 2
+      },
+      "digitRepetition": {
+        "mean": 4
+      },
+      "additiveOptimumShare": 0,
+      "twoTermOptimumShare": 0,
+      "constraints": {
+        "mean": 1,
+        "impacts": {
+          "lengthens": 30
+        }
+      },
+      "lengthGainOverUnconstrained": {
+        "mean": 3.1
+      },
+      "distinctTargets": 21,
+      "coldGenerationMs": {
+        "median": 9.739035999999032,
+        "max": 12.749790999998368
+      }
+    },
+    "without-seven-7": {
+      "puzzles": 30,
+      "operands": {
+        "mean": 7,
+        "distribution": {
+          "7": 30
+        }
+      },
+      "optimalSequences": {
+        "median": 69,
+        "mean": 76.6
+      },
+      "structures": {
+        "median": 4,
+        "mean": 3.5
+      },
+      "singleStructureShare": 0.1,
+      "operatorShapes": {
+        "median": 16
+      },
+      "maxMultiplications": {
+        "mean": 3.57
+      },
+      "longestProduct": {
+        "mean": 3.9
+      },
+      "digitRepetition": {
+        "mean": 4
+      },
+      "additiveOptimumShare": 0,
+      "twoTermOptimumShare": 0.1,
+      "constraints": {
+        "mean": 1,
+        "impacts": {
+          "lengthens": 30
+        }
+      },
+      "lengthGainOverUnconstrained": {
+        "mean": 2.03
+      },
+      "distinctTargets": 11,
+      "coldGenerationMs": {
+        "median": 10.561528000002,
+        "max": 13.889766999996937
+      }
+    },
+    "multi-constraint-6-8": {
+      "puzzles": 30,
+      "operands": {
+        "mean": 6.97,
+        "distribution": {
+          "6": 5,
+          "7": 21,
+          "8": 4
+        }
+      },
+      "optimalSequences": {
+        "median": 106,
+        "mean": 178.6
+      },
+      "structures": {
+        "median": 4,
+        "mean": 5.17
+      },
+      "singleStructureShare": 0,
+      "operatorShapes": {
+        "median": 24
+      },
+      "maxMultiplications": {
+        "mean": 1.9
+      },
+      "longestProduct": {
+        "mean": 2.9
+      },
+      "digitRepetition": {
+        "mean": 2.87
+      },
+      "additiveOptimumShare": 0,
+      "twoTermOptimumShare": 0,
+      "constraints": {
+        "mean": 4,
+        "impacts": {
+          "narrows": 63,
+          "lengthens": 57
+        }
+      },
+      "lengthGainOverUnconstrained": {
+        "mean": 2.23
+      },
+      "distinctTargets": 21,
+      "coldGenerationMs": {
+        "median": 18.828701999998884,
+        "max": 29.803085999999894
+      }
+    },
+    "structural-6-8": {
+      "puzzles": 30,
+      "operands": {
+        "mean": 7.07,
+        "distribution": {
+          "6": 8,
+          "7": 12,
+          "8": 10
+        }
+      },
+      "optimalSequences": {
+        "median": 7,
+        "mean": 26.9
+      },
+      "structures": {
+        "median": 3,
+        "mean": 4.5
+      },
+      "singleStructureShare": 0.3,
+      "operatorShapes": {
+        "median": 2
+      },
+      "maxMultiplications": {
+        "mean": 2.5
+      },
+      "longestProduct": {
+        "mean": 2
+      },
+      "digitRepetition": {
+        "mean": 4.2
+      },
+      "additiveOptimumShare": 0,
+      "twoTermOptimumShare": 0,
+      "constraints": {
+        "mean": 3,
+        "impacts": {
+          "narrows": 42,
+          "lengthens": 48
+        }
+      },
+      "lengthGainOverUnconstrained": {
+        "mean": 2.43
+      },
+      "distinctTargets": 25,
+      "coldGenerationMs": {
+        "median": 23.14919600000576,
+        "max": 66.5493060000008
+      }
+    }
+  }
+}

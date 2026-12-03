@@ -1,6 +1,6 @@
 # MathPrime — Registre des décisions
 
-Mise à jour du 3 décembre 2026 pour R4.6.3. Ce registre complète les documents des anciens jalons sans les réécrire. Il distingue les décisions du projet, l’état implémenté et les propositions de production.
+Mise à jour du 3 décembre 2026 pour R4.7A (moteur mathématique, non branché en production). Ce registre complète les documents des anciens jalons sans les réécrire. Il distingue les décisions du projet, l’état implémenté et les propositions de production.
 
 ## Décisions en vigueur depuis R4.6
 
@@ -44,6 +44,18 @@ Mise à jour du 3 décembre 2026 pour R4.6.3. Ce registre complète les document
 | Validé et livré | Logo officiel généré par Codex, archivé dans `branding/official/` et décliné sans retouche en favicon, icônes Web, icône et icône adaptative Android, écran de démarrage et logo de l’accueil. L’identifiant de l’application ne change pas. |
 
 [Rapport R4.6.2](R4.6.2-sound-brand-integration.md) · [Page d’écoute](https://claude.ai/artifact/J2rUsRZxowQRvJDEozha5D)
+
+## Moteur mathématique R4.7A
+
+| Statut | Décision ou constat |
+|---|---|
+| Livré, non branché | Moteur partagé `packages/engine/src/math/` : contraintes typées (occurrences de chiffres et d’opérateurs, comparaisons, premier et dernier éléments, adjacence, alternance, cycle), automate exact, recherche incrémentale avec minimalité prouvée et comptage exact des optimums, profil de difficulté, génération expérimentale avec diagnostics. Chiffres 3, 5, 7, opérateurs +, −, ×, priorité standard, sans parenthèses. |
+| Protégé | Le Rogue de production reste sur `solveRules` et les contrats `rogue-v1-r3.2.2-1` / `rogue-v1-r4.2-1` (6 opérandes, magnitude 500, cibles ≤ 150, 350 000 états). Les 1 800 simulations R4.2 redonnent les six empreintes. |
+| Constat | Sans contrainte, aucune cible de 1 à 150 n’exige plus de 6 chiffres : élever la borne seule ne durcit rien. La survie exige un optimum égal à la borne, d’où des pools de 2 cibles. Les longueurs 7 et 8 viennent des contraintes ou de cibles plus grandes. |
+| Garanties | Un résultat interrompu (budget, annulation) ne prouve que l’absence de solution jusqu’à la profondeur explorée. La minimalité est relative au domaine annoncé, magnitude incluse. Aucune contrainte n’est retirée silencieusement. Oracle indépendant : 0 divergence jusqu’à 8 opérandes (alphabet complet) et 10 (alphabet restreint). |
+| Proposition pour R4.7B, à valider | Survie à 7–8 opérandes par contraintes restrictives combinées, fenêtre de longueurs au lieu de l’optimum à la borne, budget de 400 000 états, exécution par tranches et pré-calcul de la rencontre suivante. Nouveau `ruleset` obligatoire : les anciennes runs gardent leur contrat. Mesure sur téléphone ARM et playtest avant tout durcissement. |
+
+[Rapport R4.7A](R4.7A-mathematical-engine-expansion.md) · [Revue indépendante R4.7A-R](R4.7A-independent-review.md)
 
 ## Sources et priorité historiques de R4.3
 

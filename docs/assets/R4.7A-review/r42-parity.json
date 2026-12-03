@@ -1,0 +1,65 @@
+{
+  "parameters": {
+    "seed": 42,
+    "runsPerPolicy": 300,
+    "survivalPuzzles": 4,
+    "policies": {
+      "prudent": {
+        "errorRate": 0.08,
+        "timeFraction": 0.65,
+        "hintRate": 0.3,
+        "nonOptimalRate": 0.3
+      },
+      "equilibre": {
+        "errorRate": 0.14,
+        "timeFraction": 0.55,
+        "hintRate": 0.15,
+        "nonOptimalRate": 0.15
+      },
+      "temeraire": {
+        "errorRate": 0.23,
+        "timeFraction": 0.4,
+        "hintRate": 0.05,
+        "nonOptimalRate": 0.4
+      }
+    }
+  },
+  "matches": [
+    {
+      "profile": "legacy",
+      "policy": "prudent",
+      "digest": "4696646417c37c3d19bd2c290b19e85b8a1992dcbb453b6f53dca79d1e0c698e",
+      "blocked": 0
+    },
+    {
+      "profile": "legacy",
+      "policy": "equilibre",
+      "digest": "256a1be0df75c1fef83f2b5af5d38bc33b0335f65d7c686e88d401c4b5155b43",
+      "blocked": 0
+    },
+    {
+      "profile": "legacy",
+      "policy": "temeraire",
+      "digest": "eea2ded93469baefd4d718547565d6b61fc7ff2ad9a53c4c9d08f8f7a01fd715",
+      "blocked": 0
+    },
+    {
+      "profile": "r4.2",
+      "policy": "prudent",
+      "digest": "1279641339b6d2032d138cb18b71a88e18f4ff3646900aba52456425ea9bcf7e",
+      "blocked": 0
+    },
+    {
+      "profile": "r4.2",
+      "policy": "equilibre",
+      "digest": "1182322b3c21cd9ba32116f122f884fee7d7649a4646b368d2ba7a0d98f59e27",
+      "blocked": 0
+    },
+    {
+      "profile": "r4.2",
+      "policy": "temeraire",
+      "digest": "f33c2ec64172d5a178f69237c2a1d22223d7ce945851ea47c34aa4a0ad48b081",
+      "blocked": 0
+    }
+  ]
+}
