@@ -14,8 +14,8 @@
     "mobile": "npm run start -w @shortest/mobile",
     "test": "npm run test -w @shortest/engine && npm run test -w @shortest/web && npm run test -w @shortest/mobile",
     "typecheck": "npm run typecheck -w @shortest/engine && npm run typecheck -w @shortest/web",
-    "music": "node tools/gen-music.cjs",
-    "assets": "python3 tools/audio/build.py && node tools/gen-music.cjs",
+    "music": "python3 tools/audio/build.py music",
+    "assets": "python3 tools/audio/build.py sfx music",
     "sfx": "python3 tools/audio/build.py"
   }
 }

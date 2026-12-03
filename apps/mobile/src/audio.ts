@@ -1,6 +1,6 @@
 /** audio.ts (mobile) — expo-audio.
  *  Bruitages Crayon communs au Web et à Android (assets/sfx/<id>.wav, voir tools/audio/build.py)
- *  + 2 musiques de fond inchangées (générale / rogue). Un échec audio ne bloque jamais le jeu. */
+ *  + 2 musiques de fond validées (assets/music.mp3 « Cahier lo-fi », music-rogue.mp3 « Chiptune »). Un échec audio ne bloque jamais le jeu. */
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { AppState } from 'react-native';
 import { isFeedbackSfx } from '@shortest/engine/sound';
@@ -29,8 +29,8 @@ const FILES: Record<Sfx, number> = {
   defeat: require('../assets/sfx/defeat.wav'),
 };
 const MUSIC: Record<Track, number> = {
-  main: require('../assets/music.wav'),
-  rogue: require('../assets/music-rogue.wav'),
+  main: require('../assets/music.mp3'),
+  rogue: require('../assets/music-rogue.mp3'),
 };
 
 class NativeAudio {

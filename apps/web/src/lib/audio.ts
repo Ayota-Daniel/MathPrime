@@ -1,7 +1,8 @@
 /** audio.ts — gestionnaire de son web.
  *  Bruitages : fichiers Crayon communs au Web et à Android (public/sfx/<id>.wav, voir tools/audio/build.py),
  *  joués par Web Audio. Tant qu'un fichier n'est pas chargé (ou s'il manque), un bip de secours répond.
- *  Musique : inchangée (/music.wav, /music-rogue.wav). Un échec audio ne bloque jamais le jeu. */
+ *  Musique : boucles longues validées (public/music.mp3, music-rogue.mp3, voir tools/audio/build.py).
+ *  Un échec audio ne bloque jamais le jeu. */
 import { isFeedbackSfx, SFX_IDS, type Sfx } from '@shortest/engine/sound';
 
 export type { Sfx };
@@ -33,10 +34,18 @@ const FALLBACK: Record<Sfx, Beep[]> = {
   defeat: [[392, 0.2, 'triangle', 0.05], [311, 0.2, 'triangle', 0.05, 200], [262, 0.2, 'triangle', 0.05, 400], [196, 0.5, 'triangle', 0.05, 600]],
 };
 
-function sfxUrl(id: Sfx): string {
+function publicUrl(path: string): string {
   const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
-  return `${base.endsWith('/') ? base : `${base}/`}sfx/${id}.wav`;
+  return `${base.endsWith('/') ? base : `${base}/`}${path}`;
 }
+const sfxUrl = (id: Sfx) => publicUrl(`sfx/${id}.wav`);
+
+type Track = 'main' | 'rogue';
+export const MUSIC_FILES: Record<Track, string> = { main: 'music.mp3', rogue: 'music-rogue.mp3' };
+/** Durée exacte de chaque boucle (24 mesures à 84 bpm, 32 mesures à 132 bpm) : borne le raccord si un décodeur garde du remplissage MP3. */
+export const LOOP_SECONDS: Record<Track, number> = { main: (24 * 4 * 60) / 84, rogue: (32 * 4 * 60) / 132 };
+const MUSIC_VOLUME = 0.25;
+const MUSIC_FADE = 0.4;
 
 class AudioManager {
   private ctx: AudioContext | null = null;
@@ -44,7 +53,10 @@ class AudioManager {
   private buffers = new Map<Sfx, AudioBuffer>();
   private loading: Promise<void> | null = null;
   private voices: { id: Sfx; nodes: AudioScheduledSourceNode[] }[] = [];
-  private music: HTMLAudioElement | null = null;
+  private music: { track: Track; source: AudioBufferSourceNode; gain: GainNode } | null = null;
+  private musicOut: GainNode | null = null;
+  private musicBuffer: { track: Track; buffer: Promise<AudioBuffer | null> } | null = null;
+  private musicRequest = 0;
   private hidden = false;
   private effectsEnabled = true;
   musicEnabled = true;
@@ -52,6 +64,9 @@ class AudioManager {
   constructor() {
     if (typeof document === 'undefined') return;
     document.addEventListener('visibilitychange', () => this.visibility(document.visibilityState === 'hidden'));
+    // Politique d'autoplay : le premier geste, quel qu'il soit, laisse partir la musique déjà prête.
+    const unlock = () => { if (this.musicEnabled && !this.hidden && this.ctx?.state === 'suspended') void this.ctx.resume().catch(() => {}); };
+    for (const type of ['pointerdown', 'keydown'] as const) document.addEventListener(type, unlock, { capture: true, passive: true });
   }
 
   private ac(): AudioContext | null {
@@ -63,6 +78,9 @@ class AudioManager {
       this.out = this.ctx.createGain();
       this.out.gain.value = SFX_VOLUME;
       this.out.connect(this.ctx.destination);
+      this.musicOut = this.ctx.createGain();
+      this.musicOut.gain.value = MUSIC_VOLUME;
+      this.musicOut.connect(this.ctx.destination);
       this.load();
     } catch { this.ctx = null; }
     return this.ctx;
@@ -132,7 +150,7 @@ class AudioManager {
     if (this.hidden) return;
     try {
       // Un geste peut autoriser la musique même si les bruitages sont désactivés.
-      if (this.musicEnabled && this.music?.paused) void this.music.play().catch(() => {});
+      if (this.musicEnabled && this.ctx?.state === 'suspended') void this.ctx.resume().catch(() => {});
       if (!this.effectsEnabled) return;
       const ac = this.ac();
       if (!ac) return;
@@ -148,34 +166,82 @@ class AudioManager {
     } catch { /* le jeu continue sans son */ }
   }
 
-  /** Onglet masqué : coupe les bruitages en cours et met la musique en pause ; reprise au retour. */
+  /** Onglet masqué : coupe les bruitages en cours et suspend le contexte, donc la musique ; reprise au même endroit. */
   private visibility(hidden: boolean) {
     this.hidden = hidden;
     if (hidden) {
       this.stopEffects();
-      this.music?.pause();
       void this.ctx?.suspend().catch(() => {});
     } else {
       void this.ctx?.resume().catch(() => {});
-      if (this.musicEnabled && this.music) void this.music.play().catch(() => {});
     }
   }
 
-  /** 2 musiques : générale (/music.wav) et rogue (/music-rogue.wav). */
-  private currentTrack: 'main' | 'rogue' | null = null;
-  switchMusic(track: 'main' | 'rogue') {
+  /**
+   * 2 musiques : générale (« Cahier lo-fi ») et Rogue (« Chiptune »). Lues par Web Audio en boucle
+   * à l'échantillon près (un élément <audio> en boucle laisse un trou de 7 à 33 ms au raccord),
+   * avec un fondu court au changement de mode. Le contexte attend le premier geste pour sonner.
+   */
+  private currentTrack: Track | null = null;
+  switchMusic(track: Track) {
     if (!this.musicEnabled) { this.currentTrack = track; return; }
     if (this.currentTrack === track && this.music) return;
-    this.stopMusic();
     this.currentTrack = track;
-    const src = track === 'rogue' ? '/music-rogue.wav' : '/music.wav';
-    this.music = Object.assign(new Audio(src), { loop: true, volume: 0.25 });
-    if (!this.hidden) void this.music.play().catch(() => {}); // fichier absent ou autoplay refusé -> ignoré
+    const request = ++this.musicRequest;
+    void this.loadMusic(track).then((buffer) => {
+      if (request !== this.musicRequest || !buffer || !this.musicEnabled) return;
+      this.fadeOutMusic();
+      this.startLoop(track, buffer);
+    });
   }
   startMusic() { this.switchMusic(this.currentTrack ?? 'main'); }
   stopMusic() {
-    if (this.music) { this.music.pause(); this.music.removeAttribute('src'); this.music.load(); }
+    this.musicRequest++;
+    this.fadeOutMusic(0);
+  }
+
+  /** Décode une piste à la fois (≈ 24 Mo une fois décodée) ; l'autre est libérée. */
+  private loadMusic(track: Track): Promise<AudioBuffer | null> {
+    if (this.musicBuffer?.track === track) return this.musicBuffer.buffer;
+    const ac = this.ac();
+    if (!ac || typeof fetch === 'undefined') return Promise.resolve(null);
+    const buffer = fetch(publicUrl(MUSIC_FILES[track]))
+      .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(String(res.status)))))
+      .then((data) => ac.decodeAudioData(data))
+      .catch(() => null); // fichier absent ou illisible : le jeu continue sans musique
+    this.musicBuffer = { track, buffer };
+    return buffer;
+  }
+
+  private startLoop(track: Track, buffer: AudioBuffer) {
+    const ac = this.ctx;
+    if (!ac) return;
+    try {
+      const source = ac.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.loopStart = 0;
+      source.loopEnd = Math.min(buffer.duration, LOOP_SECONDS[track]);
+      const gain = ac.createGain();
+      gain.gain.setValueAtTime(0, ac.currentTime);
+      gain.gain.linearRampToValueAtTime(1, ac.currentTime + MUSIC_FADE);
+      source.connect(gain).connect(this.musicOut ?? ac.destination);
+      source.start();
+      this.music = { track, source, gain };
+    } catch { this.music = null; }
+  }
+
+  private fadeOutMusic(seconds = MUSIC_FADE) {
+    const playing = this.music;
     this.music = null;
+    if (!playing || !this.ctx) return;
+    try {
+      const now = this.ctx.currentTime;
+      playing.gain.gain.cancelScheduledValues(now);
+      playing.gain.gain.setValueAtTime(playing.gain.gain.value, now);
+      playing.gain.gain.linearRampToValueAtTime(0, now + seconds);
+      playing.source.stop(now + seconds + 0.02);
+    } catch { /* déjà arrêtée */ }
   }
 }
 

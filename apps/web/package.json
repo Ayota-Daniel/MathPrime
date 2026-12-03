@@ -7,7 +7,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
-    "test": "TSX_TSCONFIG_PATH=tsconfig.test.json node --import tsx --input-type=module -e \"await import('./test/rogue.test.tsx')\""
+    "test": "TSX_TSCONFIG_PATH=tsconfig.test.json node --import tsx --input-type=module -e \"await import('./test/rogue.test.tsx'); await import('./test/music.test.ts')\""
   },
   "dependencies": {
     "@shortest/engine": "*",
