@@ -1,0 +1,97 @@
+{
+ "sampledRows": 800,
+ "rowsWithValid9or10": 117,
+ "ofWhichStarsWouldSuffice": 98,
+ "examples": [
+  {
+   "phase": "2n1:0:x:0/41",
+   "optimum": 6,
+   "witness": "3+5+7*5-7+5",
+   "longer": "3+5+7*5-7+5*3-7-3",
+   "operands": 9,
+   "starsIfAccepted": 1,
+   "minimumStars": 1,
+   "accepted": false,
+   "uncappedValid": true
+  },
+  {
+   "phase": "2n1:0:x:0/47",
+   "optimum": 6,
+   "witness": "3+5+7+5*7-3",
+   "longer": "3+5+7+5*7-3*5+7+5",
+   "operands": 9,
+   "starsIfAccepted": 1,
+   "minimumStars": 1,
+   "accepted": false,
+   "uncappedValid": true
+  },
+  {
+   "phase": "3n0:0:x:0/71",
+   "optimum": 7,
+   "witness": "3+3*5+7*7+7-3",
+   "longer": "3+3*5+7*7+7-3+3-3",
+   "operands": 9,
+   "starsIfAccepted": 1,
+   "minimumStars": 1,
+   "accepted": false,
+   "uncappedValid": true
+  },
+  {
+   "phase": "3n0:0:x:0/78",
+   "optimum": 7,
+   "witness": "3*7+5*5+5*7-3",
+   "longer": "3*7+5*5+5*7-3+3-3",
+   "operands": 9,
+   "starsIfAccepted": 1,
+   "minimumStars": 1,
+   "accepted": false,
+   "uncappedValid": true
+  },
+  {
+   "phase": "3n0:0:x:0/83",
+   "optimum": 7,
+   "witness": "5*7+7-3+7*7-5",
+   "longer": "5*7+7-3+7*7-5+5-5",
+   "operands": 9,
+   "starsIfAccepted": 1,
+   "minimumStars": 1,
+   "accepted": false,
+   "uncappedValid": true
+  },
+  {
+   "phase": "3n0:0:x:0/93",
+   "optimum": 7,
+   "witness": "3+7*7-5+7*7-3",
+   "longer": "3+7*7-5+7*7-3+3-3",
+   "operands": 9,
+   "starsIfAccepted": 1,
+   "minimumStars": 1,
+   "accepted": false,
+   "uncappedValid": true
+  }
+ ],
+ "endToEnd": {
+  "phase": {
+   "act": 4,
+   "boss": false,
+   "index": 0,
+   "difficulty": 5,
+   "survival": 1
+  },
+  "target": 83,
+  "optimum": 7,
+  "answer": "5*7+7-3+7*7-5+5-5",
+  "livesBefore": 3,
+  "livesAfter": 2,
+  "lastEvent": {
+   "type": "failure",
+   "stage": 16,
+   "detail": {
+    "cause": "incorrect-terminal-answer",
+    "protected": false,
+    "lives": 2,
+    "remainingSeconds": 135
+   }
+  }
+ }
+}

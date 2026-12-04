@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "note": "Compilation sur poste local ; runtimeBytes = mod\u00e8le m\u00e9moire du runtime (fragments encod\u00e9s + un fragment d\u00e9cod\u00e9), plafond 1 600 000.",
+  "capacities": [
+    {
+      "capacity": 16,
+      "bytes": 258404,
+      "runtimeBytes": 748070,
+      "runtimeLoadable": true,
+      "buildMs": 3660.66067,
+      "maxRssKiB": 185872
+    },
+    {
+      "capacity": 32,
+      "bytes": 362966,
+      "runtimeBytes": 1076894,
+      "runtimeLoadable": true,
+      "buildMs": 5938.849858,
+      "maxRssKiB": 198928
+    },
+    {
+      "capacity": 64,
+      "bytes": 498105,
+      "runtimeBytes": 1560364,
+      "runtimeLoadable": true,
+      "buildMs": 8632.456404999999,
+      "maxRssKiB": 195256
+    },
+    {
+      "capacity": 150,
+      "bytes": 569140,
+      "runtimeBytes": 1795422,
+      "runtimeLoadable": false,
+      "buildMs": 9654.876983,
+      "maxRssKiB": 200588
+    }
+  ],
+  "determinism": {
+    "method": "Une pause unique de 1,5 s inject\u00e9e dans l\u2019horloge (test/fixtures/stall-clock.mjs) \u00e0 la n-i\u00e8me lecture, compilateur d\u2019origine 4ff9d9e.",
+    "trials": [
+      {
+        "stallAt": 700,
+        "result": "catalogue diff\u00e9rent, sortie 0",
+        "changed": [
+          "1b1:0:1:0 fen\u00eatre compatible \u2192 secours compatible (fen\u00eatre compatible:cancelled)"
+        ]
+      },
+      {
+        "stallAt": 1501,
+        "result": "identique (pause hors recherche)"
+      },
+      {
+        "stallAt": 2603,
+        "result": "catalogue diff\u00e9rent, sortie 0",
+        "changed": [
+          "3n0:1:1:0 structure \u2192 alternance (structure:impact-non-prouv\u00e9)"
+        ]
+      },
+      {
+        "stallAt": 3333,
+        "result": "catalogue diff\u00e9rent, sortie 0",
+        "changed": [
+          "3n2:2:1:0 alternance \u2192 fen\u00eatre compatible (alternance:budget-D2-non-prouv\u00e9)"
+        ]
+      }
+    ],
+    "afterFix": "Erreur catalogue-search-deadline, code de sortie non nul, fichier inchang\u00e9."
+  }
+}

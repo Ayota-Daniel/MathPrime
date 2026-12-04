@@ -4,12 +4,12 @@ import type { RecentEncounter } from '../difficulty';
 import type { Pool, RogueGenerator } from '../generator';
 import type { Config, Effect, Phase, Puzzle, Solution } from '../model';
 import { catalogueKeys, cataloguePayload } from './catalogue-data';
+import { decodedShardBytes, encodedCatalogueBytes, MAX_ESTIMATED_BYTES } from './memory';
 import type { Catalogue, CatalogueRow } from './catalogue-types';
 import { buildObligations, catalogueRules, encounterKey, mandatoryBossRules, phaseKey, R47_ENGINE, R47_SEARCH } from './spec';
 
 const MAX_SHARDS = 2;
-const MAX_ESTIMATED_BYTES = 1_600_000;
-const encodedBytes = Object.values(cataloguePayload).reduce((sum, shard) => sum + shard.length * 2, 0) + catalogueKeys.length * 96;
+const encodedBytes = encodedCatalogueBytes(cataloguePayload, catalogueKeys.length);
 const keys = new Set(catalogueKeys);
 // The decoded catalogue is immutable. Replay and foreground sessions share
 // the same cache and memory budget, including during archive replacement.
@@ -50,8 +50,7 @@ export class CatalogueGenerator implements RogueGenerator {
     }
     const raw = cataloguePayload[key];
     if (!raw) return null;
-    // Includes string storage plus a conservative multiplier for decoded objects and arrays.
-    const bytes = raw.length * 14;
+    const bytes = decodedShardBytes(raw);
     if (encodedBytes + bytes > MAX_ESTIMATED_BYTES) return null;
     while (shards.size >= MAX_SHARDS || retainedBytes + bytes > MAX_ESTIMATED_BYTES) {
       const oldest = shards.keys().next().value!;
