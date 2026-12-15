@@ -1,8 +1,10 @@
 import { humanPlaytestReport } from "./human-playtest";
 import type { HumanFeedback } from "./human-playtest";
-import { LEGACY_ROGUE_RULESET, R47_RULESET, ROGUE_RULESET } from "./contracts";
+import { isCatalogueRuleset, LEGACY_ROGUE_RULESET, ROGUE_RULESET } from "./contracts";
 import type { EncounterConstraint } from "./r47/spec";
-import { constraintStatus } from "./r47/answer";
+import { R47C_ENGINE } from "./r47/spec-c";
+import { constraintStatus, MAX_ROGUE_EXPRESSION_LENGTH, preservesProofLimit } from "./r47/answer";
+import { fragmentHint } from "./hints";
 import { archiveRun, appendArchives, isConcluded } from "./run-history";
 import type { RunArchive } from "./run-history";
 import {
@@ -74,6 +76,7 @@ export interface RogueView {
   revision: number;
   hydrated: boolean;
   hasSaved: boolean;
+  replacement: "resumable" | "unreadable" | null;
   savedSummary: { score: number; seed: number; ended: boolean } | null;
   storageError: string;
   storageNotice: string;
@@ -94,6 +97,7 @@ export interface RogueView {
   result: RogueResultView | null;
   afterResult: Run["status"] | null;
   hintMessages: string[];
+  canRevealHint: boolean;
   message: string;
   officialVictory: boolean;
   defeatedBosses: number[];
@@ -108,6 +112,7 @@ const EMPTY_VIEW: RogueView = {
   revision: 0,
   hydrated: true,
   hasSaved: false,
+  replacement: null,
   savedSummary: null,
   storageError: "",
   storageNotice: "",
@@ -128,6 +133,7 @@ const EMPTY_VIEW: RogueView = {
   result: null,
   afterResult: null,
   hintMessages: [],
+  canRevealHint: false,
   message: "",
   officialVictory: false,
   defeatedBosses: [],
@@ -154,6 +160,7 @@ export class RogueController {
   private pendingWrite = false;
   private committedView: RogueView | null = null;
   private storageNotice = "";
+  private invalidActiveSave = false;
   private hydrated = false;
   private suspended = false;
   private connected = true;
@@ -181,7 +188,7 @@ export class RogueController {
         (() => `rogue-${Date.now()}-${Math.random().toString(36).slice(2)}`),
     };
     this.hydrated = !adapter;
-    this.view = { ...EMPTY_VIEW, hydrated: this.hydrated, ...(newRuleset === R47_RULESET && { playtestR47: true }) };
+    this.view = { ...EMPTY_VIEW, hydrated: this.hydrated, ...(isCatalogueRuleset(newRuleset) && { playtestR47: true }) };
   }
   attach(): void {
     this.connected = true;
@@ -193,6 +200,7 @@ export class RogueController {
         if (!this.repository) return;
         try {
           const raw = await this.repository.load();
+          this.invalidActiveSave = false;
           if (raw !== null) {
             const result = validateRogueSave(raw);
             if (result.status === "valid") {
@@ -210,11 +218,13 @@ export class RogueController {
                 if (result.migrated)
                   this.storageNotice = "Ancienne sauvegarde migrée.";
               }
-            } else
+            } else {
+              this.invalidActiveSave = true;
               this.storageNotice =
                 result.status === "incompatible"
                   ? "Sauvegarde Rogue incompatible avec les contrats de règles pris en charge. Elle est conservée ; une nouvelle run peut la remplacer avec confirmation."
-                  : "Sauvegarde Rogue invalide : aucune progression restaurée.";
+                  : "Sauvegarde Rogue invalide. Elle est conservée jusqu’à confirmation explicite de son remplacement.";
+            }
           }
         } catch {
           this.storageError =
@@ -324,10 +334,25 @@ export class RogueController {
       ? !["home", "ended"].includes(this.committedView.screen)
       : Boolean(this.session && this.session.screen !== "ended");
 
+  private replacement(): RogueView["replacement"] {
+    if (this.invalidActiveSave) return "unreadable";
+    if (this.repository)
+      return this.saved && !isConcluded(this.saved) && !this.repository.activeArchived() ? "resumable" : null;
+    const game = this.session;
+    return game && game.screen !== "ended" && game.run.lives > 0 ? "resumable" : null;
+  }
+
+  private needsConfirmation(action: RogueAction): boolean {
+    if (action.type !== "new" || action.replace || !this.replacement()) return false;
+    this.message = "Confirmez le remplacement de la session existante.";
+    this.publish(true);
+    return true;
+  }
+
   dispatch(action: RogueAction, expectedRevision: number): Promise<void> {
     if (!this.connected) return Promise.resolve();
     if (!this.repository) {
-      if (expectedRevision === this.revision) {
+      if (expectedRevision === this.revision && !this.needsConfirmation(action)) {
         this.execute(action);
         this.publish(true);
       }
@@ -336,6 +361,7 @@ export class RogueController {
     return this.enqueue(async () => {
       if (expectedRevision !== this.revision || !this.hydrated) return;
       if (this.storageError && action.type !== "retry") return;
+      if (this.needsConfirmation(action)) return;
       if (action.type === "delete-archive" && this.view.screen === "home") {
         this.pendingDeletion = action.id;
         await this.deleteArchive();
@@ -387,13 +413,6 @@ export class RogueController {
     this.message = "";
     this.inputDiagnostics = [];
     if (action.type === "new") {
-      if (
-        (this.isActive() || this.saved || this.storageNotice) &&
-        !action.replace
-      ) {
-        this.message = "Confirmez le remplacement de la session existante.";
-        return;
-      }
       const seed = this.randomSeed ? this.randomSeed() : action.seed;
       if (
         seed === undefined || !Number.isInteger(seed) ||
@@ -424,6 +443,7 @@ export class RogueController {
         this.newRuleset,
       );
       this.storageNotice = "";
+      this.invalidActiveSave = false;
       this.suspended = false;
     } else if (action.type === "continue") {
       if (this.saved && !this.isActive()) {
@@ -472,9 +492,9 @@ export class RogueController {
       action.type === "delete-archive"
     )
       return;
-    if (action.type === "submit" && action.expression.length > 150) {
+    if (action.type === "submit" && action.expression.length > MAX_ROGUE_EXPRESSION_LENGTH) {
       this.durable!.command("temps");
-      this.message = "Expression trop longue : 150 caractères maximum.";
+      this.message = `Expression trop longue : ${MAX_ROGUE_EXPRESSION_LENGTH} caractères maximum.`;
       return;
     }
     const commands = {
@@ -558,11 +578,12 @@ export class RogueController {
   private project(): RogueView {
     const session = this.session;
     const persistence = {
-      ...(this.newRuleset === R47_RULESET && { playtestR47: true }),
+      ...(isCatalogueRuleset(this.newRuleset) && { playtestR47: true }),
       history: JSON.parse(JSON.stringify(this.history)) as RunArchive[],
       diagnostics: this.inputDiagnostics,
       hydrated: this.hydrated,
       hasSaved: Boolean(this.saved),
+      replacement: this.replacement(),
       savedSummary: this.saved
         ? {
             score: this.saved.checkpoint.score,
@@ -656,6 +677,8 @@ export class RogueController {
             }
           : null,
       hintMessages: [...(attempt?.hints ?? [])],
+      canRevealHint: session.screen === "playing" && run.hints > 0 &&
+        (run.current?.r47?.engine === R47C_ENGINE ? fragmentHint(run.current, run.hintsUsed) !== null : run.hintsUsed < 3),
       message: this.message,
       officialVictory: run.officialVictory,
       defeatedBosses: [...run.defeatedBosses],
@@ -680,7 +703,8 @@ export class RogueController {
       seconds: puzzle.seconds,
       minimumStars: puzzle.minimumStars,
       introduction: this.introduction(),
-      ...(puzzle.r47 && { constraints: puzzle.r47.constraints, maximumOperands: puzzle.r47.maxOperands }),
+      ...(puzzle.r47 && { constraints: puzzle.r47.constraints }),
+      ...(puzzle.r47 && preservesProofLimit(puzzle) && { maximumOperands: puzzle.r47.maxOperands }),
     };
     return session.screen === "playing"
       ? { ...visible, state: "playing", target: puzzle.target }
@@ -719,4 +743,4 @@ export class RogueController {
   };
 }
 
-export { constraintStatus };
+export { constraintStatus, MAX_ROGUE_EXPRESSION_LENGTH };

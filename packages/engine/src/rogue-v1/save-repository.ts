@@ -19,8 +19,8 @@ export function developmentStorage(adapter: RogueStorage): RogueStorage {
   return prefixedStorage(adapter, "dev");
 }
 
-export function r47PlaytestStorage(adapter: RogueStorage): RogueStorage {
-  return prefixedStorage(adapter, "playtest-r47");
+export function r47PlaytestStorage(adapter: RogueStorage, revisionC = false): RogueStorage {
+  return prefixedStorage(adapter, revisionC ? "playtest-r47c" : "playtest-r47");
 }
 
 function prefixedStorage(adapter: RogueStorage, prefix: string): RogueStorage {

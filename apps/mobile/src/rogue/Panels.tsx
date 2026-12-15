@@ -299,7 +299,9 @@ export function NativeResult({ view, disabled, send }: PanelProps) {
       </Text>
       <Text style={s.caption}>
         Minimum sous vos contraintes : {result.minimumOperands} chiffres dans
-        les bornes du solveur. Aucune solution révélée.
+        les bornes du solveur.
+        {!view.hintMessages.some((hint) => hint.startsWith("Solution optimale :")) &&
+          " Aucune solution révélée."}
       </Text>
       {result.bossReward !== null && (
         <Text style={s.note}>

@@ -19,7 +19,7 @@ import { Button, Tile } from "./ui";
 import { s } from "./styles";
 import { editExpression } from "@shortest/engine/rogue-v1";
 import type { ExpressionAction, Rules } from "@shortest/engine/rogue-v1";
-import { constraintStatus } from "@shortest/engine/rogue-v1/controller";
+import { constraintStatus, MAX_ROGUE_EXPRESSION_LENGTH } from "@shortest/engine/rogue-v1/controller";
 
 export function NativeExpressionInput({
   rules,
@@ -98,7 +98,7 @@ export function NativeExpressionInput({
         placeholderTextColor={RC.muted}
         autoCorrect={false}
         autoCapitalize="none"
-        maxLength={150}
+        maxLength={MAX_ROGUE_EXPRESSION_LENGTH}
         editable
         returnKeyType="done"
         blurOnSubmit={false}
@@ -106,6 +106,11 @@ export function NativeExpressionInput({
           if (text && !busy) onSubmit(text);
         }}
       />
+      {encounter && text.length >= MAX_ROGUE_EXPRESSION_LENGTH - 1 && (
+        <Text accessibilityLiveRegion="polite" style={styles.muted}>
+          Limite de saisie atteinte. Vous pouvez encore corriger ou valider votre expression.
+        </Text>
+      )}
       <View style={styles.between}>
         <Text style={[styles.muted, { flex: 1 }]}>
           vaut <Text style={styles.value}>{value}</Text>
@@ -179,7 +184,9 @@ export function NativeExpressionInput({
           {constraintStatus(normalized, encounter.constraints).map(({ label, satisfied }) => (
             <Text key={label} style={s.chipRule}>{satisfied === null ? "·" : satisfied ? "✓" : "○"} {label}</Text>
           ))}
-          <Text style={s.chipRule}>Maximum {encounter.maximumOperands} chiffres</Text>
+          {encounter.maximumOperands && (
+            <Text style={s.chipRule}>Maximum {encounter.maximumOperands} chiffres</Text>
+          )}
         </View>
       )}
       <View
@@ -264,9 +271,9 @@ export function RogueInput({
           compact
           variant="hint"
           label={`Indice (${view.hints})`}
-          accessibilityLabel={`Indice partiel · ${view.hints} restant(s)`}
+          accessibilityLabel={`Indice · ${view.hints} restant(s)`}
           accessibilityHint="Moins 15 % au score de ce puzzle ; le temps continue."
-          disabled={busy || view.hints === 0 || view.hintMessages.length >= 3}
+          disabled={busy || !view.canRevealHint}
           sound={null}
           onPress={onHint}
         />

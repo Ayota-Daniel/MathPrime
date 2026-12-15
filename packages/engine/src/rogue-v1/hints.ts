@@ -2,6 +2,18 @@ import type { Puzzle } from './model';
 
 const readable = (text: string) => text.replace(/\*/g, '×').replace(/-/g, '−');
 
+/** Each paid hint adds tokens to one certified witness. */
+export function fragmentHint(puzzle: Puzzle, index: number): string | null {
+  const { expression, operands } = puzzle;
+  const first = Math.max(2, 2 * Math.ceil(operands / 3) - 1);
+  const second = Math.min(expression.length - 2, Math.max(first + 2, Math.floor(expression.length * 2 / 3)));
+  const lengths = operands === 1 ? [1] : operands === 2 ? [1, expression.length] : [first, second, expression.length];
+  const end = lengths[index];
+  if (!end) return null;
+  const prefix = readable(expression.slice(0, end));
+  return end === expression.length ? `Solution optimale : ${prefix}` : `Début de la solution : ${prefix}…`;
+}
+
 /** The universal fact comes from the exact optimum graph. Fragments use one certified witness. */
 export function catalogueHint(puzzle: Puzzle, index: number): string | null {
   const proof = puzzle.r47;

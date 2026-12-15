@@ -6,9 +6,11 @@ import { writeFileSync } from 'node:fs';
 import type { Constraint } from '../../src/math/constraints';
 import { DEFAULT_CONFIG } from '../../src/rogue-v1/model';
 import type { Puzzle } from '../../src/rogue-v1/model';
-import { catalogueHint } from '../../src/rogue-v1/hints';
+import { catalogueHint, fragmentHint } from '../../src/rogue-v1/hints';
 import { catalogueKeys, cataloguePayload } from '../../src/rogue-v1/r47/catalogue-data';
-import type { Catalogue } from '../../src/rogue-v1/r47/catalogue-types';
+import { catalogueIndex, catalogueKeys as keysC, cataloguePayload as payloadC } from '../../src/rogue-v1/r47/catalogue-data-c';
+import type { Catalogue, CataloguePool } from '../../src/rogue-v1/r47/catalogue-types';
+import { cataloguePhasesC, encounterKeyC, familiesC, R47C_MAX_CANDIDATES } from '../../src/rogue-v1/r47/spec-c';
 import {
   buildObligations, candidateBuild, cataloguePhases, catalogueRules, encounterKey, families, mandatoryBossRules,
 } from '../../src/rogue-v1/r47/spec';
@@ -17,6 +19,7 @@ import { DIGITS, OPS, decode, enumerateUniverse, holds, optimum, text } from '..
 import type { Universe } from '../../test/r47-oracle';
 
 const args = process.argv.slice(2);
+const revisionC = args.includes('--r4.7c');
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : null;
 const started = performance.now();
 const u = enumerateUniverse();
@@ -55,17 +58,19 @@ function minimumMultiplicationsAtLength(constraints: Constraint[], length: numbe
 }
 
 const expected = new Map<string, { phase: ReturnType<typeof cataloguePhases>[number]; rules: ReturnType<typeof catalogueRules> }>();
-for (const phase of cataloguePhases()) for (const d1 of [0, 1, 2]) for (const d2 of [0, 1, 2]) for (const t3 of [false, true]) {
+for (const phase of revisionC ? cataloguePhasesC() : cataloguePhases()) for (const d1 of [0, 1, 2]) for (const d2 of [0, 1, 2]) for (const t3 of [false, true]) {
   const rules = catalogueRules(DEFAULT_CONFIG, candidateBuild(d1, d2, t3), phase);
-  expected.set(encounterKey(phase, rules), { phase, rules });
+  expected.set((revisionC ? encounterKeyC : encounterKey)(phase, rules), { phase, rules });
 }
-const catalogue: Catalogue = Object.assign({}, ...Object.values(cataloguePayload).map((s) => JSON.parse(s) as Catalogue));
+const catalogue: Catalogue = revisionC
+  ? Object.fromEntries(keysC.map((key) => [key, JSON.parse(payloadC[catalogueIndex[key]]) as CataloguePool]))
+  : Object.assign({}, ...Object.values(cataloguePayload).map((s) => JSON.parse(s) as Catalogue));
 const failures: string[] = [];
 const fail = (message: string) => { if (failures.length < 200) failures.push(message); };
-if (expected.size !== 450) fail(`expected-combinations:${expected.size}`);
+if (expected.size !== (revisionC ? 558 : 450)) fail(`expected-combinations:${expected.size}`);
 for (const key of expected.keys()) if (!catalogue[key]) fail(`missing:${key}`);
 for (const key of Object.keys(catalogue)) if (!expected.has(key)) fail(`unexpected:${key}`);
-if (JSON.stringify([...expected.keys()].sort()) !== JSON.stringify([...catalogueKeys].sort())) fail('catalogueKeys-mismatch');
+if (JSON.stringify([...expected.keys()].sort()) !== JSON.stringify([...(revisionC ? keysC : catalogueKeys)].sort())) fail('catalogueKeys-mismatch');
 
 const stats = { pools: 0, rows: 0, minRows: Infinity, rowsHistogram: {} as Record<number, number>, families: {} as Record<string, number>,
   rawVsEmbedded: [] as [number, number, number][], hint1: {} as Record<string, number>, hint1Redundant: 0, hint1RedundantExamples: [] as string[],
@@ -80,7 +85,9 @@ for (const [key, { phase, rules }] of expected) {
   stats.minRows = Math.min(stats.minRows, pool.rows.length);
   stats.families[pool.family] = (stats.families[pool.family] ?? 0) + 1;
   stats.rawVsEmbedded.push([pool.raw, pool.admissible, pool.rows.length]);
-  const family = families(phase).find((f) => f.name === pool.family);
+  const capacity = revisionC ? R47C_MAX_CANDIDATES : 16;
+  if (pool.rows.length !== Math.min(pool.admissible, capacity)) fail(`${key}:wrong-capacity`);
+  const family = (revisionC ? familiesC : families)(phase).find((f) => f.name === pool.family);
   if (!family) { fail(`${key}:unknown-family:${pool.family}`); continue; }
   if (JSON.stringify(family.experimental) !== JSON.stringify(pool.experimental)) fail(`${key}:experimental-mismatch`);
   const mandatory = [...buildObligations(rules).map((c) => c.rule), ...mandatoryBossRules(phase)];
@@ -115,6 +122,16 @@ for (const [key, { phase, rules }] of expected) {
     const proofConstraints: EncounterConstraint[] = constraints.map((rule) => ({ source: 'encounter', rule }));
     const puzzle = { expression: witness, operands: e.d.length, multiplications: mul(e), target,
       r47: { constraints: proofConstraints, multiplications: [mulMin, mulMax], optimalSequences: count } } as unknown as Puzzle;
+    if (revisionC) {
+      const fragments = [0, 1, 2].map((index) =>
+        (fragmentHint(puzzle, index) ?? '').split(' : ')[1]?.replace('…', '').replace(/×/g, '*').replace(/−/g, '-') ?? '');
+      const [first, second, full] = fragments;
+      if (!first || !second.startsWith(first) || first.length >= second.length ||
+        !full.startsWith(second) || second.length >= full.length || full !== witness) {
+        fail(`${key}/${target}:fragments:${fragments}`);
+      }
+      continue;
+    }
     const h1 = catalogueHint(puzzle, 0) ?? 'none';
     const kind = h1.startsWith('Tout optimum nécessite') ? 'universal-min' : h1.startsWith('Tout optimum utilise au plus') ? 'universal-max'
       : h1.startsWith('Aucun optimum') ? 'universal-none' : h1.includes('soustraction') ? 'witness-subtractions' : h1.includes('terme') ? 'witness-terms' : h1;

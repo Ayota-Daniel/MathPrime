@@ -1,11 +1,13 @@
-// Build with EXPO_PUBLIC_ROGUE_PLAYTEST=r4.7 and the standard Android entry point.
+// Build with EXPO_PUBLIC_ROGUE_PLAYTEST=r4.7c (or r4.7 for the previous playtest).
 allprojects {
     plugins.withId('com.android.application') {
         androidComponents.finalizeDsl { dsl ->
-            if (System.getenv('EXPO_PUBLIC_ROGUE_PLAYTEST') != 'r4.7') {
-                throw new GradleException('Set EXPO_PUBLIC_ROGUE_PLAYTEST=r4.7 for the isolated build')
+            def applicationIds = ['r4.7': 'com.shortest.r47bplaytest', 'r4.7c': 'com.shortest.r47cplaytest']
+            def isolatedId = applicationIds[System.getenv('EXPO_PUBLIC_ROGUE_PLAYTEST')]
+            if (!isolatedId) {
+                throw new GradleException('Set EXPO_PUBLIC_ROGUE_PLAYTEST=r4.7c or r4.7 for the isolated build')
             }
-            dsl.defaultConfig.applicationId = 'com.shortest.r47bplaytest'
+            dsl.defaultConfig.applicationId = isolatedId
         }
     }
 }

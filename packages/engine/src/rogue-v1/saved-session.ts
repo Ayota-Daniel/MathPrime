@@ -1,10 +1,12 @@
 import { phaseAt } from "./model";
 import type { Clock } from "./playtest/session";
 import { PlaytestSession } from "./playtest/session";
+import { MAX_ROGUE_EXPRESSION_LENGTH } from "./r47/answer";
+import { R47C_ENGINE } from "./r47/spec-c";
 
 export const ROGUE_SAVE_KEY = "shortest:rogue:session";
 export const ROGUE_SAVE_VERSION = 2;
-export { ROGUE_RULESET, LEGACY_ROGUE_RULESET, R47_RULESET } from "./contracts";
+export { ROGUE_RULESET, LEGACY_ROGUE_RULESET, R47_RULESET, R47C_RULESET, playtestRuleset } from "./contracts";
 import { ROGUE_RULESET, rulesContract, supportedRuleset } from "./contracts";
 export interface JournalEntry {
   at: number;
@@ -94,7 +96,11 @@ export class DurableSession {
           .replace(/×/g, "*")
           .replace(/−/g, "-")
       : command;
-    const recordable =
+    const oversized =
+      this.game.run.config.r47?.engine === R47C_ENGINE &&
+      canonical.startsWith("soumettre ") &&
+      canonical.length > "soumettre ".length + MAX_ROGUE_EXPRESSION_LENGTH;
+    const recordable = !oversized &&
       /^(demarrer|suivant|indice|temps|terminer|survie|quitter|choisir [0-3]|soumettre [1-9](?:[+*\-][1-9])*)$/.test(
         canonical,
       );

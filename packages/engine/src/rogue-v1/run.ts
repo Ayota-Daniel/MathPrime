@@ -2,8 +2,9 @@ import { BALANCE, expire, puzzleScore, starsFor } from './cards';
 import { Generator } from './generator';
 import type { RogueGenerator } from './generator';
 import { RECENT_ENCOUNTERS } from './difficulty';
-import { catalogueHint, progressiveHint } from './hints';
-import { inspectPuzzleExpression, puzzleValue } from './r47/answer';
+import { catalogueHint, fragmentHint, progressiveHint } from './hints';
+import { exceedsTechnicalLimit, inspectPuzzleExpression, puzzleValue } from './r47/answer';
+import { R47C_ENGINE } from './r47/spec-c';
 import { DEFAULT_CONFIG, phaseAt, random, totalStages } from './model';
 import type { Config, Run, Puzzle } from './model';
 import { applyOffer, draft } from './rewards';
@@ -123,7 +124,9 @@ export function transition(previous: Run, action: Action, generator: RogueGenera
   }
   if (action.type === 'hint' && run.status === 'playing') {
     if (run.hints <= 0) throw new Error('no-hints');
-    const information = run.config.r47?.progressiveHints ? catalogueHint(run.current!, run.hintsUsed) : progressiveHint(run.current!, run.hintsUsed);
+    const puzzle = run.current!;
+    const information = run.config.r47?.engine === R47C_ENGINE ? fragmentHint(puzzle, run.hintsUsed)
+      : run.config.r47?.progressiveHints ? catalogueHint(puzzle, run.hintsUsed) : progressiveHint(puzzle, run.hintsUsed);
     if (!information) return run;
     run.hints--; run.hintsUsed++;
     event(run, 'hint', { information, hints: run.hints });
@@ -131,6 +134,7 @@ export function transition(previous: Run, action: Action, generator: RogueGenera
   }
   if (action.type === 'submit' && run.status === 'playing') {
     const puzzle = run.current!;
+    if (exceedsTechnicalLimit(action.expression, puzzle)) return run;
     event(run, 'submission', { expression: action.expression });
     const solution = inspectPuzzleExpression(action.expression, puzzle, run.config.search.magnitude);
     const stars = solution ? starsFor(solution.operands, puzzle.operands) : 0;

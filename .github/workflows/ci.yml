@@ -12,6 +12,7 @@ on:
       - feat/r4-6-3-background-music
       - feat/r4-7a-mathematical-engine-expansion
       - feat/r4-7b-rogue-difficulty-hints
+      - audit/r4-7b-independent-review
   push:
     branches:
       - modernization
@@ -48,6 +49,12 @@ jobs:
 
       - name: Auditer le catalogue R4.7 avec l’oracle exhaustif indépendant
         run: npm run audit:r4-7b --workspace=@shortest/engine
+
+      - name: Vérifier le catalogue du playtest R4.7C et ses secours
+        run: npm run catalogue:r4-7b --workspace=@shortest/engine -- --r4.7c --check --verify-fallback
+
+      - name: Auditer chaque ligne du catalogue R4.7C
+        run: npm run audit:r4-7b --workspace=@shortest/engine -- --r4.7c
 
       - name: Vérifier les types du moteur
         run: npm run typecheck --workspace=@shortest/engine

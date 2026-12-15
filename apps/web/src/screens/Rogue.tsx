@@ -70,10 +70,8 @@ export function Rogue() {
     if (blocker.status === "blocked") blocker.reset();
   }
   function send(action: WebAction) {
-    if (
-      action.type === "new" &&
-      (view.hasSaved || view.storageNotice || controller.isActive())
-    )
+    if (action.type === "new" && (!view.hydrated || view.storageError)) return;
+    if (action.type === "new" && view.replacement)
       setReplacement(action);
     else perform(action);
   }
@@ -280,7 +278,9 @@ export function Rogue() {
         </h2>
         <p>
           {replacement !== null
-            ? "L’ancienne run sera archivée avant son remplacement. Une partie inachevée sera marquée interrompue."
+            ? view.replacement === "unreadable"
+              ? "Cette sauvegarde est illisible ou incompatible. La remplacer effacera cette session. Les archives restent disponibles."
+              : "L’ancienne run sera archivée avant son remplacement. Une partie inachevée sera marquée interrompue."
             : blocker.status === "blocked"
               ? view.storageError
                 ? "Seul un état déjà enregistré pourra être repris. L’action en erreur ne peut pas être garantie."
