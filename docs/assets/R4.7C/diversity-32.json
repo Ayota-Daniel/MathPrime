@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "catalogue": "embedded (32)",
+  "embeddedBytes": 281076,
+  "seeding": "hashed",
+  "runs": 3000,
+  "outcomes": [
+    {
+      "policy": "prudent",
+      "victories": 946,
+      "blocked": 0,
+      "hintsUsed": 6185,
+      "reachSurvivalCap": 500
+    },
+    {
+      "policy": "equilibre",
+      "victories": 787,
+      "blocked": 0,
+      "hintsUsed": 4602,
+      "reachSurvivalCap": 116
+    },
+    {
+      "policy": "temeraire",
+      "victories": 178,
+      "blocked": 0,
+      "hintsUsed": 1038,
+      "reachSurvivalCap": 2
+    }
+  ],
+  "phases": {
+    "acte 1": {
+      "encounters": 16893,
+      "distinctTargets": 91,
+      "topTargetShare": 0.03,
+      "targetEntropy": 0.943,
+      "distinctShapes": 37,
+      "topShapeShare": 0.158,
+      "distinctForms": 130,
+      "families": {
+        "fenêtre compatible": 3885,
+        "premiers arbitrages": 13008
+      },
+      "optimumLengths": {
+        "3": 887,
+        "4": 6065,
+        "5": 9941
+      },
+      "medianOptimumCount": 11,
+      "meanExperimentalRules": 1.15,
+      "meanMandatoryRules": 0.44,
+      "pool": {
+        "rawMedian": 125,
+        "admissibleMedian": 44,
+        "embeddedMedian": 32,
+        "effectiveMedian": 31,
+        "effectiveMean": 30.92
+      }
+    },
+    "acte 2": {
+      "encounters": 14215,
+      "distinctTargets": 114,
+      "topTargetShare": 0.036,
+      "targetEntropy": 0.911,
+      "distinctShapes": 51,
+      "topShapeShare": 0.174,
+      "distinctForms": 218,
+      "families": {
+        "soustractions bornées": 3062,
+        "écho des chiffres": 2961,
+        "multiplications mesurées": 2708,
+        "comparaison des signes": 2729,
+        "signes alternés": 2755
+      },
+      "optimumLengths": {
+        "5": 3685,
+        "6": 10530
+      },
+      "medianOptimumCount": 8,
+      "meanExperimentalRules": 2.81,
+      "meanMandatoryRules": 0.81,
+      "pool": {
+        "rawMedian": 53,
+        "admissibleMedian": 53,
+        "embeddedMedian": 32,
+        "effectiveMedian": 29,
+        "effectiveMean": 25.86
+      }
+    },
+    "acte 3": {
+      "encounters": 14214,
+      "distinctTargets": 146,
+      "topTargetShare": 0.019,
+      "targetEntropy": 0.94,
+      "distinctShapes": 99,
+      "topShapeShare": 0.094,
+      "distinctForms": 418,
+      "families": {
+        "multiplications mesurées": 2518,
+        "comparaison des signes": 2469,
+        "signes alternés": 2426,
+        "ordre des opérations": 2357,
+        "soustractions bornées": 2266,
+        "écho des chiffres": 2178
+      },
+      "optimumLengths": {
+        "5": 2816,
+        "6": 4752,
+        "7": 6646
+      },
+      "medianOptimumCount": 12,
+      "meanExperimentalRules": 2.83,
+      "meanMandatoryRules": 1.3,
+      "pool": {
+        "rawMedian": 76,
+        "admissibleMedian": 76,
+        "embeddedMedian": 32,
+        "effectiveMedian": 30,
+        "effectiveMean": 30.08
+      }
+    },
+    "survie 1–3": {
+      "encounters": 6087,
+      "distinctTargets": 98,
+      "topTargetShare": 0.026,
+      "targetEntropy": 0.933,
+      "distinctShapes": 56,
+      "topShapeShare": 0.073,
+      "distinctForms": 162,
+      "families": {
+        "soustractions bornées": 2108,
+        "écho des chiffres": 2022,
+        "multiplications mesurées": 1957
+      },
+      "optimumLengths": {
+        "6": 2546,
+        "7": 2200,
+        "8": 1341
+      },
+      "medianOptimumCount": 16,
+      "meanExperimentalRules": 3,
+      "meanMandatoryRules": 0.26,
+      "pool": {
+        "rawMedian": 70,
+        "admissibleMedian": 70,
+        "embeddedMedian": 32,
+        "effectiveMedian": 30,
+        "effectiveMean": 30.2
+      }
+    },
+    "survie 4–9": {
+      "encounters": 10133,
+      "distinctTargets": 95,
+      "topTargetShare": 0.028,
+      "targetEntropy": 0.96,
+      "distinctShapes": 55,
+      "topShapeShare": 0.09,
+      "distinctForms": 229,
+      "families": {
+        "comparaison des signes": 1897,
+        "signes alternés": 1812,
+        "ordre des opérations": 1713,
+        "soustractions bornées": 1651,
+        "écho des chiffres": 1567,
+        "multiplications mesurées": 1493
+      },
+      "optimumLengths": {
+        "7": 6148,
+        "8": 3985
+      },
+      "medianOptimumCount": 18,
+      "meanExperimentalRules": 2.82,
+      "meanMandatoryRules": 0.24,
+      "pool": {
+        "rawMedian": 44,
+        "admissibleMedian": 44,
+        "embeddedMedian": 32,
+        "effectiveMedian": 30,
+        "effectiveMean": 28.02
+      }
+    },
+    "survie 10+": {
+      "encounters": 15212,
+      "distinctTargets": 96,
+      "topTargetShare": 0.028,
+      "targetEntropy": 0.951,
+      "distinctShapes": 61,
+      "topShapeShare": 0.094,
+      "distinctForms": 225,
+      "families": {
+        "signes alternés": 3222,
+        "ordre des opérations": 3079,
+        "soustractions bornées": 2924,
+        "écho des chiffres": 2096,
+        "multiplications mesurées": 2000,
+        "comparaison des signes": 1891
+      },
+      "optimumLengths": {
+        "7": 9608,
+        "8": 5604
+      },
+      "medianOptimumCount": 21,
+      "meanExperimentalRules": 2.79,
+      "meanMandatoryRules": 0.19,
+      "pool": {
+        "rawMedian": 48,
+        "admissibleMedian": 48,
+        "embeddedMedian": 32,
+        "effectiveMedian": 29,
+        "effectiveMean": 27.37
+      }
+    }
+  },
+  "firstEncounter": {
+    "distinctTargets": 32,
+    "topShare": 0.039,
+    "entropy": 0.999,
+    "distinctFirstTriples": 2902
+  },
+  "successiveRuns": {
+    "sameFirstTarget": 0.036,
+    "meanOverlapOfFirstTen": 0.109
+  },
+  "firstTenDistinctPerRun": 9.37,
+  "rowPositionSixteenths": {
+    "0": 4968,
+    "1": 4767,
+    "2": 4756,
+    "3": 4685,
+    "4": 4796,
+    "5": 4957,
+    "6": 4848,
+    "7": 4704,
+    "8": 5001,
+    "9": 4868,
+    "10": 4825,
+    "11": 4685,
+    "12": 4788,
+    "13": 4855,
+    "14": 4496,
+    "15": 4755
+  },
+  "longSurvival": {
+    "noBuild": {
+      "refused": 0,
+      "checkpoints": {
+        "10": {
+          "distinctTargets": 10,
+          "distinctForms": 10,
+          "repeatsWithin6": 0,
+          "repeatsWithin20": 0
+        },
+        "50": {
+          "distinctTargets": 36,
+          "distinctForms": 41,
+          "repeatsWithin6": 0,
+          "repeatsWithin20": 9
+        },
+        "100": {
+          "distinctTargets": 55,
+          "distinctForms": 75,
+          "repeatsWithin6": 0,
+          "repeatsWithin20": 17
+        },
+        "1000": {
+          "distinctTargets": 91,
+          "distinctForms": 163,
+          "repeatsWithin6": 0,
+          "repeatsWithin20": 175
+        }
+      },
+      "mostFrequentShare": 0.031
+    },
+    "d1IId2IIt3": {
+      "refused": 0,
+      "checkpoints": {
+        "10": {
+          "distinctTargets": 9,
+          "distinctForms": 10,
+          "repeatsWithin6": 0,
+          "repeatsWithin20": 1
+        },
+        "50": {
+          "distinctTargets": 42,
+          "distinctForms": 44,
+          "repeatsWithin6": 0,
+          "repeatsWithin20": 5
+        },
+        "100": {
+          "distinctTargets": 61,
+          "distinctForms": 70,
+          "repeatsWithin6": 0,
+          "repeatsWithin20": 12
+        },
+        "1000": {
+          "distinctTargets": 84,
+          "distinctForms": 118,
+          "repeatsWithin6": 0,
+          "repeatsWithin20": 168
+        }
+      },
+      "mostFrequentShare": 0.03
+    }
+  }
+}

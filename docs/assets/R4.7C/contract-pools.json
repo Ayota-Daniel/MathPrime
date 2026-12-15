@@ -1,0 +1,503 @@
+{
+  "range": [
+    1,
+    150
+  ],
+  "maxOperands": 8,
+  "magnitude": 500,
+  "reports": [
+    {
+      "name": "Addition plafonnée et deux soustractions",
+      "stage": 6,
+      "mandatory": [
+        {
+          "type": "count",
+          "symbol": "-",
+          "min": 1
+        }
+      ],
+      "clauses": [
+        {
+          "type": "count",
+          "symbol": "+",
+          "max": 1
+        },
+        {
+          "type": "count",
+          "symbol": "-",
+          "min": 2
+        }
+      ],
+      "baseStatus": "complete",
+      "status": "complete",
+      "before": {
+        "targets": 150,
+        "lengths": {
+          "2": 2,
+          "3": 21,
+          "4": 41,
+          "5": 66,
+          "6": 20
+        }
+      },
+      "after": {
+        "targets": 150,
+        "lengths": {
+          "3": 1,
+          "4": 23,
+          "5": 48,
+          "6": 75,
+          "7": 3
+        }
+      },
+      "restrictiveTargets": 135,
+      "examples": [
+        {
+          "target": 148,
+          "before": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "3+3+3*7*7-5",
+            "optimalSequences": 102
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "3*7*7+7-3-3",
+            "optimalSequences": 18
+          }
+        },
+        {
+          "target": 149,
+          "before": {
+            "kind": "solved",
+            "operands": 5,
+            "witness": "3*7*7+5-3",
+            "optimalSequences": 24
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "5*5*7-3*7-5",
+            "optimalSequences": 12
+          }
+        },
+        {
+          "target": 150,
+          "before": {
+            "kind": "solved",
+            "operands": 5,
+            "witness": "5*5*7-5*5",
+            "optimalSequences": 3
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 7,
+            "witness": "3+5*5*7-3-5*5",
+            "optimalSequences": 360
+          }
+        }
+      ]
+    },
+    {
+      "name": "Moins de + que de −, avec alternance",
+      "stage": 11,
+      "mandatory": [
+        {
+          "type": "count",
+          "symbol": 7,
+          "min": 1
+        }
+      ],
+      "clauses": [
+        {
+          "type": "compare",
+          "left": "+",
+          "right": "-",
+          "relation": "<"
+        },
+        {
+          "type": "no-adjacent-equal-operators"
+        }
+      ],
+      "baseStatus": "complete",
+      "status": "complete",
+      "before": {
+        "targets": 150,
+        "lengths": {
+          "1": 1,
+          "2": 8,
+          "3": 29,
+          "4": 44,
+          "5": 59,
+          "6": 9
+        }
+      },
+      "after": {
+        "targets": 90,
+        "lengths": {
+          "2": 2,
+          "3": 10,
+          "4": 8,
+          "5": 24,
+          "6": 19,
+          "7": 4,
+          "8": 23
+        }
+      },
+      "restrictiveTargets": 83,
+      "examples": [
+        {
+          "target": 92,
+          "before": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "3+3*5*5+7+7",
+            "optimalSequences": 159
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "7*7-3+7*7-3",
+            "optimalSequences": 1
+          }
+        },
+        {
+          "target": 94,
+          "before": {
+            "kind": "solved",
+            "operands": 5,
+            "witness": "3*3*5+7*7",
+            "optimalSequences": 6
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 8,
+            "witness": "5-3+7*7-3+7*7-3",
+            "optimalSequences": 12
+          }
+        },
+        {
+          "target": 96,
+          "before": {
+            "kind": "solved",
+            "operands": 5,
+            "witness": "3*5*5+3*7",
+            "optimalSequences": 18
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 8,
+            "witness": "7-3+7*7-3+7*7-3",
+            "optimalSequences": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dernière opération − et au plus deux multiplications",
+      "stage": 19,
+      "mandatory": [
+        {
+          "type": "count",
+          "symbol": 7,
+          "min": 2
+        },
+        {
+          "type": "count",
+          "symbol": "-",
+          "min": 1
+        },
+        {
+          "type": "count",
+          "symbol": "*",
+          "max": 2
+        }
+      ],
+      "clauses": [
+        {
+          "type": "last-operator",
+          "operator": "-"
+        },
+        {
+          "type": "count",
+          "symbol": "*",
+          "max": 2
+        }
+      ],
+      "baseStatus": "complete",
+      "status": "complete",
+      "before": {
+        "targets": 150,
+        "lengths": {
+          "3": 10,
+          "4": 35,
+          "5": 48,
+          "6": 40,
+          "7": 16,
+          "8": 1
+        }
+      },
+      "after": {
+        "targets": 150,
+        "lengths": {
+          "3": 10,
+          "4": 32,
+          "5": 51,
+          "6": 40,
+          "7": 16,
+          "8": 1
+        }
+      },
+      "restrictiveTargets": 130,
+      "examples": [
+        {
+          "target": 148,
+          "before": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "3+3+3*7*7-5",
+            "optimalSequences": 99
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "3+3+3*7*7-5",
+            "optimalSequences": 39
+          }
+        },
+        {
+          "target": 149,
+          "before": {
+            "kind": "solved",
+            "operands": 5,
+            "witness": "3*7*7+5-3",
+            "optimalSequences": 24
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 5,
+            "witness": "3*7*7+5-3",
+            "optimalSequences": 12
+          }
+        },
+        {
+          "target": 150,
+          "before": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "3+3+3*7*7-3",
+            "optimalSequences": 162
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 6,
+            "witness": "3+3+3*7*7-3",
+            "optimalSequences": 54
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cycle à trois opérations et deux 7",
+      "stage": 25,
+      "mandatory": [
+        {
+          "type": "count",
+          "symbol": 7,
+          "min": 2
+        }
+      ],
+      "clauses": [
+        {
+          "type": "operator-cycle",
+          "pattern": [
+            "-",
+            "*",
+            "+"
+          ]
+        },
+        {
+          "type": "count",
+          "symbol": 7,
+          "min": 2
+        }
+      ],
+      "baseStatus": "complete",
+      "status": "complete",
+      "before": {
+        "targets": 150,
+        "lengths": {
+          "2": 2,
+          "3": 16,
+          "4": 46,
+          "5": 51,
+          "6": 35
+        }
+      },
+      "after": {
+        "targets": 4,
+        "lengths": {
+          "4": 1,
+          "5": 1,
+          "7": 2
+        }
+      },
+      "restrictiveTargets": 4,
+      "examples": [
+        {
+          "target": 2,
+          "before": {
+            "kind": "solved",
+            "operands": 4,
+            "witness": "5+7-3-7",
+            "optimalSequences": 18
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 5,
+            "witness": "7-3*3+7-3",
+            "optimalSequences": 1
+          }
+        },
+        {
+          "target": 3,
+          "before": {
+            "kind": "solved",
+            "operands": 3,
+            "witness": "3+7-7",
+            "optimalSequences": 4
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 7,
+            "witness": "7-3*3+7-3*3+7",
+            "optimalSequences": 1
+          }
+        },
+        {
+          "target": 5,
+          "before": {
+            "kind": "solved",
+            "operands": 3,
+            "witness": "5+7-7",
+            "optimalSequences": 4
+          },
+          "after": {
+            "kind": "solved",
+            "operands": 4,
+            "witness": "7-3*3+7",
+            "optimalSequences": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trois × face au budget D2",
+      "stage": 13,
+      "mandatory": [
+        {
+          "type": "count",
+          "symbol": "*",
+          "max": 1
+        }
+      ],
+      "clauses": [
+        {
+          "type": "count",
+          "symbol": "*",
+          "min": 3
+        }
+      ],
+      "baseStatus": "complete",
+      "status": "contradictory",
+      "before": {
+        "targets": 88,
+        "lengths": {
+          "1": 3,
+          "2": 13,
+          "3": 22,
+          "4": 18,
+          "5": 11,
+          "6": 7,
+          "7": 7,
+          "8": 7
+        }
+      },
+      "after": null,
+      "restrictiveTargets": 0,
+      "examples": []
+    },
+    {
+      "name": "Zéro − face au dernier opérateur du boss III",
+      "stage": 16,
+      "mandatory": [
+        {
+          "type": "count",
+          "symbol": 5,
+          "min": 1
+        },
+        {
+          "type": "last-operator",
+          "operator": "-"
+        }
+      ],
+      "clauses": [
+        {
+          "type": "count",
+          "symbol": "-",
+          "max": 0
+        }
+      ],
+      "baseStatus": "complete",
+      "status": "unsatisfiable-within-bound",
+      "before": {
+        "targets": 150,
+        "lengths": {
+          "2": 1,
+          "3": 17,
+          "4": 35,
+          "5": 57,
+          "6": 40
+        }
+      },
+      "after": null,
+      "restrictiveTargets": 0,
+      "examples": []
+    },
+    {
+      "name": "Zéro 7 face à D1",
+      "stage": 11,
+      "mandatory": [
+        {
+          "type": "count",
+          "symbol": 7,
+          "min": 1
+        }
+      ],
+      "clauses": [
+        {
+          "type": "count",
+          "symbol": 7,
+          "max": 0
+        }
+      ],
+      "baseStatus": "complete",
+      "status": "contradictory",
+      "before": {
+        "targets": 150,
+        "lengths": {
+          "1": 1,
+          "2": 8,
+          "3": 29,
+          "4": 44,
+          "5": 59,
+          "6": 9
+        }
+      },
+      "after": null,
+      "restrictiveTargets": 0,
+      "examples": []
+    }
+  ]
+}

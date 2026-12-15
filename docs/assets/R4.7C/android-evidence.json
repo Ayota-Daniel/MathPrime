@@ -1,0 +1,197 @@
+{
+  "platform": "Pixel_4_XL emulator x86_64",
+  "campaign": [
+    {
+      "stage": 1,
+      "target": 114,
+      "constraints": 0,
+      "operandsPlayed": 11,
+      "stars": 1
+    },
+    {
+      "stage": 2,
+      "target": 119,
+      "constraints": 1,
+      "operandsPlayed": 5,
+      "stars": 3
+    },
+    {
+      "stage": 3,
+      "target": 8,
+      "constraints": 1,
+      "operandsPlayed": 3,
+      "stars": 3
+    },
+    {
+      "stage": 4,
+      "target": 29,
+      "constraints": 4,
+      "operandsPlayed": 4,
+      "stars": 3
+    },
+    {
+      "stage": 5,
+      "target": 45,
+      "constraints": 4,
+      "operandsPlayed": 5,
+      "stars": 3
+    },
+    {
+      "stage": 6,
+      "target": 66,
+      "constraints": 4,
+      "operandsPlayed": 6,
+      "stars": 3
+    },
+    {
+      "stage": 7,
+      "target": 36,
+      "constraints": 4,
+      "operandsPlayed": 6,
+      "stars": 3
+    },
+    {
+      "stage": 8,
+      "target": 109,
+      "constraints": 4,
+      "operandsPlayed": 5,
+      "stars": 3
+    },
+    {
+      "stage": 9,
+      "target": 64,
+      "constraints": 5,
+      "operandsPlayed": 6,
+      "stars": 3
+    },
+    {
+      "stage": 10,
+      "target": 68,
+      "constraints": 5,
+      "operandsPlayed": 6,
+      "stars": 3
+    },
+    {
+      "stage": 11,
+      "target": 137,
+      "constraints": 5,
+      "operandsPlayed": 5,
+      "stars": 3
+    },
+    {
+      "stage": 12,
+      "target": 72,
+      "constraints": 5,
+      "operandsPlayed": 6,
+      "stars": 3
+    },
+    {
+      "stage": 13,
+      "target": 73,
+      "constraints": 4,
+      "operandsPlayed": 7,
+      "stars": 3
+    },
+    {
+      "stage": 14,
+      "target": 55,
+      "constraints": 7,
+      "operandsPlayed": 7,
+      "stars": 3
+    },
+    {
+      "stage": 15,
+      "target": 81,
+      "constraints": 7,
+      "operandsPlayed": 7,
+      "stars": 3
+    },
+    {
+      "stage": 16,
+      "target": 98,
+      "constraints": 7,
+      "operandsPlayed": 6,
+      "stars": 3
+    }
+  ],
+  "bosses": [
+    {
+      "act": 1,
+      "recharge": 1
+    },
+    {
+      "act": 2,
+      "recharge": 1
+    },
+    {
+      "act": 3,
+      "hintsBefore": 1,
+      "hintsAfter": 2,
+      "recharge": 1
+    }
+  ],
+  "effects": [
+    [
+      "T3"
+    ],
+    [
+      "D1"
+    ],
+    [
+      "D1",
+      "T5"
+    ],
+    [
+      "D1",
+      "D2"
+    ],
+    [
+      "D1",
+      "D2",
+      "T4"
+    ]
+  ],
+  "survival": [
+    132,
+    95,
+    141
+  ],
+  "checks": [
+    "fresh → direct, isolated contract and preparation clock stopped",
+    "confirmation/cancel byte-identical; offline background and process restart preserve hints, lives and advance clock",
+    "touch selection past optimal length, long answer scored one star and 22 points without lost life",
+    "three boss refills, victory after survival loss, concluded → direct, archive preserved",
+    "app id installed alongside production and R4.7B"
+  ],
+  "network": {
+    "airplane": "1",
+    "wifi": "3",
+    "default": "Active default network: none"
+  },
+  "clock": {
+    "beforeBackground": 7.304939473999896,
+    "afterBackground": 12.916012733999871,
+    "afterRestart": 21.51105444399989
+  },
+  "diagnostics": {
+    "engine": "r4.7a-exact/catalogue-2",
+    "selections": 22,
+    "decodes": 19,
+    "evictions": 18,
+    "estimatedBytes": 1206760,
+    "peakEstimatedBytes": 1206760,
+    "limitBytes": 1600000,
+    "samples": 22,
+    "p50Ms": 0.2887789998203516,
+    "p95Ms": 0.5632179998792708,
+    "p99Ms": 1.9742930000647902,
+    "maxMs": 1.9742930000647902,
+    "contract": "rogue-v1-r4.7-2",
+    "stage": 19,
+    "screen": "ended",
+    "pool": null,
+    "family": null,
+    "refusals": []
+  },
+  "score": 8041
+}

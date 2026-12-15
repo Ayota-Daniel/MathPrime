@@ -1,0 +1,46 @@
+{
+  "path": "Chromium 420×880",
+  "completed": [
+    "empty → direct; isolated contract and hidden seed",
+    "active → confirmation; cancel keeps same bytes; three hints survive reload and time advances",
+    "keyboard selection/replacement past optimal length",
+    "long answer (10 operands): one star, no lost life",
+    "victory retained after survival defeat; concluded run → direct; archive preserved"
+  ],
+  "bosses": [
+    1,
+    2,
+    3
+  ],
+  "recharges": [
+    1,
+    1,
+    2
+  ],
+  "survival": [
+    78,
+    99,
+    54
+  ],
+  "cards": [
+    [
+      "T2"
+    ],
+    [
+      "D1"
+    ],
+    [
+      "D1",
+      "E1"
+    ],
+    [
+      "D1",
+      "T3"
+    ],
+    [
+      "D1",
+      "T3",
+      "T5"
+    ]
+  ]
+}

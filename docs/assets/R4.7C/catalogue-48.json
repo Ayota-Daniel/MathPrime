@@ -1,0 +1,24 @@
+{
+  "capacity": 48,
+  "runtimeBytes": 1491552,
+  "runtimeLoadable": true,
+  "pools": 558,
+  "certifiedFallbacks": 0,
+  "bytes": 345247,
+  "attempts": 690,
+  "searches": 1031,
+  "maximumStates": 35591,
+  "largestSearchArrays": 1641796,
+  "maximumSearchMs": 9.398775000000114,
+  "refusals": {
+    "pool-4": 10,
+    "pool-2": 56,
+    "pool-3": 16,
+    "pool-5": 12,
+    "pool-0": 28,
+    "pool-1": 8,
+    "pool-7": 2
+  },
+  "buildMs": 10468.362053,
+  "maxRssKiB": 203300
+}

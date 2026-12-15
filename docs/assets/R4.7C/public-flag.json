@@ -1,0 +1,6 @@
+{
+  "ruleset": "rogue-v1-r4.2-1",
+  "publicStorage": true,
+  "playtestSeedVisible": false,
+  "diagnosticsVisible": false
+}
