@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "universe": {
+    "enumerated": 14998269,
+    "inMagnitude": 14723238,
+    "targetRecords": 7557502
+  },
+  "pools": 450,
+  "rows": 6086,
+  "minRows": 4,
+  "rowsHistogram": {
+    "4": 9,
+    "5": 28,
+    "6": 14,
+    "7": 9,
+    "8": 15,
+    "9": 8,
+    "10": 5,
+    "11": 20,
+    "12": 17,
+    "13": 18,
+    "14": 21,
+    "15": 7,
+    "16": 279
+  },
+  "families": {
+    "fenêtre compatible": 98,
+    "structure": 120,
+    "occurrences combinées": 126,
+    "comparaison": 78,
+    "alternance": 10,
+    "cycle": 18
+  },
+  "pool": {
+    "rawMedian": 38,
+    "admissibleMedian": 34,
+    "embeddedMedian": 16,
+    "admissibleBelow16": 171
+  },
+  "targetsAtMost50Share": 0.455,
+  "hints": {
+    "first": {
+      "universal-none": 218,
+      "universal-min": 5183,
+      "witness-terms": 499,
+      "universal-max": 43,
+      "witness-subtractions": 143
+    },
+    "firstRedundantWithVisibleConstraintsAndLength": 715,
+    "examples": [
+      "3n2:0:x:0/52: Tout optimum nécessite au moins 2 multiplication(s). (compare,no-adjacent-equal-operators,last-digit)",
+      "3n2:0:x:0/58: Tout optimum nécessite au moins 2 multiplication(s). (compare,no-adjacent-equal-operators,last-digit)",
+      "3n2:0:x:0/90: Tout optimum nécessite au moins 2 multiplication(s). (compare,no-adjacent-equal-operators,last-digit)",
+      "3n2:0:x:0/97: Tout optimum nécessite au moins 2 multiplication(s). (compare,no-adjacent-equal-operators,last-digit)",
+      "3n2:0:x:0/66: Tout optimum nécessite au moins 2 multiplication(s). (compare,no-adjacent-equal-operators,last-digit)"
+    ],
+    "remainingOptimaAfterSecond": {
+      "median": 2
+    },
+    "remainingOptimaAfterThird": {
+      "median": 1,
+      "unique": 3806
+    }
+  },
+  "failures": [],
+  "ms": 77078
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "runtime": "Node v26.13.0",
+  "note": "validateRogueSave rejoue aussi le journal : une reprise co\u00fbte validation + rejeu.",
+  "rows": [
+    {
+      "commands": 1055,
+      "encounters": 350,
+      "stage": 350,
+      "events": 1065,
+      "saveBytes": 37938,
+      "validateMs": 48,
+      "replayMs": 38,
+      "status": "valid"
+    },
+    {
+      "commands": 5105,
+      "encounters": 1700,
+      "stage": 1700,
+      "events": 5115,
+      "saveBytes": 179443,
+      "validateMs": 218,
+      "replayMs": 192,
+      "status": "valid"
+    },
+    {
+      "commands": 10055,
+      "encounters": 3350,
+      "stage": 3350,
+      "events": 10065,
+      "saveBytes": 352340,
+      "validateMs": 413,
+      "replayMs": 424,
+      "status": "valid"
+    },
+    {
+      "commands": 19055,
+      "encounters": 6350,
+      "stage": 6350,
+      "events": 19065,
+      "saveBytes": 666766,
+      "validateMs": 1201,
+      "replayMs": 1155,
+      "status": "valid"
+    }
+  ]
+}

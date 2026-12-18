@@ -18,6 +18,11 @@
     "test/math-independent-review.test.ts",
     "scripts/build-r47-catalogue.ts",
     "scripts/simulate-r47-rogue.ts",
-    "test/rogue-r47.test.ts"
+    "test/rogue-r47.test.ts",
+    "scripts/review/r47-catalogue-audit.ts",
+    "scripts/review/r47-long-answers.ts",
+    "scripts/review/r47-long-replay.ts",
+    "test/r47-oracle.ts",
+    "test/rogue-r47-review.test.ts"
   ]
 }

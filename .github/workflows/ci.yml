@@ -11,6 +11,7 @@ on:
       - fix/r4-6-2-android-acceptance
       - feat/r4-6-3-background-music
       - feat/r4-7a-mathematical-engine-expansion
+      - feat/r4-7b-rogue-difficulty-hints
   push:
     branches:
       - modernization
@@ -44,6 +45,9 @@ jobs:
 
       - name: Vérifier le catalogue Rogue R4.7 et ses secours
         run: npm run catalogue:r4-7b --workspace=@shortest/engine -- --check --verify-fallback
+
+      - name: Auditer le catalogue R4.7 avec l’oracle exhaustif indépendant
+        run: npm run audit:r4-7b --workspace=@shortest/engine
 
       - name: Vérifier les types du moteur
         run: npm run typecheck --workspace=@shortest/engine

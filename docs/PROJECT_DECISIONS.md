@@ -68,6 +68,19 @@ Mise à jour du 3 décembre 2026 pour R4.7A (moteur mathématique, non branché 
 
 [Rapport et protocole R4.7B](R4.7B-rogue-difficulty-hints.md)
 
+### Revue indépendante R4.7B-R
+
+| Statut | Décision ou constat |
+|---|---|
+| Vérifié | Catalogue exact : les 450 combinaisons et 6 086 lignes ont été recontrôlées par un oracle exhaustif indépendant (témoins, minimalité, comptes, extrêmes de ×, indices universels). Simulations A–D et six empreintes R4.2 reproduites. Le build public reste en R4.2. |
+| Corrigé | Une échéance d’horloge du compilateur pouvait changer silencieusement de famille. Elle arrête désormais la compilation. Le compilateur applique le modèle mémoire du runtime. |
+| À décider par le propriétaire | Une réponse juste de plus de 8 opérandes coûte une vie. Accepter jusqu’à une borne de sécurité, ou refuser sans pénalité. |
+| À décider par le propriétaire | Diversité : 16 cibles biaisées vers les petites valeurs. Proposition : 32 cibles stratifiées et une rotation de familles plus large en survie, sous un nouveau contrat de catalogue. |
+| À décider par le propriétaire | Indice 3 trop complet (un seul optimum compatible dans 62,5 % des cas). Indice 1 parfois impliqué par les contraintes visibles. |
+| Condition R4.10 | Points de contrôle périodiques à la place du rejeu intégral, comportement au plafond de 20 000 commandes, mesure de reprise sur ARM. |
+
+[Revue R4.7B-R](R4.7B-independent-review.md)
+
 ## Sources et priorité historiques de R4.3
 
 1. Demande R4.3B et dernières précisions de l’utilisateur : référence courante pour ce jalon.
