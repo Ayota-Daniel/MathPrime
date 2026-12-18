@@ -33,6 +33,8 @@ const builds: Build[] = [
   ['O4', 2, [atLeast('-', 2), atMost('+', 1)]],
   ['O5', 3, [exactly('*', 2), atMost('+', 1)]],
   ['O6', 2, [exactly('-', 2), atMost('*', 1)]],
+  ['O7', 2, [atMost('+', 2), exactly('-', 1), atMost('*', 2)]],
+  ['O8', 2, [atMost('*', 3), atMost('+', 1), atLeast('-', 1)]],
 
   ['Q1', 1, [compare(3, '>=', 7), atLeast(7, 1)]],
   ['Q2', 1, [compare(5, '>', 7)]],
@@ -178,7 +180,7 @@ function campaign(name: string, buildIds: string[], seed: number) {
   const encounters = [];
   for (let stage = 0; stage < 76; stage++) {
     const phase = phaseAt(stage, DEFAULT_CONFIG);
-    const gate = phase.survival ? (phase.survival <= 9 ? 3 : 4) : phase.act - 1;
+    const gate = phase.survival ? (phase.survival <= 3 ? 3 : 4) : phase.act - 1;
     const chapter = gates[gate];
     const build = buildIds[gate];
     if (!chapter.builds.includes(build)) throw new Error(`Build ${build} cannot enter ${chapter.act}`);
