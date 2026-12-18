@@ -14,6 +14,7 @@ export type ConstraintSource = 'build' | 'boss' | 'encounter';
 export interface EncounterConstraint {
   source: ConstraintSource;
   card?: 'D1' | 'D2' | 'T3';
+  buildId?: string;
   rule: Constraint;
 }
 export interface Family {

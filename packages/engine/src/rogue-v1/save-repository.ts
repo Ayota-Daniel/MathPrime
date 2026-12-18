@@ -1,6 +1,7 @@
 import type { Storage } from "../persistence";
 import { ROGUE_SAVE_KEY } from "./saved-session";
 import type { RogueSave } from "./saved-session";
+import { R48_RULESET } from "./r48/registry";
 import {
   appendArchives,
   parseRogueStore,
@@ -21,6 +22,10 @@ export function developmentStorage(adapter: RogueStorage): RogueStorage {
 
 export function r47PlaytestStorage(adapter: RogueStorage, revisionC = false): RogueStorage {
   return prefixedStorage(adapter, revisionC ? "playtest-r47c" : "playtest-r47");
+}
+
+export function r48PlaytestStorage(adapter: RogueStorage): RogueStorage {
+  return prefixedStorage(adapter, `playtest-${R48_RULESET}`);
 }
 
 function prefixedStorage(adapter: RogueStorage, prefix: string): RogueStorage {

@@ -21,7 +21,7 @@
   },
   "scripts": {
     "build:puzzles": "tsx scripts/build-puzzles.ts",
-    "test": "node --import tsx --input-type=module -e \"await import('./test/characterization.test.ts'); await import('./test/competitive.test.ts'); await import('./test/rogue-v1.test.ts'); await import('./test/rogue-playtest.test.ts'); await import('./test/rogue-persistence.test.ts'); await import('./test/rogue-quality-of-life.test.ts'); await import('./test/rogue-difficulty.test.ts'); await import('./test/sound.test.ts'); await import('./test/math-engine.test.ts'); await import('./test/math-independent-review.test.ts'); await import('./test/rogue-r47.test.ts'); await import('./test/rogue-r47-review.test.ts'); await import('./test/rogue-r47c.test.ts')\"",
+    "test": "node --import tsx --input-type=module -e \"await import('./test/characterization.test.ts'); await import('./test/competitive.test.ts'); await import('./test/rogue-v1.test.ts'); await import('./test/rogue-playtest.test.ts'); await import('./test/rogue-persistence.test.ts'); await import('./test/rogue-quality-of-life.test.ts'); await import('./test/rogue-difficulty.test.ts'); await import('./test/sound.test.ts'); await import('./test/math-engine.test.ts'); await import('./test/math-independent-review.test.ts'); await import('./test/rogue-r47.test.ts'); await import('./test/rogue-r47-review.test.ts'); await import('./test/rogue-r47c.test.ts'); await import('./test/rogue-r48.test.ts')\"",
     "typecheck": "tsc --noEmit && tsc --noEmit -p ../../supabase/tsconfig.json && tsc --noEmit -p tsconfig.playtest.json",
     "compare:rogue-difficulty": "node --import tsx scripts/compare-rogue-difficulty.ts",
     "simulate:rogue-v1": "node --import tsx scripts/simulate-rogue-v1.ts",
@@ -33,7 +33,10 @@
     "catalogue:r4-7b": "node --max-old-space-size=320 --import tsx scripts/build-r47-catalogue.ts",
     "examples:r4-7a": "node --import tsx scripts/r4-7a-examples.ts",
     "audit:r4-7b": "node --max-old-space-size=1024 --import tsx scripts/review/r47-catalogue-audit.ts",
-    "diversity:r4-7b": "node --import tsx scripts/review/r47-diversity.mts"
+    "diversity:r4-7b": "node --import tsx scripts/review/r47-diversity.mts",
+    "catalogue:r4-8b": "node --max-old-space-size=320 --import tsx scripts/build-r48-catalogue.ts",
+    "audit:r4-8b": "node --max-old-space-size=1024 --import tsx scripts/review/r48-catalogue-audit.ts",
+    "simulate:r4-8b": "node --import tsx scripts/review/r48-playtest-simulation.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.118.0",

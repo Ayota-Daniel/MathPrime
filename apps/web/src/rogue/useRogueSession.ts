@@ -1,5 +1,5 @@
-import { developmentStorage, r47PlaytestStorage } from "@shortest/engine/rogue-v1/storage";
-import { playtestRuleset, R47C_RULESET } from "@shortest/engine/rogue-v1/persistence";
+import { developmentStorage, r47PlaytestStorage, r48PlaytestStorage } from "@shortest/engine/rogue-v1/storage";
+import { playtestRuleset, R47C_RULESET, R48_RULESET } from "@shortest/engine/rogue-v1/persistence";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RogueWebController } from "./controller";
 import type { WebAction } from "./controller";
@@ -9,6 +9,9 @@ import { audio } from "../lib/audio";
 
 export function useRogueSession() {
   const playtest = playtestRuleset(import.meta.env.VITE_ROGUE_PLAYTEST);
+  const storage = playtest === R48_RULESET ? r48PlaytestStorage(rogueWebStorage)
+    : playtest ? r47PlaytestStorage(rogueWebStorage, playtest === R47C_RULESET)
+      : import.meta.env?.DEV ? developmentStorage(rogueWebStorage) : rogueWebStorage;
   const [controller] = useState(
     () =>
       new RogueWebController(
@@ -18,7 +21,7 @@ export function useRogueSession() {
             window.setTimeout(callback, milliseconds),
           cancel: (handle) => window.clearTimeout(handle as number),
         },
-        playtest ? r47PlaytestStorage(rogueWebStorage, playtest === R47C_RULESET) : import.meta.env?.DEV ? developmentStorage(rogueWebStorage) : rogueWebStorage,
+        storage,
         { newId: () => crypto.randomUUID() },
         !playtest && import.meta.env?.DEV ? undefined : () => crypto.getRandomValues(new Uint32Array(1))[0],
         playtest,

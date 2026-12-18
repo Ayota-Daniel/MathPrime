@@ -345,6 +345,7 @@ export function RogueExpressionInput({
         {game && input.length >= MAX_ROGUE_EXPRESSION_LENGTH - 1 && (
           <p role="status">Limite de saisie atteinte. Vous pouvez encore corriger ou valider votre expression.</p>
         )}
+        {game?.view.activeBuildName && <p className="rogue-kicker">{game.view.activeBuildName}</p>}
         {encounter?.constraints && (
           <ul className="rogue-constraints" aria-label="Obligations de l’expression">
             {constraintStatus(normalized, encounter.constraints).map(({ label, satisfied }) => (

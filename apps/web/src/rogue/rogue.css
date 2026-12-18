@@ -757,6 +757,17 @@
   margin: 20px 0;
   text-align: left;
 }
+.rogue-build-options .rogue-card {
+  gap: 8px;
+  padding: 16px;
+}
+.rogue-build-options .rogue-constraints,
+.rogue-build-options h2 {
+  margin: 0;
+}
+.rogue-build-options button {
+  align-self: flex-start;
+}
 .rogue-offer {
   position: relative;
   display: grid;

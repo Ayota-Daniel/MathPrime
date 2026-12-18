@@ -2,8 +2,10 @@ import type { Config } from "./model";
 import type { GenerationProfile } from "./difficulty";
 import { R47_ENGINE, R47_RULESET, R47_SEARCH } from "./r47/spec";
 import { R47C_ENGINE, R47C_RULESET } from "./r47/spec-c";
+import { R48_BUILD_REGISTRY, R48_CATALOGUE, R48_RULESET } from "./r48/registry";
 export { R47_RULESET } from "./r47/spec";
 export { R47C_RULESET } from "./r47/spec-c";
+export { R48_RULESET } from "./r48/registry";
 
 export const LEGACY_ROGUE_RULESET = "rogue-v1-r3.2.2-1";
 export const ROGUE_RULESET = "rogue-v1-r4.2-1";
@@ -42,10 +44,11 @@ export function supportedRuleset(value: unknown): value is string {
 }
 
 export function isCatalogueRuleset(value: unknown): boolean {
-  return value === R47_RULESET || value === R47C_RULESET;
+  return value === R47_RULESET || value === R47C_RULESET || value === R48_RULESET;
 }
 
 export function playtestRuleset(flag: unknown): string | undefined {
+  if (flag === "r4.8b") return R48_RULESET;
   if (flag === "r4.7c") return R47C_RULESET;
   if (flag === "r4.7") return R47_RULESET;
   return undefined;
@@ -59,7 +62,9 @@ export function rulesContract(ruleset: string): {
   const config = JSON.parse(JSON.stringify(CONTRACT_CONFIG)) as Config;
   if (isCatalogueRuleset(ruleset)) {
     config.search = { ...R47_SEARCH };
-    config.r47 = { engine: ruleset === R47C_RULESET ? R47C_ENGINE : R47_ENGINE, bossHintRecharge: true, progressiveHints: true };
+    const engine = ruleset === R48_RULESET ? R48_CATALOGUE : ruleset === R47C_RULESET ? R47C_ENGINE : R47_ENGINE;
+    config.r47 = { engine, bossHintRecharge: true, progressiveHints: true };
+    if (ruleset === R48_RULESET) config.r48 = { registry: R48_BUILD_REGISTRY, buildId: null, selectedAt: null };
     return { generation: "r4.7", config };
   }
   return {

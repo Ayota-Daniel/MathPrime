@@ -56,6 +56,15 @@ jobs:
       - name: Auditer chaque ligne du catalogue R4.7C
         run: npm run audit:r4-7b --workspace=@shortest/engine -- --r4.7c
 
+      - name: Reproduire le catalogue R4.8B
+        run: npm run catalogue:r4-8b --workspace=@shortest/engine -- --check
+
+      - name: Auditer le catalogue R4.8B avec l’oracle indépendant
+        run: npm run audit:r4-8b --workspace=@shortest/engine
+
+      - name: Simuler les offres et les transitions R4.8B
+        run: npm run simulate:r4-8b --workspace=@shortest/engine
+
       - name: Vérifier les types du moteur
         run: npm run typecheck --workspace=@shortest/engine
 

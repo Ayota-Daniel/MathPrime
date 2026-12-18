@@ -197,6 +197,7 @@ export function NativePuzzle({
       <Text style={s.caption}>
         Cible masquée jusqu’au démarrage du chronomètre.
       </Text>
+      {view.activeBuildName && <Text style={s.kicker}>{view.activeBuildName}</Text>}
       <View style={s.rules}>
         <Text style={s.bold}>
           {puzzle.rules.numbers.join(" · ")} avec + − ×

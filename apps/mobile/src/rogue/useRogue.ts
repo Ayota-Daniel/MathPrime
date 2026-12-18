@@ -1,6 +1,6 @@
 import * as Crypto from "expo-crypto";
-import { developmentStorage, r47PlaytestStorage } from "@shortest/engine/rogue-v1/storage";
-import { playtestRuleset, R47C_RULESET } from "@shortest/engine/rogue-v1/persistence";
+import { developmentStorage, r47PlaytestStorage, r48PlaytestStorage } from "@shortest/engine/rogue-v1/storage";
+import { playtestRuleset, R47C_RULESET, R48_RULESET } from "@shortest/engine/rogue-v1/persistence";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -12,6 +12,9 @@ import { audio } from "../audio";
 
 const adapter = createNativeRogueStorage(AsyncStorage);
 const playtest = playtestRuleset(process.env.EXPO_PUBLIC_ROGUE_PLAYTEST);
+const storage = playtest === R48_RULESET ? r48PlaytestStorage(adapter)
+  : playtest ? r47PlaytestStorage(adapter, playtest === R47C_RULESET)
+    : __DEV__ ? developmentStorage(adapter) : adapter;
 export function useRogue() {
   const [controller] = useState(
     () =>
@@ -25,7 +28,7 @@ export function useRogue() {
           cancel: (handle) =>
             clearTimeout(handle as ReturnType<typeof setTimeout>),
         },
-        playtest ? r47PlaytestStorage(adapter, playtest === R47C_RULESET) : __DEV__ ? developmentStorage(adapter) : adapter,
+        storage,
         { newId: () => Crypto.randomUUID() },
         !playtest && __DEV__ ? undefined : () => Crypto.getRandomValues(new Uint32Array(1))[0],
         playtest,
