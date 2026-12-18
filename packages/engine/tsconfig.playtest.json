@@ -23,6 +23,10 @@
     "scripts/review/r47-long-answers.ts",
     "scripts/review/r47-long-replay.ts",
     "test/r47-oracle.ts",
-    "test/rogue-r47-review.test.ts"
+    "test/rogue-r47-review.test.ts",
+    "scripts/build-r48-catalogue.ts",
+    "scripts/review/r48-catalogue-audit.ts",
+    "scripts/review/r48-playtest-simulation.ts",
+    "test/rogue-r48.test.ts"
   ]
 }

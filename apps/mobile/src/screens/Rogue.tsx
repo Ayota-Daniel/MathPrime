@@ -35,6 +35,7 @@ import {
 import { NativeExtras, NativeDiagnostics } from "../rogue/Extras";
 import { s } from "../rogue/styles";
 import { NativePlaytestExport } from "../rogue/PlaytestExport";
+import { NativeBuildOptions } from "../rogue/BuildOptions";
 
 type Confirm = {
   title: string;
@@ -153,7 +154,7 @@ export function Rogue({
       <StatusBar style={inRun ? "light" : "dark"} />
       <View style={s.header}>
         <Text accessibilityRole="header" style={[s.brand, inRun && s.onNight, { flex: 1 }]}>
-          {view.playtestR47 ? "Rogue · R4.7" : playing ? "Rogue" : "MathPrime · Rogue"}
+          {view.playtestR48 ? "Rogue · R4.8B" : view.playtestR47 ? "Rogue · R4.7" : playing ? "Rogue" : "MathPrime · Rogue"}
         </Text>
         {playing && (
           <Button label="Détails" compact onPress={() => setDetails(true)} />
@@ -247,6 +248,9 @@ export function Rogue({
           {view.screen === "reward" && (
             <NativeRewards view={view} disabled={disabled} send={send} />
           )}
+          {view.screen === "build-choice" && (
+            <NativeBuildOptions view={view} disabled={disabled} choose={(id) => send({ type: "choose-build", id })} />
+          )}
           {view.screen === "victory" && (
             <NativeVictory view={view} disabled={disabled} send={send} />
           )}
@@ -267,8 +271,9 @@ export function Rogue({
           {view.screen !== "home" && !playing && (
             <NativeBuild view={view} disabled={disabled} send={send} />
           )}
-          {view.playtestR47 && inRun && !playing && (
-            <Button label="Partager les mesures R4.7" onPress={() => void shareDiagnostics()} disabled={disabled} />
+          {view.playtestR47 && inRun && !playing && view.screen !== "build-choice" && (
+            <Button label={view.playtestR48 ? "Partager les mesures R4.8B" : "Partager les mesures R4.7"}
+              onPress={() => void shareDiagnostics()} disabled={disabled} />
           )}
           {controller.isActive() && !playing && (
             <Button

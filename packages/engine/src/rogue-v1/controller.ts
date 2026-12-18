@@ -1,9 +1,10 @@
 import { humanPlaytestReport } from "./human-playtest";
 import type { HumanFeedback } from "./human-playtest";
-import { isCatalogueRuleset, LEGACY_ROGUE_RULESET, ROGUE_RULESET } from "./contracts";
+import { isCatalogueRuleset, LEGACY_ROGUE_RULESET, R48_RULESET, ROGUE_RULESET } from "./contracts";
 import type { EncounterConstraint } from "./r47/spec";
-import { R47C_ENGINE } from "./r47/spec-c";
-import { constraintStatus, MAX_ROGUE_EXPRESSION_LENGTH, preservesProofLimit } from "./r47/answer";
+import { constraintStatus, describeConstraint, hasFragmentHints, MAX_ROGUE_EXPRESSION_LENGTH, preservesProofLimit } from "./r47/answer";
+import { mathBuildById } from "./r48/registry";
+import type { MathBuildOffer } from "./r48/choices";
 import { fragmentHint } from "./hints";
 import { archiveRun, appendArchives, isConcluded } from "./run-history";
 import type { RunArchive } from "./run-history";
@@ -37,6 +38,7 @@ export type RogueAction =
     }
   | { type: "submit"; expression: string }
   | { type: "choose"; index: number }
+  | { type: "choose-build"; id: string }
   | { type: "delete-archive"; id: string };
 export type RogueIntroduction =
   "run" | "act" | "boss" | "survival" | "changes" | null;
@@ -71,6 +73,9 @@ export interface RogueResultView {
 }
 export interface RogueView {
   playtestR47?: boolean;
+  playtestR48?: boolean;
+  buildOptions?: BuildOption[];
+  activeBuildName?: string;
   history: RunArchive[];
   diagnostics: RuleViolation[];
   revision: number;
@@ -106,6 +111,17 @@ export interface RogueView {
   endCause: string | null;
   nextSeconds: number;
 }
+export interface BuildOption extends MathBuildOffer {
+  name: string;
+  family: string;
+  rules: string[];
+  example: string;
+  target: number;
+}
+
+export const buildTransitionLabels: Record<MathBuildOffer["transition"], string> = {
+  start: "Adopter", keep: "Conserver", evolve: "Faire évoluer", replace: "Remplacer",
+};
 const EMPTY_VIEW: RogueView = {
   history: [],
   diagnostics: [],
@@ -188,7 +204,7 @@ export class RogueController {
         (() => `rogue-${Date.now()}-${Math.random().toString(36).slice(2)}`),
     };
     this.hydrated = !adapter;
-    this.view = { ...EMPTY_VIEW, hydrated: this.hydrated, ...(isCatalogueRuleset(newRuleset) && { playtestR47: true }) };
+    this.view = { ...EMPTY_VIEW, hydrated: this.hydrated, ...this.playtestFlags() };
   }
   attach(): void {
     this.connected = true;
@@ -510,7 +526,9 @@ export class RogueController {
         ? `soumettre ${action.expression}`
         : action.type === "choose"
           ? `choisir ${action.index}`
-          : commands[action.type];
+          : action.type === "choose-build"
+            ? `batir ${action.id}`
+            : commands[action.type];
     this.durable!.command(command);
     if (
       action.type === "submit" &&
@@ -578,7 +596,7 @@ export class RogueController {
   private project(): RogueView {
     const session = this.session;
     const persistence = {
-      ...(isCatalogueRuleset(this.newRuleset) && { playtestR47: true }),
+      ...this.playtestFlags(),
       history: JSON.parse(JSON.stringify(this.history)) as RunArchive[],
       diagnostics: this.inputDiagnostics,
       hydrated: this.hydrated,
@@ -603,7 +621,7 @@ export class RogueController {
       };
     const run = session.run;
     const attempt = session.attempts[session.attempts.length - 1];
-    const phase = phaseAt(attempt?.stage ?? run.stage, run.config);
+    const phase = phaseAt(session.screen === "build-choice" ? run.stage : attempt?.stage ?? run.stage, run.config);
     const reward = [...run.events]
       .reverse()
       .find((event) => event.type === "reward");
@@ -611,6 +629,16 @@ export class RogueController {
       { points: number; hintRecharge?: number } | undefined;
     return {
       ...persistence,
+      ...(run.config.r48 && {
+        activeBuildName: mathBuildById.get(run.config.r48.buildId ?? "")?.name,
+        buildOptions: (run.buildOffers ?? []).map((offer) => {
+          const build = mathBuildById.get(offer.id)!;
+          return {
+            ...offer, name: build.name, family: build.family, rules: build.clauses.map(describeConstraint),
+            example: build.example.replace(/\*/g, "×").replace(/-/g, "−"), target: build.exampleTarget,
+          };
+        }),
+      }),
       revision: this.revision,
       screen: session.screen,
       seed: session.seed,
@@ -678,7 +706,7 @@ export class RogueController {
           : null,
       hintMessages: [...(attempt?.hints ?? [])],
       canRevealHint: session.screen === "playing" && run.hints > 0 &&
-        (run.current?.r47?.engine === R47C_ENGINE ? fragmentHint(run.current, run.hintsUsed) !== null : run.hintsUsed < 3),
+        (run.current && hasFragmentHints(run.current.r47?.engine) ? fragmentHint(run.current, run.hintsUsed) !== null : run.hintsUsed < 3),
       message: this.message,
       officialVictory: run.officialVictory,
       defeatedBosses: [...run.defeatedBosses],
@@ -687,6 +715,12 @@ export class RogueController {
         .length,
       endCause: run.endCause,
       nextSeconds: run.nextSeconds,
+    };
+  }
+  private playtestFlags(): Pick<RogueView, "playtestR47" | "playtestR48"> {
+    return {
+      ...(isCatalogueRuleset(this.newRuleset) && { playtestR47: true }),
+      ...(this.newRuleset === R48_RULESET && { playtestR48: true }),
     };
   }
   private projectPuzzle(): RoguePuzzleView | null {
