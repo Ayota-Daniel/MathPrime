@@ -271,8 +271,9 @@ export function Rogue({
           {view.screen !== "home" && !playing && (
             <NativeBuild view={view} disabled={disabled} send={send} />
           )}
-          {view.playtestR47 && inRun && !playing && (
-            <Button label="Partager les mesures R4.7" onPress={() => void shareDiagnostics()} disabled={disabled} />
+          {view.playtestR47 && inRun && !playing && view.screen !== "build-choice" && (
+            <Button label={view.playtestR48 ? "Partager les mesures R4.8B" : "Partager les mesures R4.7"}
+              onPress={() => void shareDiagnostics()} disabled={disabled} />
           )}
           {controller.isActive() && !playing && (
             <Button

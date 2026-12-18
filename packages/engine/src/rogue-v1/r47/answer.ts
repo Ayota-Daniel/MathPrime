@@ -32,7 +32,7 @@ export function describeConstraint(rule: Constraint): string {
       if (rule.min !== undefined && rule.max !== undefined) return `${symbol} : ${rule.min} à ${rule.max}`;
       return rule.min !== undefined ? `${symbol} : au moins ${rule.min}` : `${symbol} : au plus ${rule.max}`;
     }
-    case 'compare': return `Nombre de ${displaySymbol(rule.left)} ${rule.relation} nombre de ${displaySymbol(rule.right)}`;
+    case 'compare': return `Nombre de ${displaySymbol(rule.left)} ${rule.relation.replace('>=', '≥').replace('<=', '≤').replace('!=', '≠')} nombre de ${displaySymbol(rule.right)}`;
     case 'first-digit': return `Premier chiffre : ${rule.digit}`;
     case 'last-digit': return `Dernier chiffre : ${rule.digit}`;
     case 'first-operator': return `Première opération : ${displaySymbol(rule.operator)}`;

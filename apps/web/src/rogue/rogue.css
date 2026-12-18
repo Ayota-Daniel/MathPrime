@@ -765,6 +765,9 @@
 .rogue-build-options h2 {
   margin: 0;
 }
+.rogue-build-options .rogue-constraints {
+  display: grid;
+}
 .rogue-build-options button {
   align-self: flex-start;
 }

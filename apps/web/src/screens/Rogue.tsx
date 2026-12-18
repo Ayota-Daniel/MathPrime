@@ -175,8 +175,10 @@ export function Rogue() {
         )}
         <RogueDiagnostics errors={view.diagnostics} />
         {view.storageNotice && <p role="status">{view.storageNotice}</p>}
-        {view.playtestR47 && hasRun && view.screen !== "playing" && (
-          <Button onClick={downloadDiagnostics}>Télécharger les mesures R4.7</Button>
+        {view.playtestR47 && hasRun && view.screen !== "playing" && view.screen !== "build-choice" && (
+          <Button onClick={downloadDiagnostics}>
+            Télécharger les mesures {view.playtestR48 ? "R4.8B" : "R4.7"}
+          </Button>
         )}
         <div
           className={
