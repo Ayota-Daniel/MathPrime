@@ -3,9 +3,22 @@ import { evaluateParsed, parseExpression } from '../../math/grammar';
 import { expressionValue, inspectExpression } from '../math';
 import type { Puzzle, Solution } from '../model';
 import type { EncounterConstraint } from './spec';
+import { R47C_ENGINE } from './spec-c';
 import type { Constraint } from '../../math/constraints';
 
 const displaySymbol = (symbol: string | number) => symbol === '*' ? '×' : symbol === '-' ? '−' : String(symbol);
+// Existing input fields and the durable journal accept 150 characters. An
+// alternating expression of 75 operands uses 149 characters.
+export const MAX_ROGUE_EXPRESSION_LENGTH = 150;
+const MAX_PLAYED_OPERANDS = 75;
+
+export function preservesProofLimit(puzzle: Puzzle): boolean {
+  return Boolean(puzzle.r47 && puzzle.r47.engine !== R47C_ENGINE);
+}
+
+export function exceedsTechnicalLimit(expression: string, puzzle: Puzzle): boolean {
+  return puzzle.r47?.engine === R47C_ENGINE && expression.length > MAX_ROGUE_EXPRESSION_LENGTH;
+}
 export function describeConstraint(rule: Constraint): string {
   switch (rule.type) {
     case 'count': {
@@ -39,7 +52,8 @@ export function inspectPuzzleExpression(expression: string, puzzle: Puzzle, lega
   const proof = puzzle.r47;
   if (!proof) return inspectExpression(expression, puzzle.rules, legacyMagnitude);
   const parsed = parseExpression(expression);
-  if (!parsed || parsed.digits.length > proof.maxOperands ||
+  const maximumOperands = preservesProofLimit(puzzle) ? proof.maxOperands : MAX_PLAYED_OPERANDS;
+  if (!parsed || parsed.digits.length > maximumOperands ||
     !parsed.digits.every((digit) => puzzle.rules.numbers.includes(digit)) ||
     !parsed.operators.every((op) => puzzle.rules.operations.includes(op)) ||
     !evaluateParsed(parsed, proof.magnitude).withinMagnitude ||

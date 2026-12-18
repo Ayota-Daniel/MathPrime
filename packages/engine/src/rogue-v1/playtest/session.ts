@@ -1,7 +1,7 @@
 import { Generator } from '../generator';
 import type { RogueGenerator } from '../generator';
 import { CatalogueGenerator } from '../r47/catalogue';
-import { inspectPuzzleExpression, puzzleValue } from '../r47/answer';
+import { exceedsTechnicalLimit, inspectPuzzleExpression, MAX_ROGUE_EXPRESSION_LENGTH, puzzleValue } from '../r47/answer';
 import { starsFor } from '../cards';
 import { DEFAULT_CONFIG, phaseAt, random } from '../model';
 import type { GenerationProfile } from '../difficulty';
@@ -58,7 +58,7 @@ export class PlaytestSession {
     diagnosticNow: () => number = Date.now,
   ) {
     this.seed = seed >>> 0;
-    this.generator = profile === 'r4.7' ? new CatalogueGenerator(diagnosticNow) : new Generator(profile);
+    this.generator = profile === 'r4.7' ? new CatalogueGenerator(diagnosticNow, config.r47?.engine) : new Generator(profile);
     this.run = newRun(seed, config);
     this.initialConfig = this.run.config;
     this.beganAt = clock.now();
@@ -196,13 +196,17 @@ export class PlaytestSession {
   }
   private submit(argument: string): void {
     const expression = argument.replace(/\s/g, '').replace(/×/g, '*').replace(/−/g, '-');
+    const puzzle = this.run.current!;
+    if (exceedsTechnicalLimit(expression, puzzle)) {
+      this.message = `Expression trop longue : ${MAX_ROGUE_EXPRESSION_LENGTH} caractères maximum. Aucune réponse soumise.`;
+      return;
+    }
     if (!/^[1-9](?:[+*\-][1-9])*$/.test(expression)) {
       this.message = 'Syntaxe invalide : soumettre 3+5*7 (chiffres isolés, sans parenthèses). Aucune réponse soumise.';
       return;
     }
     this.pendingAttempt!.expression = expression;
     const previous = this.run;
-    const puzzle = previous.current!;
     this.pendingAttempt!.value = puzzleValue(expression, puzzle);
     const inspected = inspectPuzzleExpression(expression, puzzle, previous.config.search.magnitude);
     this.run = transition(this.run, { type: 'submit', expression }, this.generator);

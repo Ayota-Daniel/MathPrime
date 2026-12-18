@@ -73,14 +73,13 @@ export function Rogue({
     await perform({ type: "new", seed: value, replace: true });
   }
   function send(action: RogueAction) {
-    if (
-      action.type === "new" &&
-      (view.hasSaved || view.storageNotice || controller.isActive())
-    ) {
+    if (action.type === "new" && disabled) return;
+    if (action.type === "new" && view.replacement) {
       setConfirm({
         title: "Remplacer la session ?",
-        message:
-          "La run actuelle sera archivée avant son remplacement. Une partie inachevée sera marquée interrompue.",
+        message: view.replacement === "unreadable"
+          ? "Cette sauvegarde est illisible ou incompatible. La remplacer effacera cette session. Les archives restent disponibles."
+          : "La run actuelle sera archivée avant son remplacement. Une partie inachevée sera marquée interrompue.",
         confirmLabel: "Remplacer",
         danger: true,
         onConfirm: () => {

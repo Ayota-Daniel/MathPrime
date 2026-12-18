@@ -233,8 +233,9 @@ export function RogueResult({ view, busy, send }: Actions) {
         </div>
       </dl>
       <p className="rogue-footnote">
-        Minimum connu sous vos contraintes et dans les bornes du solveur. La
-        solution n’est pas révélée.
+        Minimum connu sous vos contraintes et dans les bornes du solveur.
+        {!view.hintMessages.some((hint) => hint.startsWith("Solution optimale :")) &&
+          " La solution n’est pas révélée."}
       </p>
       {result.bossReward !== null && (
         <p className="rogue-boss-reward">

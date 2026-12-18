@@ -41,7 +41,7 @@ export function constraints(
     list.push(`Maximum ${puzzle.rules.maxMultiplications} multiplication(s)`);
   if (puzzle.constraints) {
     list = constraintStatus("", puzzle.constraints).map(({ label }) => label);
-    list.push(`Maximum ${puzzle.maximumOperands} chiffres`);
+    if (puzzle.maximumOperands) list.push(`Maximum ${puzzle.maximumOperands} chiffres`);
   }
   if (puzzle.minimumStars > 1)
     list.push(

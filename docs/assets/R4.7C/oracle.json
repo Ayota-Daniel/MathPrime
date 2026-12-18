@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "universe": {
+    "enumerated": 14998269,
+    "inMagnitude": 14723238,
+    "targetRecords": 7557502
+  },
+  "pools": 558,
+  "rows": 14535,
+  "minRows": 7,
+  "rowsHistogram": {
+    "7": 3,
+    "8": 11,
+    "9": 15,
+    "10": 8,
+    "11": 7,
+    "12": 4,
+    "13": 6,
+    "14": 5,
+    "15": 6,
+    "16": 20,
+    "17": 22,
+    "18": 18,
+    "19": 8,
+    "20": 32,
+    "21": 8,
+    "22": 12,
+    "23": 7,
+    "24": 21,
+    "26": 5,
+    "27": 1,
+    "28": 3,
+    "29": 14,
+    "31": 10,
+    "32": 312
+  },
+  "families": {
+    "fenêtre compatible": 50,
+    "premiers arbitrages": 58,
+    "soustractions bornées": 82,
+    "écho des chiffres": 84,
+    "multiplications mesurées": 82,
+    "signes alternés": 82,
+    "comparaison des signes": 66,
+    "ordre des opérations": 54
+  },
+  "pool": {
+    "rawMedian": 40,
+    "admissibleMedian": 35,
+    "embeddedMedian": 32,
+    "admissibleBelow16": 65
+  },
+  "targetsAtMost50Share": 0.303,
+  "hints": {
+    "first": {},
+    "firstRedundantWithVisibleConstraintsAndLength": 0,
+    "examples": [],
+    "remainingOptimaAfterSecond": {},
+    "remainingOptimaAfterThird": {
+      "unique": 0
+    }
+  },
+  "failures": [],
+  "ms": 50389
+}

@@ -1,0 +1,40 @@
+{
+  "midCampaign": {
+    "totalPssKiB": 203854,
+    "totalRssKiB": 320320,
+    "frames": 2016,
+    "jankyFrames": 1944,
+    "frameP50Ms": 28,
+    "frameP95Ms": 40,
+    "frameP99Ms": 53
+  },
+  "afterSurvival": {
+    "totalPssKiB": 211376,
+    "totalRssKiB": 329340,
+    "frames": 6457,
+    "jankyFrames": 6238,
+    "frameP50Ms": 30,
+    "frameP95Ms": 42,
+    "frameP99Ms": 53
+  },
+  "catalogueDiagnostics": {
+    "engine": "r4.7a-exact/catalogue-2",
+    "selections": 22,
+    "decodes": 19,
+    "evictions": 18,
+    "estimatedBytes": 1206760,
+    "peakEstimatedBytes": 1206760,
+    "limitBytes": 1600000,
+    "samples": 22,
+    "p50Ms": 0.2887789998203516,
+    "p95Ms": 0.5632179998792708,
+    "p99Ms": 1.9742930000647902,
+    "maxMs": 1.9742930000647902,
+    "contract": "rogue-v1-r4.7-2",
+    "stage": 19,
+    "screen": "ended",
+    "pool": null,
+    "family": null,
+    "refusals": []
+  }
+}

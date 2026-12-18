@@ -592,3 +592,57 @@ test("R3.2.2: historical saves remain untouched until a confirmed replacement", 
   delete legacy.ruleset;
   assert.equal(validateRogueSave(legacy).status, "incompatible");
 });
+
+test("R4.7C: replacement is decided after hydration and only a resumable save prompts", async () => {
+  const f = await fixture();
+  assert.equal(f.view().replacement, null);
+  await f.send({ type: "new", seed: 42 });
+  assert.equal(f.view().replacement, "resumable");
+  const saved = JSON.stringify(f.shared.values.get(ROGUE_STORE_KEY));
+  f.controller.dispose();
+
+  const controller = new RogueController(f.clock, f.shared.adapter, {
+    civilNow: () => f.clock.civil,
+    newId: () => "replacement-test",
+  });
+  const view = controller.getSnapshot;
+  const send = (action: RogueAction) => controller.dispatch(action, view().revision);
+  assert.equal(view().hydrated, false);
+  await send({ type: "new", seed: 7 });
+  await controller.hydrate();
+  assert.equal(view().replacement, "resumable");
+  await send({ type: "new", seed: 7 });
+  assert.equal(view().screen, "home");
+  assert.equal(JSON.stringify(f.shared.values.get(ROGUE_STORE_KEY)), saved);
+  await send({ type: "continue" });
+  await send({ type: "abandon" });
+  assert.equal(view().replacement, null);
+  await send({ type: "home" });
+  await send({ type: "new", seed: 7 });
+  assert.equal(view().screen, "preparation");
+  assert.equal(view().seed, 7);
+  assert.equal(view().history.length, 1);
+  assert.equal(view().history[0].status, "abandoned");
+  controller.dispose();
+});
+
+test("R4.7C: an invalid active entry needs consent and a read error blocks even a confirmed write", async () => {
+  const shared = memory();
+  const corrupt = { version: 1, active: { invalid: true }, activeArchived: false, archives: [] };
+  shared.values.set(ROGUE_STORE_KEY, corrupt);
+  const f = await fixture(shared);
+  assert.equal(f.view().replacement, "unreadable");
+  await f.send({ type: "new", seed: 42 });
+  assert.deepEqual(shared.values.get(ROGUE_STORE_KEY), corrupt);
+  await f.send({ type: "new", seed: 42, replace: true });
+  assert.equal(f.view().screen, "preparation");
+  f.controller.dispose();
+
+  const unparseable = { version: 1 };
+  shared.values.set(ROGUE_STORE_KEY, unparseable);
+  const blocked = await fixture(shared);
+  assert.match(blocked.view().storageError, /Impossible de lire/);
+  await blocked.send({ type: "new", seed: 42, replace: true });
+  assert.deepEqual(shared.values.get(ROGUE_STORE_KEY), unparseable);
+  blocked.controller.dispose();
+});

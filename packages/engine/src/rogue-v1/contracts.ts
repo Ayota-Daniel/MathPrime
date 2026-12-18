@@ -1,7 +1,9 @@
 import type { Config } from "./model";
 import type { GenerationProfile } from "./difficulty";
 import { R47_ENGINE, R47_RULESET, R47_SEARCH } from "./r47/spec";
+import { R47C_ENGINE, R47C_RULESET } from "./r47/spec-c";
 export { R47_RULESET } from "./r47/spec";
+export { R47C_RULESET } from "./r47/spec-c";
 
 export const LEGACY_ROGUE_RULESET = "rogue-v1-r3.2.2-1";
 export const ROGUE_RULESET = "rogue-v1-r4.2-1";
@@ -36,17 +38,28 @@ const CONTRACT_CONFIG: Config = {
   },
 };
 export function supportedRuleset(value: unknown): value is string {
-  return value === LEGACY_ROGUE_RULESET || value === ROGUE_RULESET || value === R47_RULESET;
+  return value === LEGACY_ROGUE_RULESET || value === ROGUE_RULESET || isCatalogueRuleset(value);
 }
+
+export function isCatalogueRuleset(value: unknown): boolean {
+  return value === R47_RULESET || value === R47C_RULESET;
+}
+
+export function playtestRuleset(flag: unknown): string | undefined {
+  if (flag === "r4.7c") return R47C_RULESET;
+  if (flag === "r4.7") return R47_RULESET;
+  return undefined;
+}
+
 export function rulesContract(ruleset: string): {
   generation: GenerationProfile | "r4.7";
   config: Config;
 } {
   if (!supportedRuleset(ruleset)) throw new Error("unsupported-ruleset");
   const config = JSON.parse(JSON.stringify(CONTRACT_CONFIG)) as Config;
-  if (ruleset === R47_RULESET) {
+  if (isCatalogueRuleset(ruleset)) {
     config.search = { ...R47_SEARCH };
-    config.r47 = { engine: R47_ENGINE, bossHintRecharge: true, progressiveHints: true };
+    config.r47 = { engine: ruleset === R47C_RULESET ? R47C_ENGINE : R47_ENGINE, bossHintRecharge: true, progressiveHints: true };
     return { generation: "r4.7", config };
   }
   return {

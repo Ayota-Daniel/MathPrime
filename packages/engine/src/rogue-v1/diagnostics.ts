@@ -2,7 +2,7 @@ import { logicalErrors } from "./math";
 import { starsFor } from "./cards";
 import type { Puzzle, Rules } from "./model";
 import { expressionValue } from "./math";
-import { constraintStatus } from "./r47/answer";
+import { constraintStatus, preservesProofLimit } from "./r47/answer";
 
 export type RuleViolation =
   | { code: "syntax" | "configuration" }
@@ -120,7 +120,8 @@ export function puzzleViolations(expression: string, puzzle: Puzzle, magnitude: 
   const errors = expressionViolations(expression, puzzle.rules, proof?.magnitude ?? magnitude);
   if (!proof || errors.length) return errors;
   const operands = (expression.length + 1) / 2;
-  if (operands > proof.maxOperands) errors.push({ code: "operand-limit", used: operands, allowed: proof.maxOperands });
+  if (preservesProofLimit(puzzle) && operands > proof.maxOperands)
+    errors.push({ code: "operand-limit", used: operands, allowed: proof.maxOperands });
   for (const constraint of constraintStatus(expression, proof.constraints))
     if (constraint.satisfied === false) errors.push({ code: "encounter-constraint", label: constraint.label });
   return errors;

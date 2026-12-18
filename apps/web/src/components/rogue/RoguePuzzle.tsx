@@ -15,7 +15,7 @@ import type { ExpressionAction, Rules } from "@shortest/engine/rogue-v1";
 import { Button } from "../ui";
 import { ActiveEffects } from "./RogueCards";
 import type { RogueView, WebAction, WebPuzzle } from "../../rogue/controller";
-import { constraintStatus } from "@shortest/engine/rogue-v1/controller";
+import { constraintStatus, MAX_ROGUE_EXPRESSION_LENGTH } from "@shortest/engine/rogue-v1/controller";
 
 export const BOSS_NAMES = [
   "Le Gardien du rythme",
@@ -40,7 +40,7 @@ function PuzzleConstraints({ puzzle }: { puzzle: WebPuzzle }) {
     );
   if (puzzle.constraints) {
     constraints = constraintStatus("", puzzle.constraints).map(({ label }) => label);
-    constraints.push(`Maximum ${puzzle.maximumOperands} chiffres`);
+    if (puzzle.maximumOperands) constraints.push(`Maximum ${puzzle.maximumOperands} chiffres`);
   }
   if (puzzle.minimumStars > 1)
     constraints.push(
@@ -283,7 +283,7 @@ export function RogueExpressionInput({
           autoComplete="off"
           autoCapitalize="off"
           spellCheck={false}
-          maxLength={150}
+          maxLength={MAX_ROGUE_EXPRESSION_LENGTH}
           value={input}
           onChange={(event) => {
             const { value, selectionStart, selectionEnd } = event.currentTarget;
@@ -342,12 +342,17 @@ export function RogueExpressionInput({
         )}
       </div>
       <div className="rogue-controls">
+        {game && input.length >= MAX_ROGUE_EXPRESSION_LENGTH - 1 && (
+          <p role="status">Limite de saisie atteinte. Vous pouvez encore corriger ou valider votre expression.</p>
+        )}
         {encounter?.constraints && (
           <ul className="rogue-constraints" aria-label="Obligations de l’expression">
             {constraintStatus(normalized, encounter.constraints).map(({ label, satisfied }) => (
               <li key={label}>{satisfied === null ? "·" : satisfied ? "✓" : "○"} {label}</li>
             ))}
-            <li>{(normalized.length + 1) / 2 > encounter.maximumOperands! ? "○" : "·"} Maximum {encounter.maximumOperands} chiffres</li>
+            {encounter.maximumOperands && (
+              <li>{digitCount > encounter.maximumOperands ? "○" : "·"} Maximum {encounter.maximumOperands} chiffres</li>
+            )}
           </ul>
         )}
         <RogueKeypad
@@ -362,7 +367,7 @@ export function RogueExpressionInput({
             <Button
               type="button"
               className="rogue-hint-button"
-              disabled={busy || game.view.hints === 0 || game.view.hintMessages.length >= 3}
+              disabled={busy || !game.view.canRevealHint}
               icon={<Lightbulb size={20} />}
               aria-describedby="rogue-hint-cost"
               sound={null}
@@ -385,7 +390,7 @@ export function RogueExpressionInput({
         {game && (
           <div className="rogue-hints">
             <small id="rogue-hint-cost">
-              Indice partiel · −15 % au score de ce puzzle. Le temps continue.
+              Chaque indice coûte 15 % du score initial du puzzle. Le temps continue.
             </small>
             <ul aria-live="polite">
               {game.view.hintMessages.map((message) => (
