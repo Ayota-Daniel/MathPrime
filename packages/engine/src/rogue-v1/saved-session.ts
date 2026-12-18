@@ -4,7 +4,7 @@ import { PlaytestSession } from "./playtest/session";
 
 export const ROGUE_SAVE_KEY = "shortest:rogue:session";
 export const ROGUE_SAVE_VERSION = 2;
-export { ROGUE_RULESET, LEGACY_ROGUE_RULESET } from "./contracts";
+export { ROGUE_RULESET, LEGACY_ROGUE_RULESET, R47_RULESET } from "./contracts";
 import { ROGUE_RULESET, rulesContract, supportedRuleset } from "./contracts";
 export interface JournalEntry {
   at: number;
@@ -71,6 +71,7 @@ export class DurableSession {
       },
       contract.generation,
       contract.config,
+      () => env.clock.now(),
     );
     this.replaying = false;
   }
@@ -157,9 +158,11 @@ export class DurableSession {
             rules: run.current.rules,
             seconds: run.current.seconds,
             minimumStars: run.current.minimumStars,
+            ...(run.current.r47 && { proof: run.current.r47 }),
           }
         : null,
       elapsed: run.elapsed,
+      ...(run.config.r47 && { revealedHints: [...(attempt?.hints ?? [])] }),
       attempt: attempt
         ? {
             expression: attempt.expression,

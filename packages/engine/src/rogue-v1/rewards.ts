@@ -1,7 +1,7 @@
 import { acquire, BALANCE, CARDS, eligibility } from './cards';
 import { phaseAt, random, totalStages } from './model';
 import type { CardId, Effect, Offer, Resources, Run } from './model';
-import type { Generator } from './generator';
+import type { RogueGenerator } from './generator';
 
 export function applyOffer(run: Run, offer: Offer): Resources {
   let resources: Resources = { lives: run.lives, hints: run.hints, effects: run.effects.map(effect => ({ ...effect })) };
@@ -19,8 +19,9 @@ export function applyOffer(run: Run, offer: Offer): Resources {
  * Each assumed successful phase advances success-duration effects; failures only advance attempt effects.
  * This is a preflight for the current build, never a promise about future unchosen cards.
  */
-export function futureErrors(run: Run, effects: Effect[], generator: Generator): string[] {
-  const end = Math.max(totalStages(run.config) + 4, run.stage + 4);
+export function futureErrors(run: Run, effects: Effect[], generator: RogueGenerator): string[] {
+  const horizon = generator.covers ? 12 : 4;
+  const end = Math.max(totalStages(run.config) + horizon, run.stage + horizon);
   for (let stage = run.stage; stage < end; stage++) {
     const successes = stage - run.stage;
     for (let failures = 0; failures <= 3; failures++) {
@@ -28,7 +29,12 @@ export function futureErrors(run: Run, effects: Effect[], generator: Generator):
         const elapsed = CARDS[effect.id].expiresOn === 'success' ? successes : successes + failures;
         return { ...effect, remaining: effect.remaining === null ? null : effect.remaining - elapsed };
       }).filter(effect => effect.remaining === null || effect.remaining > 0);
-      const pool = generator.pool(run.config, future, phaseAt(stage, run.config));
+      const phase = phaseAt(stage, run.config);
+      if (generator.covers) {
+        if (!generator.covers(run.config, future, phase)) return [`future-stage:${stage}`, 'catalogue-incompatible'];
+        continue;
+      }
+      const pool = generator.pool(run.config, future, phase);
       if (pool.candidates.length < run.config.minimumTargets || pool.diagnostics.some(error => error.includes('incomplete') || error.includes('exhausted'))) {
         return [`future-stage:${stage}`, ...pool.diagnostics];
       }
@@ -36,7 +42,7 @@ export function futureErrors(run: Run, effects: Effect[], generator: Generator):
   }
   return [];
 }
-export function draft(run: Run, major: boolean, generator: Generator): { offers: Offer[]; seed: number; rejected: { id: string; reasons: string[] }[] } {
+export function draft(run: Run, major: boolean, generator: RogueGenerator): { offers: Offer[]; seed: number; rejected: { id: string; reasons: string[] }[] } {
   const candidates: Offer[] = [];
   const rejected: { id: string; reasons: string[] }[] = [];
   for (const definition of Object.values(CARDS)) {

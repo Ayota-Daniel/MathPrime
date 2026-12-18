@@ -1,4 +1,5 @@
-import { developmentStorage } from "@shortest/engine/rogue-v1/storage";
+import { developmentStorage, r47PlaytestStorage } from "@shortest/engine/rogue-v1/storage";
+import { R47_RULESET } from "@shortest/engine/rogue-v1/persistence";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RogueWebController } from "./controller";
 import type { WebAction } from "./controller";
@@ -7,6 +8,7 @@ import { rogueSoundCue } from "@shortest/engine/sound";
 import { audio } from "../lib/audio";
 
 export function useRogueSession() {
+  const playtest = import.meta.env.VITE_ROGUE_PLAYTEST === "r4.7";
   const [controller] = useState(
     () =>
       new RogueWebController(
@@ -16,9 +18,10 @@ export function useRogueSession() {
             window.setTimeout(callback, milliseconds),
           cancel: (handle) => window.clearTimeout(handle as number),
         },
-        import.meta.env?.DEV ? developmentStorage(rogueWebStorage) : rogueWebStorage,
+        playtest ? r47PlaytestStorage(rogueWebStorage) : import.meta.env?.DEV ? developmentStorage(rogueWebStorage) : rogueWebStorage,
         { newId: () => crypto.randomUUID() },
-        import.meta.env?.DEV ? undefined : () => crypto.getRandomValues(new Uint32Array(1))[0],
+        !playtest && import.meta.env?.DEV ? undefined : () => crypto.getRandomValues(new Uint32Array(1))[0],
+        playtest ? R47_RULESET : undefined,
       ),
   );
   const view = useSyncExternalStore(

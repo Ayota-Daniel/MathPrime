@@ -16,8 +16,10 @@ import type {
   RogueView,
 } from "@shortest/engine/rogue-v1/controller";
 import { Button, Tile } from "./ui";
+import { s } from "./styles";
 import { editExpression } from "@shortest/engine/rogue-v1";
 import type { ExpressionAction, Rules } from "@shortest/engine/rogue-v1";
+import { constraintStatus } from "@shortest/engine/rogue-v1/controller";
 
 export function NativeExpressionInput({
   rules,
@@ -26,6 +28,7 @@ export function NativeExpressionInput({
   onEdit,
   practice = false,
   hintButton,
+  encounter,
 }: {
   rules: Rules;
   busy: boolean;
@@ -33,6 +36,7 @@ export function NativeExpressionInput({
   onEdit?: (expression: string) => void;
   practice?: boolean;
   hintButton?: ReactNode;
+  encounter?: NonNullable<RogueView["puzzle"]>;
 }) {
   const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
   useEffect(() => {
@@ -170,6 +174,14 @@ export function NativeExpressionInput({
           curseur ; Sélectionner étend le segment à corriger.
         </Text>
       )}
+      {encounter?.constraints && (
+        <View style={s.chips}>
+          {constraintStatus(normalized, encounter.constraints).map(({ label, satisfied }) => (
+            <Text key={label} style={s.chipRule}>{satisfied === null ? "·" : satisfied ? "✓" : "○"} {label}</Text>
+          ))}
+          <Text style={s.chipRule}>Maximum {encounter.maximumOperands} chiffres</Text>
+        </View>
+      )}
       <View
         collapsable={false}
         pointerEvents={busy ? "none" : "auto"}
@@ -244,6 +256,7 @@ export function RogueInput({
   return (
     <NativeExpressionInput
       rules={view.puzzle!.rules}
+      encounter={view.puzzle!}
       busy={busy}
       onSubmit={(expression) => send({ type: "submit", expression })}
       hintButton={
@@ -253,7 +266,7 @@ export function RogueInput({
           label={`Indice (${view.hints})`}
           accessibilityLabel={`Indice partiel · ${view.hints} restant(s)`}
           accessibilityHint="Moins 15 % au score de ce puzzle ; le temps continue."
-          disabled={busy || view.hints === 0}
+          disabled={busy || view.hints === 0 || view.hintMessages.length >= 3}
           sound={null}
           onPress={onHint}
         />

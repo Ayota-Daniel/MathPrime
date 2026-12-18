@@ -27,6 +27,12 @@ export interface Pool {
   rawCandidates?: number;
   progressionFallback?: boolean;
 }
+export interface RogueGenerator {
+  generate: Generator["generate"];
+  pool: Generator["pool"];
+  /** Fast admission check for a catalogue with pre-certified pools. */
+  covers?(config: Config, effects: Effect[], phase: Phase): boolean;
+}
 /** Cache belongs to a simulation/session; no global mutable state or system clock. */
 export class Generator {
   private cache = new Map<string, SearchResult>();

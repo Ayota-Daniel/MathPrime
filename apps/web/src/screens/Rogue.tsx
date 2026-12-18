@@ -102,6 +102,16 @@ export function Rogue() {
     }
   }
   const hasRun = view.screen !== "home";
+  function downloadDiagnostics() {
+    const report = controller.exportRuntimeDiagnostics();
+    if (!report) return;
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }));
+    link.href = url;
+    link.download = "mathprime-r47-mesures.json";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
   const playtestExport = import.meta.env?.DEV && view.hasSaved && (
     <RoguePlaytestExport
       report={controller.exportPlaytest}
@@ -122,7 +132,7 @@ export function Rogue() {
               <Swords size={22} aria-hidden="true" />
             )}
           </span>
-          <span>{hasRun ? "Rogue" : "MathPrime"}</span>
+          <span>{view.playtestR47 ? "Rogue · R4.7" : hasRun ? "Rogue" : "MathPrime"}</span>
         </Link>
         {controller.isActive() ? (
           <button
@@ -166,6 +176,9 @@ export function Rogue() {
         )}
         <RogueDiagnostics errors={view.diagnostics} />
         {view.storageNotice && <p role="status">{view.storageNotice}</p>}
+        {view.playtestR47 && hasRun && view.screen !== "playing" && (
+          <Button onClick={downloadDiagnostics}>Télécharger les mesures R4.7</Button>
+        )}
         <div
           className={
             hasRun

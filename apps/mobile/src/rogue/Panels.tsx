@@ -51,7 +51,7 @@ export function NativeHome({ view, disabled, send }: PanelProps) {
         <View style={s.card}>
           <Text style={s.title}>Votre dernière run</Text>
           <Text style={s.body}>
-            {__DEV__ && `Graine ${view.savedSummary?.seed} · `} {view.savedSummary?.score} points
+            {__DEV__ && !view.playtestR47 && `Graine ${view.savedSummary?.seed} · `} {view.savedSummary?.score} points
           </Text>
           <Button
             label={
@@ -64,7 +64,7 @@ export function NativeHome({ view, disabled, send }: PanelProps) {
         </View>
       )}
       <View style={s.card}>
-        {__DEV__ && <><Text style={s.label}>Graine de run</Text>
+        {__DEV__ && !view.playtestR47 && <><Text style={s.label}>Graine de run</Text>
         <TextInput
           accessibilityLabel="Graine de run"
           value={seed}
@@ -77,9 +77,9 @@ export function NativeHome({ view, disabled, send }: PanelProps) {
           label="Nouvelle run"
           variant="primary"
           disabled={
-            disabled || (__DEV__ && (!/^\d+$/.test(seed) || Number(seed) > 0xffffffff))
+            disabled || (__DEV__ && !view.playtestR47 && (!/^\d+$/.test(seed) || Number(seed) > 0xffffffff))
           }
-          onPress={() => send({ type: "new", seed: __DEV__ ? Number(seed) : undefined })}
+          onPress={() => send({ type: "new", seed: __DEV__ && !view.playtestR47 ? Number(seed) : undefined })}
         />
         <Text style={s.caption}>
           Le premier choix de carte arrive après deux puzzles. Sauvegarde
@@ -239,6 +239,7 @@ export function NativePuzzle({
 
 function compactConstraints(view: RogueView): string[] {
   const puzzle = view.puzzle!;
+  if (puzzle.constraints) return puzzle.minimumStars > 1 ? [`Minimum ${puzzle.minimumStars} étoiles`] : [];
   const rules = puzzle.rules;
   const labels = Object.entries(rules.minimumOccurrences)
     .filter(([, count]) => count > 0)
@@ -304,6 +305,9 @@ export function NativeResult({ view, disabled, send }: PanelProps) {
         <Text style={s.note}>
           Récompense du boss : +{result.bossReward} points, déjà inclus.
         </Text>
+      )}
+      {result.bossHintRecharge !== undefined && (
+        <Text style={s.note}>{result.bossHintRecharge ? "Réserve rechargée : +1 indice." : "Réserve d’indices déjà pleine."}</Text>
       )}
       {result.bossReward !== null && (
         <Text style={s.body}>
@@ -462,7 +466,7 @@ export function NativeSummary({
 }: PanelProps & { onMenu: () => void }) {
   return (
     <View style={s.card}>
-      <Text style={s.kicker}>BILAN{__DEV__ && ` · GRAINE ${view.seed}`}</Text>
+      <Text style={s.kicker}>BILAN{__DEV__ && !view.playtestR47 && ` · GRAINE ${view.seed}`}</Text>
       <Text style={s.title}>
         {view.officialVictory
           ? "Victoire officielle conservée"

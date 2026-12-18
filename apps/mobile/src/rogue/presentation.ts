@@ -1,6 +1,7 @@
 import { CARDS, presentCard, editExpression } from "@shortest/engine/rogue-v1";
 import type { CardId, Effect, Offer } from "@shortest/engine/rogue-v1";
 import type { RoguePuzzleView } from "@shortest/engine/rogue-v1/controller";
+import { constraintStatus } from "@shortest/engine/rogue-v1/controller";
 export const BOSS_NAMES = [
   "Le Gardien du rythme",
   "Le Maître des opérations",
@@ -30,14 +31,18 @@ export function offerDescription(offer: Offer, effects: Effect[]) {
   };
 }
 export function constraints(
-  puzzle: Pick<RoguePuzzleView, "rules" | "minimumStars">,
+  puzzle: Pick<RoguePuzzleView, "rules" | "minimumStars" | "constraints" | "maximumOperands">,
 ): string[] {
-  const list = Object.entries(puzzle.rules.minimumOccurrences)
+  let list = Object.entries(puzzle.rules.minimumOccurrences)
     .filter(([, count]) => count > 0)
     .map(([digit, count]) => `Au moins ${count} fois le chiffre ${digit}`);
   if (puzzle.rules.requireSubtraction) list.push("Au moins une soustraction");
   if (puzzle.rules.maxMultiplications !== null)
     list.push(`Maximum ${puzzle.rules.maxMultiplications} multiplication(s)`);
+  if (puzzle.constraints) {
+    list = constraintStatus("", puzzle.constraints).map(({ label }) => label);
+    list.push(`Maximum ${puzzle.maximumOperands} chiffres`);
+  }
   if (puzzle.minimumStars > 1)
     list.push(
       `Au moins ${puzzle.minimumStars} étoiles : au maximum un chiffre de plus que le minimum`,

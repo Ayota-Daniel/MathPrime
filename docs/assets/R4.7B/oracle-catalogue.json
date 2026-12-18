@@ -1,0 +1,112 @@
+{
+  "phase": {
+    "act": 4,
+    "boss": false,
+    "index": 3,
+    "difficulty": 5,
+    "survival": 4
+  },
+  "effects": [
+    {
+      "id": "D1",
+      "level": 2,
+      "remaining": null,
+      "shieldUsed": false
+    },
+    {
+      "id": "D2",
+      "level": 2,
+      "remaining": null,
+      "shieldUsed": false
+    },
+    {
+      "id": "T3",
+      "level": 1,
+      "remaining": 3,
+      "shieldUsed": false
+    }
+  ],
+  "spec": {
+    "digits": [
+      3,
+      5,
+      7
+    ],
+    "operators": [
+      "+",
+      "-",
+      "*"
+    ],
+    "constraints": [
+      {
+        "type": "count",
+        "symbol": 7,
+        "min": 2
+      },
+      {
+        "type": "count",
+        "symbol": "-",
+        "min": 1
+      },
+      {
+        "type": "count",
+        "symbol": "*",
+        "max": 2
+      },
+      {
+        "type": "first-last-digit-equal"
+      },
+      {
+        "type": "last-operator",
+        "operator": "-"
+      },
+      {
+        "type": "no-adjacent-equal-operators"
+      }
+    ],
+    "maxOperands": 8,
+    "magnitude": 500,
+    "minTarget": 1,
+    "maxTarget": 150
+  },
+  "selectedFamily": "structure",
+  "solvedTargets": 101,
+  "outcomes": [
+    {
+      "target": 78,
+      "length": 8,
+      "count": 84,
+      "oracleLength": 8,
+      "oracleCount": 84
+    },
+    {
+      "target": 90,
+      "length": 8,
+      "count": 16,
+      "oracleLength": 8,
+      "oracleCount": 16
+    },
+    {
+      "target": 100,
+      "length": 8,
+      "count": 36,
+      "oracleLength": 8,
+      "oracleCount": 36
+    },
+    {
+      "target": 92,
+      "length": 8,
+      "count": 11,
+      "oracleLength": 8,
+      "oracleCount": 11
+    },
+    {
+      "target": 102,
+      "length": 8,
+      "count": 17,
+      "oracleLength": 8,
+      "oracleCount": 17
+    }
+  ],
+  "elapsedMs": 163221.649403
+}

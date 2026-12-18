@@ -55,7 +55,7 @@ export function RogueWelcome({
           <h2>{view?.hasSaved ? "Votre parcours" : "Commencer une run"}</h2>
           {view?.savedSummary ? (
             <p>
-              {import.meta.env?.DEV && `Graine ${view.savedSummary.seed} · `} {view.savedSummary.score} points
+              {import.meta.env?.DEV && !view?.playtestR47 && `Graine ${view.savedSummary.seed} · `} {view.savedSummary.score} points
             </p>
           ) : (
             <div className="rogue-hero-facts">
@@ -85,13 +85,13 @@ export function RogueWelcome({
         <div className="rogue-start-row">
           <Button
             variant={view?.hasSaved ? "ghost" : "primary"}
-            disabled={busy || (import.meta.env?.DEV && (!/^\d+$/.test(seed) || Number(seed) > 0xffffffff))}
-            onClick={() => send({ type: "new", seed: import.meta.env?.DEV ? Number(seed) : undefined })}
+            disabled={busy || (import.meta.env?.DEV && !view?.playtestR47 && (!/^\d+$/.test(seed) || Number(seed) > 0xffffffff))}
+            onClick={() => send({ type: "new", seed: import.meta.env?.DEV && !view?.playtestR47 ? Number(seed) : undefined })}
             icon={<ArrowRight size={18} />}
           >
             Nouvelle run
           </Button>
-          {import.meta.env?.DEV && <label>
+          {import.meta.env?.DEV && !view?.playtestR47 && <label>
             Graine de run
             <input
               aria-label="Graine de run"
@@ -242,6 +242,9 @@ export function RogueResult({ view, busy, send }: Actions) {
           victoire de boss, déjà inclus ci-dessus.
         </p>
       )}
+      {result.bossHintRecharge !== undefined && (
+        <p>{result.bossHintRecharge ? "Réserve rechargée : +1 indice." : "Réserve d’indices déjà pleine."}</p>
+      )}
       {result.bossReward !== null && (
         <p>
           Ce boss reste dans votre bilan.{" "}
@@ -323,7 +326,7 @@ export function RogueSummary({
   const abandoned = view.endCause === "abandoned";
   return (
     <section className="rogue-summary" aria-labelledby="rogue-title">
-      <span className="rogue-kicker">Bilan de run{import.meta.env?.DEV && ` · graine ${view.seed}`}</span>
+      <span className="rogue-kicker">Bilan de run{import.meta.env?.DEV && !view?.playtestR47 && ` · graine ${view.seed}`}</span>
       <h1 id="rogue-title" tabIndex={-1}>
         {view.officialVictory
           ? "Victoire, pour de bon."

@@ -1,10 +1,12 @@
 import { Generator } from '../generator';
-import { expressionValue, inspectExpression } from '../math';
+import type { RogueGenerator } from '../generator';
+import { CatalogueGenerator } from '../r47/catalogue';
+import { inspectPuzzleExpression, puzzleValue } from '../r47/answer';
 import { starsFor } from '../cards';
-import { DEFAULT_CONFIG, phaseAt } from '../model';
+import { DEFAULT_CONFIG, phaseAt, random } from '../model';
 import type { GenerationProfile } from '../difficulty';
 import type { Config, Effect, Puzzle, Run } from '../model';
-import { newRun, transition } from '../run';
+import { newRun, recentPuzzles, transition } from '../run';
 
 export interface Clock {
   now(): number;
@@ -37,7 +39,7 @@ export class PlaytestSession {
   message = '';
   readonly attempts: Attempt[] = [];
   readonly seed: number;
-  private readonly generator: Generator;
+  private readonly generator: RogueGenerator;
   private readonly beganAt: number;
   private endedAt: number | null = null;
   private syncedAt = 0;
@@ -51,15 +53,19 @@ export class PlaytestSession {
     seed: number,
     private readonly clock: Clock,
     private readonly changed: () => void = () => {},
-    profile: GenerationProfile = 'r4.2',
+    profile: GenerationProfile | 'r4.7' = 'r4.2',
     config: Config = DEFAULT_CONFIG,
+    diagnosticNow: () => number = Date.now,
   ) {
     this.seed = seed >>> 0;
-    this.generator = new Generator(profile);
+    this.generator = profile === 'r4.7' ? new CatalogueGenerator(diagnosticNow) : new Generator(profile);
     this.run = newRun(seed, config);
     this.initialConfig = this.run.config;
     this.beganAt = clock.now();
     this.prepare();
+  }
+  diagnostics() {
+    return this.generator instanceof CatalogueGenerator ? this.generator.diagnostics() : null;
   }
   private prepare(): void {
     this.run = transition(this.run, { type: 'start' }, this.generator);
@@ -123,6 +129,11 @@ export class PlaytestSession {
     attempt.effectsAfter = this.run.effects.map(effect => ({ ...effect }));
     this.screen = 'result';
     this.message = '';
+    if (this.run.status === 'ready' && this.generator instanceof CatalogueGenerator) {
+      const run = this.run;
+      this.generator.reserve(run.config, run.effects, phaseAt(run.stage, run.config), random(run.seed)[0],
+        run.nextSeconds, run.lastTarget, recentPuzzles(run));
+    }
   }
   private end(cause: string): void {
     if (this.run.status === 'ended' && this.run.endCause) cause = this.run.endCause;
@@ -166,7 +177,9 @@ export class PlaytestSession {
     if (this.screen === 'playing' && command === 'soumettre') { this.submit(argument); return; }
     if (this.screen === 'playing' && command === 'indice' && !argument) {
       if (this.run.hints === 0) { this.message = 'Aucun indice disponible.'; return; }
+      const before = this.run.hintsUsed;
       this.run = transition(this.run, { type: 'hint' }, this.generator);
+      if (before === this.run.hintsUsed) { this.message = 'Aucun nouvel indice pour ce puzzle.'; return; }
       this.message = (this.run.events[this.run.events.length - 1].detail as { information: string }).information;
       this.pendingAttempt!.hints.push(this.message);
       return;
@@ -188,10 +201,10 @@ export class PlaytestSession {
       return;
     }
     this.pendingAttempt!.expression = expression;
-    this.pendingAttempt!.value = expressionValue(expression);
     const previous = this.run;
     const puzzle = previous.current!;
-    const inspected = inspectExpression(expression, puzzle.rules, previous.config.search.magnitude);
+    this.pendingAttempt!.value = puzzleValue(expression, puzzle);
+    const inspected = inspectPuzzleExpression(expression, puzzle, previous.config.search.magnitude);
     this.run = transition(this.run, { type: 'submit', expression }, this.generator);
     this.recordResult(previous);
     if (this.pendingAttempt!.outcome === 'failure') {

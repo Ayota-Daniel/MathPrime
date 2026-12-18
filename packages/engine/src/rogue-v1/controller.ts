@@ -1,11 +1,13 @@
 import { humanPlaytestReport } from "./human-playtest";
 import type { HumanFeedback } from "./human-playtest";
-import { LEGACY_ROGUE_RULESET } from "./contracts";
+import { LEGACY_ROGUE_RULESET, R47_RULESET, ROGUE_RULESET } from "./contracts";
+import type { EncounterConstraint } from "./r47/spec";
+import { constraintStatus } from "./r47/answer";
 import { archiveRun, appendArchives, isConcluded } from "./run-history";
 import type { RunArchive } from "./run-history";
 import {
   answerViolations,
-  expressionViolations,
+  puzzleViolations,
   describeViolation,
 } from "./diagnostics";
 import type { RuleViolation } from "./diagnostics";
@@ -41,6 +43,8 @@ export interface RoguePuzzleRulesView {
   seconds: number;
   minimumStars: number;
   introduction: RogueIntroduction;
+  constraints?: EncounterConstraint[];
+  maximumOperands?: number;
 }
 export type RoguePuzzleView = RoguePuzzleRulesView &
   (
@@ -51,6 +55,7 @@ export interface RogueResultView {
   diagnostics: RuleViolation[];
   target: number;
   bossReward: number | null;
+  bossHintRecharge?: number;
   expression: string | null;
   value: number | null;
   stars: number;
@@ -63,6 +68,7 @@ export interface RogueResultView {
   expired: string[];
 }
 export interface RogueView {
+  playtestR47?: boolean;
   history: RunArchive[];
   diagnostics: RuleViolation[];
   revision: number;
@@ -164,6 +170,7 @@ export class RogueController {
     adapter?: RogueStorage,
     environment?: Partial<Omit<SessionEnvironment, "clock">>,
     private readonly randomSeed?: () => number,
+    private readonly newRuleset = ROGUE_RULESET,
   ) {
     this.repository = adapter ? new RogueSaveRepository(adapter) : null;
     this.environment = {
@@ -174,7 +181,7 @@ export class RogueController {
         (() => `rogue-${Date.now()}-${Math.random().toString(36).slice(2)}`),
     };
     this.hydrated = !adapter;
-    this.view = { ...EMPTY_VIEW, hydrated: this.hydrated };
+    this.view = { ...EMPTY_VIEW, hydrated: this.hydrated, ...(newRuleset === R47_RULESET && { playtestR47: true }) };
   }
   attach(): void {
     this.connected = true;
@@ -413,6 +420,8 @@ export class RogueController {
         seed,
         this.environment,
         this.onTimeout,
+        undefined,
+        this.newRuleset,
       );
       this.storageNotice = "";
       this.suspended = false;
@@ -492,9 +501,9 @@ export class RogueController {
         .replace(/\s/g, "")
         .replace(/×/g, "*")
         .replace(/−/g, "-");
-      this.inputDiagnostics = expressionViolations(
+      this.inputDiagnostics = puzzleViolations(
         expression,
-        this.session.run.current.rules,
+        this.session.run.current,
         this.session.run.config.search.magnitude,
       );
     }
@@ -549,6 +558,7 @@ export class RogueController {
   private project(): RogueView {
     const session = this.session;
     const persistence = {
+      ...(this.newRuleset === R47_RULESET && { playtestR47: true }),
       history: JSON.parse(JSON.stringify(this.history)) as RunArchive[],
       diagnostics: this.inputDiagnostics,
       hydrated: this.hydrated,
@@ -576,6 +586,8 @@ export class RogueController {
     const reward = [...run.events]
       .reverse()
       .find((event) => event.type === "reward");
+    const boss = run.events.find((event) => event.type === "boss-defeated" && event.stage === run.stage)?.detail as
+      { points: number; hintRecharge?: number } | undefined;
     return {
       ...persistence,
       revision: this.revision,
@@ -617,19 +629,13 @@ export class RogueController {
                       attempt.puzzle.target,
                       attempt.puzzle.operands,
                       attempt.puzzle.minimumStars,
+                      attempt.puzzle,
                     )
                   : [],
               target: attempt.puzzle.target,
               bossReward:
-                attempt.outcome === "success"
-                  ? ((
-                      run.events.find(
-                        (event) =>
-                          event.type === "boss-defeated" &&
-                          event.stage === run.stage,
-                      )?.detail as { points: number } | undefined
-                    )?.points ?? null)
-                  : null,
+                attempt.outcome === "success" ? boss?.points ?? null : null,
+              ...(attempt.outcome === "success" && boss?.hintRecharge !== undefined && { bossHintRecharge: boss.hintRecharge }),
               expression: attempt.expression,
               value: attempt.value,
               stars: attempt.stars,
@@ -674,6 +680,7 @@ export class RogueController {
       seconds: puzzle.seconds,
       minimumStars: puzzle.minimumStars,
       introduction: this.introduction(),
+      ...(puzzle.r47 && { constraints: puzzle.r47.constraints, maximumOperands: puzzle.r47.maxOperands }),
     };
     return session.screen === "playing"
       ? { ...visible, state: "playing", target: puzzle.target }
@@ -693,8 +700,23 @@ export class RogueController {
     const changed =
       JSON.stringify(previous.puzzle.rules) !==
         JSON.stringify(session.run.current!.rules) ||
+      JSON.stringify(previous.puzzle.r47?.constraints) !== JSON.stringify(session.run.current!.r47?.constraints) ||
       JSON.stringify(build(previous.effectsBefore)) !==
         JSON.stringify(build(session.run.effects));
     return changed ? "changes" : null;
   }
+
+  exportRuntimeDiagnostics = () => {
+    const session = this.session;
+    const runtime = session?.diagnostics();
+    if (!session || !runtime) return null;
+    const puzzle = session.run.current;
+    const result = session.run.events.filter((event) => event.type === "generation-refused").slice(-3);
+    return {
+      ...runtime, contract: this.durable!.ruleset, stage: session.run.stage, screen: session.screen,
+      pool: puzzle?.candidateCount ?? null, family: puzzle?.variant ?? null, refusals: result.map((event) => event.detail),
+    };
+  };
 }
+
+export { constraintStatus };
