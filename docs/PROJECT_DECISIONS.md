@@ -88,10 +88,12 @@ Mise à jour du 3 décembre 2026 pour R4.7A (moteur mathématique, non branché 
 | Constat physique du propriétaire | Deux runs, meilleur score de 6 904. Tous les actes, boss et la survie paraissent trop faciles. Les indices et la diversité des cibles obtiennent 1/5, la diversité des contraintes et l’intérêt des rencontres 2/5, la fluidité et la lisibilité 4/5. |
 | Implémenté en playtest | Contrat séparé `rogue-v1-r4.7-2`. Confirmation pour une run reprenable ou une sauvegarde active illisible. Saisie au-delà de la borne de preuve, sous les contraintes et la précision de la rencontre. |
 | Implémenté en playtest | Deux fragments croissants et un optimum complet. Les trois recharges de boss, les étoiles historiques et le coût de 15 % par indice restent en vigueur. Catalogue stratifié jusqu’à 32 cibles et rotation élargie. |
-| À valider physiquement | Difficulté ressentie, variété entre runs, utilité de l’aide et performances du nouveau paquet sur téléphone ARM. Les records sont isolés par espace de playtest et le mode public conserve R4.2. |
+| Validé par le propriétaire le 18 décembre 2026 | Sur téléphone, la confirmation de nouvelle run, l’utilité des trois niveaux d’indices, la diversité entre parties, l’augmentation de difficulté et la fluidité sont satisfaisantes. Les records sont isolés par espace de playtest et le mode public utilise R4.2. |
 | Direction R4.8A | Donner la priorité aux choix qui modifient la résolution mathématique. Vérifier la compatibilité des contrats proposés avec le build et le boss. Un futur choix obligatoire doit être sélectionné avant d’avancer. La forme et les paramètres de ce système restent à valider. |
 
 [Rapport et protocole R4.7C](R4.7C-physical-playtest-corrections.md)
+
+La consolidation de R4.7C figure dans la base de l’étude de conception. Les 30 builds, leurs fenêtres et la progression proposée sont soumis à approbation. [Conception R4.8A](R4.8A-mathematical-builds-design.md)
 
 ## Sources et priorité historiques de R4.3
 
