@@ -255,9 +255,9 @@ const styles = themed(() => StyleSheet.create({
 }));
 
 /** Compteurs du run : une icône et un nombre, lisibles même avec beaucoup de vies ou d'indices. */
-export function Counters({ lives, hints, score, capacity }: { lives: number; hints: number; score: number; capacity?: number }) {
+export function Counters({ lives, hints, score, capacity, compact }: { lives: number; hints: number; score: number; capacity?: number; compact?: boolean }) {
   const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
-  const tile = [styles.counter, !comfortable && { minHeight: 52 }];
+  const tile = [styles.counter, !comfortable && { minHeight: 52 }, compact && !comfortable && { minHeight: 38 }];
   const hintLabel = `${hints} indice${hints > 1 ? "s" : ""}${capacity ? ` sur ${capacity}` : ""}`;
   return (
     <View style={[styles.row, { gap: 8 }]}>
@@ -266,18 +266,18 @@ export function Counters({ lives, hints, score, capacity }: { lives: number; hin
           <Heart size={20} color={c.danger} fill={c.danger} />
           <Text style={styles.counterNumber}>{lives}</Text>
         </View>
-        <Text style={styles.counterLabel}>Vies</Text>
+        {(!compact || comfortable) && <Text style={styles.counterLabel}>Vies</Text>}
       </View>
       <View style={tile} accessible accessibilityLabel={hintLabel}>
         <View style={styles.counterValue}>
           <Lightbulb size={20} color={c.gold} />
           <Text style={styles.counterNumber}>{hints}{capacity && `/${capacity}`}</Text>
         </View>
-        <Text style={styles.counterLabel}>Indices</Text>
+        {(!compact || comfortable) && <Text style={styles.counterLabel}>Indices</Text>}
       </View>
       <View style={tile} accessible accessibilityLabel={`${score} points`}>
         <Text style={[styles.counterNumber, { color: c.coral }]}>{score}</Text>
-        <Text style={styles.counterLabel}>points</Text>
+        {(!compact || comfortable) && <Text style={styles.counterLabel}>points</Text>}
       </View>
     </View>
   );

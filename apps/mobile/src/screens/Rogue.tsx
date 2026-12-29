@@ -183,7 +183,7 @@ export function Rogue({
     <SafeAreaView style={[s.safe, inRun && s.night]} edges={["top", "bottom"]}>
       <Backdrop dark={inRun} />
       <StatusBar style={inRun ? "light" : "dark"} />
-      <View style={s.header}>
+      <View style={[s.header, playing && { paddingTop: 4 }]}>
         <Text accessibilityRole="header" style={[s.brand, inRun && s.onNight, { flex: 1 }]} numberOfLines={1} adjustsFontSizeToFit>
           {view.playtestR48R ? "Rogue · R4.8B-R" : view.playtestR48 ? "Rogue · R4.8B" : view.playtestR47 ? "Rogue · R4.7" : playing ? "Rogue" : "MathPrime · Rogue"}
         </Text>
@@ -196,7 +196,7 @@ export function Rogue({
       </View>
       {view.screen !== "home" && (
         <View style={[s.hud, playing && s.compactHud, { gap: comfortable ? 12 : 4 }]}>
-          <Counters lives={view.lives} hints={view.hints} capacity={view.hintCapacity} score={view.score} />
+          <Counters lives={view.lives} compact={playing} hints={view.hints} capacity={view.hintCapacity} score={view.score} />
           <View style={s.between}>
             <View style={{ flex: 1 }}>
               <Segments {...stageProgress(view)} />
@@ -214,90 +214,101 @@ export function Rogue({
           )}
         </View>
       )}
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-      >
-        <ScrollView
-          ref={content}
-          showsVerticalScrollIndicator={false}
-          removeClippedSubviews={false}
-          keyboardShouldPersistTaps="always"
-          keyboardDismissMode="none"
-          automaticallyAdjustKeyboardInsets={!playing}
-          contentContainerStyle={playing ? [s.compactContent, { flexGrow: 1 }] : s.content}
+      {playing && view.puzzle ? (
+        <View style={[s.compactContent, { flex: 1 }]}>
+          <NativePuzzle
+            view={view}
+            disabled={disabled}
+            send={send}
+            feedback={feedback}
+            onHint={() => send({ type: "hint" })}
+          />
+        </View>
+      ) : (
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
-          {!playing && feedback}
-          {view.screen === "home" && view.hydrated && (
-            <>
-              <NativeExtras
-                entries={view.history}
+          <ScrollView
+            ref={content}
+            showsVerticalScrollIndicator={false}
+            removeClippedSubviews={false}
+            keyboardShouldPersistTaps="always"
+            keyboardDismissMode="none"
+            automaticallyAdjustKeyboardInsets
+            contentContainerStyle={s.content}
+          >
+            {feedback}
+            {view.screen === "home" && view.hydrated && (
+              <>
+                <NativeExtras
+                  entries={view.history}
+                  disabled={disabled}
+                  onDelete={(id) => send({ type: "delete-archive", id })}
+                />
+                <NativeHome view={view} disabled={disabled} send={send} />
+              </>
+            )}
+            {view.screen === "preparation" && view.puzzle && (
+              <NativePuzzle
+                view={view}
                 disabled={disabled}
-                onDelete={(id) => send({ type: "delete-archive", id })}
+                send={send}
+                onHint={() => send({ type: "hint" })}
               />
-              <NativeHome view={view} disabled={disabled} send={send} />
-            </>
-          )}
-          {["preparation", "playing"].includes(view.screen) && view.puzzle && (
-            <NativePuzzle
-              view={view}
-              disabled={disabled}
-              send={send}
-              feedback={playing ? feedback : undefined}
-              onHint={() => send({ type: "hint" })}
-            />
-          )}
-          {view.screen === "result" && (
-            <NativeResult view={view} disabled={disabled} send={send} />
-          )}
-          {view.screen === "reward" && (
-            <NativeRewards view={view} disabled={disabled} send={send} />
-          )}
-          {view.screen === "build-choice" && (
-            <NativeBuildOptions view={view} disabled={disabled} choose={(id) => send({ type: "choose-build", id })} />
-          )}
-          {view.screen === "victory" && (
-            <NativeVictory view={view} disabled={disabled} send={send} />
-          )}
-          {view.screen === "ended" && (
-            <NativeSummary
-              view={view}
-              disabled={disabled}
-              send={send}
-              onMenu={back}
-            />
-          )}
-          {__DEV__ && view.hasSaved && ["home", "ended"].includes(view.screen) && (
-            <NativePlaytestExport
-              report={controller.exportPlaytest}
-              disabled={disabled}
-            />
-          )}
-          {view.screen !== "home" && !playing && (
-            <NativeBuild view={view} disabled={disabled} send={send} />
-          )}
-          {view.playtestR47 && inRun && !playing && view.screen !== "build-choice" && (
-            <Button label={view.playtestR48R ? "Partager les mesures R4.8B-R" : view.playtestR48 ? "Partager les mesures R4.8B" : "Partager les mesures R4.7"}
-              onPress={() => void shareDiagnostics()} disabled={disabled} />
-          )}
-          {controller.isActive() && !playing && (
-            <Button
-              label="Abandonner la run"
-              variant="danger"
-              disabled={busy}
-              onPress={abandon}
-            />
-          )}
-          {!playing && (
-            <Text
-              style={[s.caption, !inRun && { color: RC.mutedLight }]}
-            >
-              Sauvegarde locale · Aucun classement Rogue · Temps hors
-              application compté pendant le puzzle
-            </Text>
-          )}
-        </ScrollView>
-      </KeyboardAvoidingView>
+            )}
+            {view.screen === "result" && (
+              <NativeResult view={view} disabled={disabled} send={send} />
+            )}
+            {view.screen === "reward" && (
+              <NativeRewards view={view} disabled={disabled} send={send} />
+            )}
+            {view.screen === "build-choice" && (
+              <NativeBuildOptions view={view} disabled={disabled} choose={(id) => send({ type: "choose-build", id })} />
+            )}
+            {view.screen === "victory" && (
+              <NativeVictory view={view} disabled={disabled} send={send} />
+            )}
+            {view.screen === "ended" && (
+              <NativeSummary
+                view={view}
+                disabled={disabled}
+                send={send}
+                onMenu={back}
+              />
+            )}
+            {__DEV__ && view.hasSaved && ["home", "ended"].includes(view.screen) && (
+              <NativePlaytestExport
+                report={controller.exportPlaytest}
+                disabled={disabled}
+              />
+            )}
+            {view.screen !== "home" && !playing && (
+              <NativeBuild view={view} disabled={disabled} send={send} />
+            )}
+            {view.playtestR47 && inRun && !playing && view.screen !== "build-choice" && (
+              <Button label={view.playtestR48R ? "Partager les mesures R4.8B-R" : view.playtestR48 ? "Partager les mesures R4.8B" : "Partager les mesures R4.7"}
+                onPress={() => void shareDiagnostics()} disabled={disabled} />
+            )}
+            {controller.isActive() && !playing && (
+              <Button
+                label="Abandonner la run"
+                variant="danger"
+                disabled={busy}
+                onPress={abandon}
+              />
+            )}
+            {!playing && (
+              <Text
+                style={[s.caption, !inRun && { color: RC.mutedLight }]}
+              >
+                Sauvegarde locale · Aucun classement Rogue · Temps hors
+                application compté pendant le puzzle
+              </Text>
+            )}
+          </ScrollView>
+        </KeyboardAvoidingView>
+      )}
       <RogueDetails
         visible={details}
         close={() => setDetails(false)}

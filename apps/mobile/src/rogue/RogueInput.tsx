@@ -30,6 +30,7 @@ export function NativeExpressionInput({
   practice = false,
   hintButton,
   feedback,
+  target,
   encounter,
 }: {
   rules: Rules;
@@ -39,6 +40,7 @@ export function NativeExpressionInput({
   practice?: boolean;
   hintButton?: ReactNode;
   feedback?: ReactNode;
+  target?: ReactNode;
   encounter?: NonNullable<RogueView["puzzle"]>;
 }) {
   const { height, fontScale } = useWindowDimensions();
@@ -83,8 +85,9 @@ export function NativeExpressionInput({
       input.current?.focus();
     });
   }
-  return (
-    <View style={[{ gap: comfortable ? 10 : 6 }, encounter && styles.editor]}>
+  const inputContent = (
+    <>
+      {target}
       <TextInput
         ref={input}
         accessibilityLabel="Votre expression"
@@ -191,13 +194,7 @@ export function NativeExpressionInput({
         </Text>
       )}
       {encounter && (
-        <ScrollView
-          style={styles.rules}
-          contentContainerStyle={styles.ruleContent}
-          nestedScrollEnabled
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="always"
-        >
+        <>
           {feedback}
           {text.length >= MAX_ROGUE_EXPRESSION_LENGTH - 1 && (
             <Text accessibilityLiveRegion="polite" style={styles.muted}>
@@ -223,8 +220,22 @@ export function NativeExpressionInput({
             {encounter.maximumOperands && <RuleChip label={`Max. ${encounter.maximumOperands} chiffres`} />}
             {encounter.minimumStars > 1 && <RuleChip label={`Minimum ${encounter.minimumStars} étoiles`} />}
           </View>
-        </ScrollView>
+        </>
       )}
+    </>
+  );
+  return (
+    <View style={[{ gap: comfortable ? 10 : 6 }, encounter && styles.editor]}>
+      {encounter ? (
+        <ScrollView
+          style={styles.rules}
+          contentContainerStyle={[styles.ruleContent, { gap: comfortable ? 10 : 6 }]}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="always"
+        >
+          {inputContent}
+        </ScrollView>
+      ) : inputContent}
       <View
         collapsable={false}
         pointerEvents={busy ? "none" : "auto"}
@@ -302,17 +313,20 @@ export function RogueInput({
   send,
   onHint,
   feedback,
+  target,
 }: {
   view: RogueView;
   busy: boolean;
   send: (action: RogueAction) => void;
   onHint: () => void;
   feedback?: ReactNode;
+  target?: ReactNode;
 }) {
   return (
     <NativeExpressionInput
       rules={view.puzzle!.rules}
       encounter={view.puzzle!}
+      target={target}
       busy={busy}
       feedback={
         <>
@@ -347,8 +361,8 @@ const styles = themed(() => StyleSheet.create({
   editor: { flex: 1 },
   result: { flex: 1, flexDirection: "row", alignItems: "center", gap: 5, height: 44 },
   value: { flex: 1, color: RC.ivory, fontFamily: rogue.font.display, fontSize: 20 },
-  rules: { flex: 1, minHeight: 40 },
-  ruleContent: { gap: 4, paddingVertical: 2 },
+  rules: { flex: 1 },
+  ruleContent: { paddingVertical: 2 },
   marker: { width: 16, textAlign: "center", fontSize: 14, fontFamily: rogue.font.strong },
   ruleLabel: { flexShrink: 1, color: RC.ivory, fontSize: 13, fontFamily: rogue.font.strong },
   fragment: { color: RC.gold, fontSize: 15, fontFamily: rogue.font.strong },
@@ -360,7 +374,7 @@ const styles = themed(() => StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 0,
     fontSize: 26,
-    height: 56,
+    height: 48,
     fontFamily: rogue.font.display,
     textAlign: "center",
     color: RC.ivory,

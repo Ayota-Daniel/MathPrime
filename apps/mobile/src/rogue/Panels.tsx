@@ -113,41 +113,41 @@ export function NativePuzzle({
     const critical = view.remaining <= 5;
 
     return (
-      <View style={{ flex: 1, minHeight: comfortable ? 500 : 384, gap: comfortable ? 12 : 6 }}>
-        <View style={s.targetTimer}>
-          <Text style={s.label}>CIBLE</Text>
-          <Text style={[s.liveTarget, comfortable && { fontSize: 64, lineHeight: 70 }]}>
-            {puzzle.target}
-          </Text>
-          <View
-            accessible
-            accessibilityRole="timer"
-            accessibilityLabel={`${view.remaining} secondes restantes`}
-            style={[s.timeRow, { flex: 1, marginTop: 0, marginLeft: 12 }]}
-          >
-            <View style={s.timeTrack}>
-              <View
-                style={[
-                  s.timeFill,
-                  { width: `${frac * 100}%` },
-                  critical && { backgroundColor: RC.error },
-                ]}
-              />
-            </View>
-            <Text style={[s.liveTime, critical && { color: RC.error }]}>
-              {view.remaining} s
+      <RogueInput
+        key={`${view.seed}-${view.stage}`}
+        view={view}
+        busy={disabled}
+        send={send}
+        onHint={onHint}
+        feedback={feedback}
+        target={(
+          <View style={s.targetTimer}>
+            <Text style={s.label}>CIBLE</Text>
+            <Text style={[s.liveTarget, comfortable ? { fontSize: 64, lineHeight: 70 } : { fontSize: 36, lineHeight: 40 }]}>
+              {puzzle.target}
             </Text>
+            <View
+              accessible
+              accessibilityRole="timer"
+              accessibilityLabel={`${view.remaining} secondes restantes`}
+              style={[s.timeRow, { flex: 1, marginTop: 0, marginLeft: 12 }]}
+            >
+              <View style={s.timeTrack}>
+                <View
+                  style={[
+                    s.timeFill,
+                    { width: `${frac * 100}%` },
+                    critical && { backgroundColor: RC.error },
+                  ]}
+                />
+              </View>
+              <Text style={[s.liveTime, critical && { color: RC.error }]}>
+                {view.remaining} s
+              </Text>
+            </View>
           </View>
-        </View>
-        <RogueInput
-          key={`${view.seed}-${view.stage}`}
-          view={view}
-          busy={disabled}
-          send={send}
-          onHint={onHint}
-          feedback={feedback}
-        />
-      </View>
+        )}
+      />
     );
   }
   return (
