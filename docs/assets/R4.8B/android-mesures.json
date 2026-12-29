@@ -1,0 +1,32 @@
+{
+  "environment": "Pixel 4 XL émulé x86_64",
+  "processMemoryKiBAtFirstPuzzle": {
+    "pss": 165096,
+    "rss": 298752
+  },
+  "coldStartGfxinfo": {
+    "frames": 42,
+    "jankyFrames": 41,
+    "p95Ms": 550
+  },
+  "sharedDiagnostics": {
+    "engine": "r4.7a-exact/builds-1",
+    "selections": 1,
+    "decodes": 0,
+    "evictions": 0,
+    "estimatedBytes": 1749546,
+    "peakEstimatedBytes": 1756476,
+    "limitBytes": 2000000,
+    "samples": 1,
+    "p50Ms": 0.18748799990862608,
+    "p95Ms": 0.18748799990862608,
+    "p99Ms": 0.18748799990862608,
+    "maxMs": 0.18748799990862608,
+    "contract": "rogue-v1-r4.8-1",
+    "stage": 0,
+    "screen": "result",
+    "pool": null,
+    "family": null,
+    "refusals": []
+  }
+}

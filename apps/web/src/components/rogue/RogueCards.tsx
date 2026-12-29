@@ -45,6 +45,7 @@ export function RogueCard({
   level = 1,
   operation,
   nextLimit,
+  hintGain,
   busy,
   choice,
 }: {
@@ -52,11 +53,12 @@ export function RogueCard({
   level?: number;
   operation?: string;
   nextLimit?: number;
+  hintGain?: number;
   busy?: boolean;
   choice?: { id: string; selected: boolean; select: () => void };
 }) {
   const card = CARDS[id];
-  const terms = presentCard(id, level);
+  const terms = presentCard(id, level, undefined, hintGain, !choice);
   const Icon = ICONS[id];
   const family = id[0] === "D" ? "durable" : id[0] === "T" ? "tempo" : "pact";
   const familyName = {
@@ -153,6 +155,7 @@ export function RogueRewards({
           <RogueCard
             key={offer.id}
             id={offer.card}
+            hintGain={offer.hintGain}
             level={
               offer.kind === "upgrade"
                 ? (view.effects.find((effect) => effect.id === offer.card)
@@ -207,9 +210,11 @@ export function RogueRewards({
 export function ActiveEffects({
   effects,
   rules,
+  hintGain,
 }: {
   effects: Effect[];
   rules?: Rules;
+  hintGain?: number;
 }) {
   return (
     <section className="rogue-effects" aria-label="Cartes actives">
@@ -221,7 +226,7 @@ export function ActiveEffects({
       </div>
       {effects.map((effect) => {
         const Icon = ICONS[effect.id];
-        const terms = presentCard(effect.id, effect.level, rules);
+        const terms = presentCard(effect.id, effect.level, rules, hintGain, true);
         return (
           <details key={effect.id} className="rogue-active-card">
             <summary>

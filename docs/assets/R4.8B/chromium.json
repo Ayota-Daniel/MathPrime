@@ -1,0 +1,55 @@
+{
+  "gates": [
+    0,
+    5,
+    10,
+    16,
+    19,
+    25
+  ],
+  "selections": [
+    "A2",
+    "O3",
+    "O3",
+    "O3",
+    "A6",
+    "A6"
+  ],
+  "bosses": [
+    1,
+    2,
+    3
+  ],
+  "survival": 11,
+  "resources": [
+    [
+      "T4",
+      "E1",
+      "T5"
+    ],
+    [
+      "E3",
+      "T1",
+      "T4"
+    ],
+    [
+      "T2",
+      "E1",
+      "T1"
+    ],
+    [
+      "E3",
+      "D3",
+      "T4"
+    ],
+    [
+      "T1",
+      "E3",
+      "T2"
+    ]
+  ],
+  "resumedChoice": true,
+  "resumedPuzzle": true,
+  "cursor": true,
+  "victoryArchived": true
+}

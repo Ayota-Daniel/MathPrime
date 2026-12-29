@@ -19,6 +19,7 @@ import {
 import { Button } from "../components/ui";
 import "../rogue/rogue.css";
 import { RoguePlaytestExport } from "../components/rogue/RoguePlaytestExport";
+import { RogueBuildOptions } from "../components/rogue/RogueBuildOptions";
 
 /** Variables `--r-*` de la page Rogue choisie dans les réglages (Ardoise par défaut). */
 function rogueVars(id: string): CSSProperties {
@@ -130,7 +131,7 @@ export function Rogue() {
               <Swords size={22} aria-hidden="true" />
             )}
           </span>
-          <span>{view.playtestR47 ? "Rogue · R4.7" : hasRun ? "Rogue" : "MathPrime"}</span>
+          <span>{view.playtestR48R ? "Rogue · R4.8B-R" : view.playtestR48 ? "Rogue · R4.8B" : view.playtestR47 ? "Rogue · R4.7" : hasRun ? "Rogue" : "MathPrime"}</span>
         </Link>
         {controller.isActive() ? (
           <button
@@ -174,8 +175,10 @@ export function Rogue() {
         )}
         <RogueDiagnostics errors={view.diagnostics} />
         {view.storageNotice && <p role="status">{view.storageNotice}</p>}
-        {view.playtestR47 && hasRun && view.screen !== "playing" && (
-          <Button onClick={downloadDiagnostics}>Télécharger les mesures R4.7</Button>
+        {view.playtestR47 && hasRun && view.screen !== "playing" && view.screen !== "build-choice" && (
+          <Button onClick={downloadDiagnostics}>
+            Télécharger les mesures {view.playtestR48R ? "R4.8B-R" : view.playtestR48 ? "R4.8B" : "R4.7"}
+          </Button>
         )}
         <div
           className={
@@ -221,6 +224,10 @@ export function Rogue() {
                 choose={(index) => send({ type: "choose", index })}
               />
             )}
+            {view.screen === "build-choice" && (
+              <RogueBuildOptions view={view} disabled={busy || Boolean(view.storageError)}
+                choose={(id) => send({ type: "choose-build", id })} />
+            )}
             {view.screen === "victory" && (
               <RogueVictory
                 busy={busy || Boolean(view.storageError)}
@@ -241,6 +248,7 @@ export function Rogue() {
           {hasRun && view.screen !== "playing" && (
             <aside className="rogue-sidebar">
               <ActiveEffects
+                hintGain={view.hintRecharge}
                 effects={view.effects}
                 rules={view.puzzle?.rules}
               />

@@ -1,3 +1,4 @@
+import { hintGain } from './hints';
 import { clamp } from './model';
 import type { CardId, Config, Difficulty, Effect, Phase, Resources, Rules } from './model';
 
@@ -60,7 +61,7 @@ export function eligibility(id: CardId, resources: Resources, config: Config): s
   if (id === 'D1' && (config.rules.minimumOccurrences[7] ?? 0) >= 1) errors.push('requirement-already-active');
   if (id === 'D2' && config.rules.maxMultiplications !== null) errors.push('budget-already-active');
   if (id === 'T3' && config.rules.requireSubtraction) errors.push('subtraction-already-active');
-  if (id === 'T5' && resources.hints >= config.hints) errors.push('hints-full');
+  if (id === 'T5' && hintGain(config, resources.hints) === 0) errors.push('hints-full');
   if (id === 'E1' && resources.lives <= 1) errors.push('unpayable-life');
   if (id === 'E2' && resources.lives >= config.lives) errors.push('lives-full');
   if (id === 'E3' && resources.hints <= 0) errors.push('unpayable-hint');
@@ -71,7 +72,7 @@ export function acquire(id: CardId, resources: Resources, config: Config): Resou
   if (errors.length) throw new Error(errors.join(','));
   return {
     lives: resources.lives + Number(id === 'E2') - Number(id === 'E1'),
-    hints: resources.hints + Number(id === 'T5') - Number(id === 'E3'),
+    hints: resources.hints + (id === 'T5' ? hintGain(config, resources.hints) : 0) - Number(id === 'E3'),
     effects: [...resources.effects, { id, remaining: CARDS[id].duration, level: 1, shieldUsed: false }],
   };
 }

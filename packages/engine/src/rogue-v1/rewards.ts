@@ -1,9 +1,12 @@
+import { hintGain } from "./hints";
 import { acquire, BALANCE, CARDS, eligibility } from './cards';
 import { phaseAt, random, totalStages } from './model';
 import type { CardId, Effect, Offer, Resources, Run } from './model';
 import type { RogueGenerator } from './generator';
+import { excludedMathCards } from './r48/windows';
 
 export function applyOffer(run: Run, offer: Offer): Resources {
+  if (run.config.r48 && excludedMathCards.has(offer.card)) throw new Error('legacy-math-card');
   let resources: Resources = { lives: run.lives, hints: run.hints, effects: run.effects.map(effect => ({ ...effect })) };
   if (offer.kind === 'upgrade') {
     const effect = resources.effects.find(effect => effect.id === offer.card);
@@ -20,6 +23,7 @@ export function applyOffer(run: Run, offer: Offer): Resources {
  * This is a preflight for the current build, never a promise about future unchosen cards.
  */
 export function futureErrors(run: Run, effects: Effect[], generator: RogueGenerator): string[] {
+  if (run.config.r48) return effects.some(({ id }) => excludedMathCards.has(id)) ? ['legacy-math-card'] : [];
   const horizon = generator.covers ? 12 : 4;
   const end = Math.max(totalStages(run.config) + horizon, run.stage + horizon);
   for (let stage = run.stage; stage < end; stage++) {
@@ -47,6 +51,7 @@ export function draft(run: Run, major: boolean, generator: RogueGenerator): { of
   const rejected: { id: string; reasons: string[] }[] = [];
   for (const definition of Object.values(CARDS)) {
     const id = definition.id;
+    if (run.config.r48 && excludedMathCards.has(id)) continue;
     if (!major && definition.appearance === 'major') continue;
     const active = run.effects.find(effect => effect.id === id);
     const offer: Offer = { id, card: id, kind: 'add' };
@@ -68,6 +73,9 @@ export function draft(run: Run, major: boolean, generator: RogueGenerator): { of
     }
     if ((run.purchases[id] ?? 0) >= BALANCE.maximumPurchases) errors.push('purchase-limit');
     if (!errors.length) errors = futureErrors(run, applyOffer(run, offer).effects, generator);
+    if (!errors.length && id === 'T5' && run.config.hintEconomy) {
+      offer.hintGain = hintGain(run.config, run.hints);
+    }
     if (errors.length) rejected.push({ id: offer.id, reasons: errors });
     else candidates.push(offer);
   }

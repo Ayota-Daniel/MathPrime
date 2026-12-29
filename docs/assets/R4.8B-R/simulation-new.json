@@ -1,0 +1,890 @@
+{
+  "campaigns": 1000,
+  "longSurvivalCampaigns": 100,
+  "survivalEncountersRequired": 100,
+  "blocking": 0,
+  "policies": {
+    "random": {
+      "campaigns": 275,
+      "victories": 275,
+      "longSurvivals": 25,
+      "buildChanges": 835,
+      "encounterVariants": [
+        "Contrat et boss",
+        "comparaison des signes",
+        "multiplications mesurées",
+        "ordre des opérations",
+        "soustractions bornées",
+        "écho des chiffres"
+      ]
+    },
+    "keep": {
+      "campaigns": 275,
+      "victories": 275,
+      "longSurvivals": 25,
+      "buildChanges": 126,
+      "encounterVariants": [
+        "Contrat et boss",
+        "comparaison des signes",
+        "multiplications mesurées",
+        "ordre des opérations",
+        "soustractions bornées",
+        "écho des chiffres"
+      ]
+    },
+    "evolve": {
+      "campaigns": 275,
+      "victories": 275,
+      "longSurvivals": 25,
+      "buildChanges": 872,
+      "encounterVariants": [
+        "Contrat et boss",
+        "comparaison des signes",
+        "multiplications mesurées",
+        "ordre des opérations",
+        "soustractions bornées",
+        "écho des chiffres"
+      ]
+    },
+    "replace": {
+      "campaigns": 275,
+      "victories": 275,
+      "longSurvivals": 25,
+      "buildChanges": 1000,
+      "encounterVariants": [
+        "Contrat et boss",
+        "comparaison des signes",
+        "multiplications mesurées",
+        "ordre des opérations",
+        "soustractions bornées",
+        "écho des chiffres"
+      ]
+    }
+  },
+  "phases": {
+    "I": {
+      "encounters": 5500,
+      "lengths": {
+        "3": 391,
+        "4": 1841,
+        "5": 3268
+      },
+      "targets": 132,
+      "shapes": 56,
+      "forms": 346
+    },
+    "II": {
+      "encounters": 5500,
+      "lengths": {
+        "5": 1314,
+        "6": 4186
+      },
+      "targets": 147,
+      "shapes": 106,
+      "forms": 615
+    },
+    "III": {
+      "encounters": 6600,
+      "lengths": {
+        "5": 1142,
+        "6": 3698,
+        "7": 1760
+      },
+      "targets": 150,
+      "shapes": 238,
+      "forms": 1124
+    },
+    "S": {
+      "encounters": 300,
+      "lengths": {
+        "6": 142,
+        "7": 90,
+        "8": 68
+      },
+      "targets": 124,
+      "shapes": 121,
+      "forms": 262
+    },
+    "S+": {
+      "encounters": 9700,
+      "lengths": {
+        "7": 5621,
+        "8": 4079
+      },
+      "targets": 138,
+      "shapes": 123,
+      "forms": 418
+    }
+  },
+  "ruleset": "rogue-v1-r4.8-2",
+  "exposure": {
+    "I": {
+      "CH1": {
+        "eligible": 1100,
+        "offered": 223,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 20.27
+      },
+      "CH2": {
+        "eligible": 1100,
+        "offered": 233,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 21.18
+      },
+      "CH3": {
+        "eligible": 1100,
+        "offered": 241,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 21.91
+      },
+      "O2": {
+        "eligible": 1100,
+        "offered": 274,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 24.91
+      },
+      "O3": {
+        "eligible": 1100,
+        "offered": 260,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 23.64
+      },
+      "Q1": {
+        "eligible": 1100,
+        "offered": 258,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 23.45
+      },
+      "Q2": {
+        "eligible": 1100,
+        "offered": 261,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 23.73
+      },
+      "P1": {
+        "eligible": 1100,
+        "offered": 244,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 22.18
+      },
+      "P2": {
+        "eligible": 1100,
+        "offered": 243,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 22.09
+      },
+      "P3": {
+        "eligible": 1100,
+        "offered": 228,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 20.73
+      },
+      "A1": {
+        "eligible": 1100,
+        "offered": 286,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 26.0
+      },
+      "A2": {
+        "eligible": 1100,
+        "offered": 261,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 23.73
+      },
+      "C1": {
+        "eligible": 1100,
+        "offered": 288,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 26.18
+      }
+    },
+    "II": {
+      "CH1": {
+        "eligible": 1100,
+        "offered": 180,
+        "keep": 66,
+        "evolve": 0,
+        "frequencyPercent": 16.36
+      },
+      "CH2": {
+        "eligible": 1100,
+        "offered": 177,
+        "keep": 88,
+        "evolve": 0,
+        "frequencyPercent": 16.09
+      },
+      "CH3": {
+        "eligible": 1100,
+        "offered": 191,
+        "keep": 84,
+        "evolve": 0,
+        "frequencyPercent": 17.36
+      },
+      "CH4": {
+        "eligible": 1100,
+        "offered": 198,
+        "keep": 0,
+        "evolve": 84,
+        "frequencyPercent": 18.0
+      },
+      "O3": {
+        "eligible": 1100,
+        "offered": 196,
+        "keep": 70,
+        "evolve": 0,
+        "frequencyPercent": 17.82
+      },
+      "O4": {
+        "eligible": 1100,
+        "offered": 172,
+        "keep": 0,
+        "evolve": 17,
+        "frequencyPercent": 15.64
+      },
+      "O7": {
+        "eligible": 1100,
+        "offered": 153,
+        "keep": 0,
+        "evolve": 22,
+        "frequencyPercent": 13.91
+      },
+      "O8": {
+        "eligible": 1100,
+        "offered": 178,
+        "keep": 0,
+        "evolve": 31,
+        "frequencyPercent": 16.18
+      },
+      "Q1": {
+        "eligible": 1100,
+        "offered": 180,
+        "keep": 80,
+        "evolve": 0,
+        "frequencyPercent": 16.36
+      },
+      "Q2": {
+        "eligible": 1100,
+        "offered": 219,
+        "keep": 92,
+        "evolve": 0,
+        "frequencyPercent": 19.91
+      },
+      "Q3": {
+        "eligible": 1100,
+        "offered": 143,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 13.0
+      },
+      "P1": {
+        "eligible": 1100,
+        "offered": 178,
+        "keep": 82,
+        "evolve": 0,
+        "frequencyPercent": 16.18
+      },
+      "P2": {
+        "eligible": 1100,
+        "offered": 184,
+        "keep": 95,
+        "evolve": 0,
+        "frequencyPercent": 16.73
+      },
+      "P3": {
+        "eligible": 1100,
+        "offered": 179,
+        "keep": 80,
+        "evolve": 0,
+        "frequencyPercent": 16.27
+      },
+      "P4": {
+        "eligible": 1100,
+        "offered": 175,
+        "keep": 0,
+        "evolve": 80,
+        "frequencyPercent": 15.91
+      },
+      "P6": {
+        "eligible": 1100,
+        "offered": 115,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 10.45
+      },
+      "A1": {
+        "eligible": 1100,
+        "offered": 239,
+        "keep": 96,
+        "evolve": 0,
+        "frequencyPercent": 21.73
+      },
+      "A4": {
+        "eligible": 1100,
+        "offered": 243,
+        "keep": 0,
+        "evolve": 96,
+        "frequencyPercent": 22.09
+      }
+    },
+    "III": {
+      "CH1": {
+        "eligible": 1100,
+        "offered": 109,
+        "keep": 60,
+        "evolve": 0,
+        "frequencyPercent": 9.91
+      },
+      "CH2": {
+        "eligible": 1100,
+        "offered": 131,
+        "keep": 62,
+        "evolve": 0,
+        "frequencyPercent": 11.91
+      },
+      "CH3": {
+        "eligible": 1100,
+        "offered": 136,
+        "keep": 67,
+        "evolve": 0,
+        "frequencyPercent": 12.36
+      },
+      "CH4": {
+        "eligible": 1100,
+        "offered": 180,
+        "keep": 61,
+        "evolve": 67,
+        "frequencyPercent": 16.36
+      },
+      "CH5": {
+        "eligible": 1100,
+        "offered": 73,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 6.64
+      },
+      "CH6": {
+        "eligible": 1100,
+        "offered": 187,
+        "keep": 0,
+        "evolve": 122,
+        "frequencyPercent": 17.0
+      },
+      "O3": {
+        "eligible": 1100,
+        "offered": 125,
+        "keep": 59,
+        "evolve": 0,
+        "frequencyPercent": 11.36
+      },
+      "O4": {
+        "eligible": 1100,
+        "offered": 124,
+        "keep": 54,
+        "evolve": 20,
+        "frequencyPercent": 11.27
+      },
+      "O5": {
+        "eligible": 1100,
+        "offered": 60,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 5.45
+      },
+      "O7": {
+        "eligible": 1100,
+        "offered": 129,
+        "keep": 56,
+        "evolve": 15,
+        "frequencyPercent": 11.73
+      },
+      "O8": {
+        "eligible": 1100,
+        "offered": 143,
+        "keep": 50,
+        "evolve": 24,
+        "frequencyPercent": 13.0
+      },
+      "Q1": {
+        "eligible": 1100,
+        "offered": 138,
+        "keep": 73,
+        "evolve": 0,
+        "frequencyPercent": 12.55
+      },
+      "Q2": {
+        "eligible": 1100,
+        "offered": 137,
+        "keep": 74,
+        "evolve": 0,
+        "frequencyPercent": 12.45
+      },
+      "Q3": {
+        "eligible": 1100,
+        "offered": 107,
+        "keep": 41,
+        "evolve": 0,
+        "frequencyPercent": 9.73
+      },
+      "Q5": {
+        "eligible": 1100,
+        "offered": 147,
+        "keep": 0,
+        "evolve": 73,
+        "frequencyPercent": 13.36
+      },
+      "Q6": {
+        "eligible": 1100,
+        "offered": 126,
+        "keep": 0,
+        "evolve": 41,
+        "frequencyPercent": 11.45
+      },
+      "P1": {
+        "eligible": 1100,
+        "offered": 131,
+        "keep": 73,
+        "evolve": 0,
+        "frequencyPercent": 11.91
+      },
+      "P2": {
+        "eligible": 1100,
+        "offered": 138,
+        "keep": 78,
+        "evolve": 0,
+        "frequencyPercent": 12.55
+      },
+      "P3": {
+        "eligible": 1100,
+        "offered": 113,
+        "keep": 56,
+        "evolve": 0,
+        "frequencyPercent": 10.27
+      },
+      "P4": {
+        "eligible": 1100,
+        "offered": 153,
+        "keep": 47,
+        "evolve": 56,
+        "frequencyPercent": 13.91
+      },
+      "P6": {
+        "eligible": 1100,
+        "offered": 98,
+        "keep": 39,
+        "evolve": 0,
+        "frequencyPercent": 8.91
+      },
+      "A2": {
+        "eligible": 1100,
+        "offered": 76,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 6.91
+      },
+      "A3": {
+        "eligible": 1100,
+        "offered": 131,
+        "keep": 0,
+        "evolve": 56,
+        "frequencyPercent": 11.91
+      },
+      "A4": {
+        "eligible": 1100,
+        "offered": 161,
+        "keep": 76,
+        "evolve": 18,
+        "frequencyPercent": 14.64
+      },
+      "A5": {
+        "eligible": 1100,
+        "offered": 69,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 6.27
+      },
+      "A6": {
+        "eligible": 1100,
+        "offered": 77,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 7.0
+      },
+      "C5": {
+        "eligible": 1100,
+        "offered": 101,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 9.18
+      }
+    },
+    "S": {
+      "CH1": {
+        "eligible": 100,
+        "offered": 9,
+        "keep": 3,
+        "evolve": 0,
+        "frequencyPercent": 9.0
+      },
+      "CH2": {
+        "eligible": 100,
+        "offered": 14,
+        "keep": 8,
+        "evolve": 0,
+        "frequencyPercent": 14.0
+      },
+      "CH3": {
+        "eligible": 100,
+        "offered": 5,
+        "keep": 3,
+        "evolve": 0,
+        "frequencyPercent": 5.0
+      },
+      "CH4": {
+        "eligible": 100,
+        "offered": 14,
+        "keep": 5,
+        "evolve": 3,
+        "frequencyPercent": 14.0
+      },
+      "CH5": {
+        "eligible": 100,
+        "offered": 2,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 2.0
+      },
+      "CH6": {
+        "eligible": 100,
+        "offered": 18,
+        "keep": 4,
+        "evolve": 11,
+        "frequencyPercent": 18.0
+      },
+      "O3": {
+        "eligible": 100,
+        "offered": 15,
+        "keep": 4,
+        "evolve": 0,
+        "frequencyPercent": 15.0
+      },
+      "O4": {
+        "eligible": 100,
+        "offered": 8,
+        "keep": 1,
+        "evolve": 1,
+        "frequencyPercent": 8.0
+      },
+      "O5": {
+        "eligible": 100,
+        "offered": 7,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 7.0
+      },
+      "O7": {
+        "eligible": 100,
+        "offered": 9,
+        "keep": 3,
+        "evolve": 2,
+        "frequencyPercent": 9.0
+      },
+      "O8": {
+        "eligible": 100,
+        "offered": 9,
+        "keep": 4,
+        "evolve": 1,
+        "frequencyPercent": 9.0
+      },
+      "Q1": {
+        "eligible": 100,
+        "offered": 8,
+        "keep": 4,
+        "evolve": 0,
+        "frequencyPercent": 8.0
+      },
+      "Q2": {
+        "eligible": 100,
+        "offered": 10,
+        "keep": 2,
+        "evolve": 0,
+        "frequencyPercent": 10.0
+      },
+      "Q3": {
+        "eligible": 100,
+        "offered": 8,
+        "keep": 2,
+        "evolve": 0,
+        "frequencyPercent": 8.0
+      },
+      "Q5": {
+        "eligible": 100,
+        "offered": 11,
+        "keep": 3,
+        "evolve": 4,
+        "frequencyPercent": 11.0
+      },
+      "Q6": {
+        "eligible": 100,
+        "offered": 19,
+        "keep": 10,
+        "evolve": 2,
+        "frequencyPercent": 19.0
+      },
+      "P2": {
+        "eligible": 100,
+        "offered": 10,
+        "keep": 7,
+        "evolve": 0,
+        "frequencyPercent": 10.0
+      },
+      "P3": {
+        "eligible": 100,
+        "offered": 11,
+        "keep": 4,
+        "evolve": 0,
+        "frequencyPercent": 11.0
+      },
+      "P4": {
+        "eligible": 100,
+        "offered": 15,
+        "keep": 4,
+        "evolve": 4,
+        "frequencyPercent": 15.0
+      },
+      "P5": {
+        "eligible": 100,
+        "offered": 7,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 7.0
+      },
+      "P6": {
+        "eligible": 100,
+        "offered": 8,
+        "keep": 5,
+        "evolve": 0,
+        "frequencyPercent": 8.0
+      },
+      "A1": {
+        "eligible": 100,
+        "offered": 8,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 8.0
+      },
+      "A2": {
+        "eligible": 100,
+        "offered": 7,
+        "keep": 2,
+        "evolve": 0,
+        "frequencyPercent": 7.0
+      },
+      "A3": {
+        "eligible": 100,
+        "offered": 11,
+        "keep": 4,
+        "evolve": 2,
+        "frequencyPercent": 11.0
+      },
+      "A4": {
+        "eligible": 100,
+        "offered": 4,
+        "keep": 2,
+        "evolve": 0,
+        "frequencyPercent": 4.0
+      },
+      "A5": {
+        "eligible": 100,
+        "offered": 10,
+        "keep": 2,
+        "evolve": 0,
+        "frequencyPercent": 10.0
+      },
+      "A6": {
+        "eligible": 100,
+        "offered": 14,
+        "keep": 2,
+        "evolve": 4,
+        "frequencyPercent": 14.0
+      },
+      "C1": {
+        "eligible": 100,
+        "offered": 12,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 12.0
+      },
+      "C3": {
+        "eligible": 100,
+        "offered": 6,
+        "keep": 0,
+        "evolve": 0,
+        "frequencyPercent": 6.0
+      },
+      "C5": {
+        "eligible": 100,
+        "offered": 11,
+        "keep": 6,
+        "evolve": 0,
+        "frequencyPercent": 11.0
+      }
+    },
+    "S+": {
+      "CH6": {
+        "eligible": 1700,
+        "offered": 1468,
+        "keep": 590,
+        "evolve": 11,
+        "frequencyPercent": 86.35
+      },
+      "A3": {
+        "eligible": 1700,
+        "offered": 570,
+        "keep": 200,
+        "evolve": 5,
+        "frequencyPercent": 33.53
+      },
+      "A5": {
+        "eligible": 1700,
+        "offered": 570,
+        "keep": 223,
+        "evolve": 1,
+        "frequencyPercent": 33.53
+      },
+      "A6": {
+        "eligible": 1700,
+        "offered": 747,
+        "keep": 272,
+        "evolve": 200,
+        "frequencyPercent": 43.94
+      },
+      "C1": {
+        "eligible": 1700,
+        "offered": 495,
+        "keep": 52,
+        "evolve": 0,
+        "frequencyPercent": 29.12
+      },
+      "C3": {
+        "eligible": 1700,
+        "offered": 547,
+        "keep": 67,
+        "evolve": 26,
+        "frequencyPercent": 32.18
+      },
+      "C5": {
+        "eligible": 1700,
+        "offered": 703,
+        "keep": 216,
+        "evolve": 26,
+        "frequencyPercent": 41.35
+      }
+    }
+  },
+  "replacements": 7302,
+  "repeatedReplacements": 600,
+  "offered": {
+    "C1": 795,
+    "P1": 553,
+    "CH2": 555,
+    "CH4": 392,
+    "P3": 531,
+    "O7": 291,
+    "Q3": 258,
+    "P2": 575,
+    "O2": 274,
+    "CH3": 573,
+    "Q1": 584,
+    "CH1": 521,
+    "A4": 408,
+    "Q2": 627,
+    "CH6": 1673,
+    "A1": 533,
+    "CH5": 75,
+    "A2": 344,
+    "O3": 596,
+    "P6": 221,
+    "O4": 304,
+    "A3": 712,
+    "O5": 67,
+    "P4": 343,
+    "O8": 330,
+    "C5": 815,
+    "A6": 838,
+    "Q5": 158,
+    "A5": 649,
+    "Q6": 145,
+    "P5": 7,
+    "C3": 553
+  },
+  "chosen": {
+    "C1": 158,
+    "CH4": 107,
+    "Q3": 73,
+    "O2": 79,
+    "CH1": 166,
+    "Q2": 237,
+    "CH5": 24,
+    "A2": 110,
+    "P6": 75,
+    "A1": 174,
+    "Q1": 216,
+    "O3": 165,
+    "O4": 88,
+    "P1": 211,
+    "O7": 96,
+    "O8": 99,
+    "C5": 266,
+    "P2": 240,
+    "CH6": 673,
+    "A4": 116,
+    "CH3": 208,
+    "A6": 318,
+    "Q5": 34,
+    "P3": 192,
+    "A3": 260,
+    "CH2": 215,
+    "A5": 268,
+    "Q6": 55,
+    "P4": 92,
+    "O5": 11,
+    "C3": 71,
+    "P5": 3
+  },
+  "transitions": {
+    "start": 1100,
+    "replace": 2445,
+    "keep": 1167,
+    "evolve": 388
+  },
+  "numberOfOffers": 5100,
+  "offersWithTwoFromSameFamily": 1034,
+  "longRotation": {
+    "minBuilds": 1,
+    "minEncounterVariants": 2
+  },
+  "repeatedTargetsWithinSix": 0,
+  "repeatedShapesWithinSix": 4605,
+  "peakEstimatedCatalogueBytes": 1756448,
+  "peakNodeProcessRssBytes": 178442240,
+  "preparation": {
+    "count": 27600,
+    "p50Ms": 0.11387999999988097,
+    "p95Ms": 0.23732799999925192,
+    "p99Ms": 0.48878200000035577,
+    "maxMs": 5.320596999999907
+  }
+}

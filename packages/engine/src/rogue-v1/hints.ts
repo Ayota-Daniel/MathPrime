@@ -1,4 +1,16 @@
-import type { Puzzle } from './model';
+import type { Config, Puzzle } from './model';
+
+export function hintCapacity(config: Config) {
+  return config.hintEconomy?.capacity ?? config.hints;
+}
+
+export function hintGain(config: Config, reserve: number) {
+  return Math.max(0, Math.min(config.hintEconomy?.recharge ?? 1, hintCapacity(config) - reserve));
+}
+
+export function hintGainLabel(gain: number) {
+  return `+${gain} indice${gain === 1 ? '' : 's'}`;
+}
 
 const readable = (text: string) => text.replace(/\*/g, '×').replace(/-/g, '−');
 

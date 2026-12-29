@@ -14,7 +14,7 @@ export interface Clock {
   cancel(handle: unknown): void;
 }
 export type SessionFormat = 'short' | 'full';
-export type Screen = 'preparation' | 'playing' | 'result' | 'reward' | 'victory' | 'ended';
+export type Screen = 'preparation' | 'build-choice' | 'playing' | 'result' | 'reward' | 'victory' | 'ended';
 export interface Attempt {
   stage: number;
   puzzle: Puzzle;
@@ -69,6 +69,11 @@ export class PlaytestSession {
   }
   private prepare(): void {
     this.run = transition(this.run, { type: 'start' }, this.generator);
+    if (this.run.status === 'build-choice') {
+      this.screen = 'build-choice';
+      this.pendingAttempt = null;
+      return;
+    }
     if (this.run.status === 'blocked') {
       this.end('generation-unavailable');
       return;
@@ -129,7 +134,7 @@ export class PlaytestSession {
     attempt.effectsAfter = this.run.effects.map(effect => ({ ...effect }));
     this.screen = 'result';
     this.message = '';
-    if (this.run.status === 'ready' && this.generator instanceof CatalogueGenerator) {
+    if (this.run.status === 'ready' && !this.run.config.r48 && this.generator instanceof CatalogueGenerator) {
       const run = this.run;
       this.generator.reserve(run.config, run.effects, phaseAt(run.stage, run.config), random(run.seed)[0],
         run.nextSeconds, run.lastTarget, recentPuzzles(run));
@@ -186,6 +191,15 @@ export class PlaytestSession {
     }
     if (this.screen === 'result' && command === 'suivant' && !argument) { this.afterResult(); return; }
     if (this.screen === 'reward' && command === 'choisir') { this.choose(argument); return; }
+    if (this.screen === 'build-choice' && command === 'batir' && input === `batir ${argument}`) {
+      if (!this.run.buildOffers?.some(({ id }) => id === argument)) {
+        this.message = 'Choisissez un des contrats proposés.';
+        return;
+      }
+      this.run = transition(this.run, { type: 'choose-build', id: argument }, this.generator);
+      this.prepare();
+      return;
+    }
     if (this.screen === 'victory' && ['terminer', 'survie'].includes(command) && !argument) {
       this.run = transition(this.run, { type: command === 'terminer' ? 'finish' : 'continue' }, this.generator);
       if (command === 'terminer') this.end('victory-finished');

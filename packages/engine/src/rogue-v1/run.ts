@@ -2,9 +2,10 @@ import { BALANCE, expire, puzzleScore, starsFor } from './cards';
 import { Generator } from './generator';
 import type { RogueGenerator } from './generator';
 import { RECENT_ENCOUNTERS } from './difficulty';
-import { catalogueHint, fragmentHint, progressiveHint } from './hints';
-import { exceedsTechnicalLimit, inspectPuzzleExpression, puzzleValue } from './r47/answer';
-import { R47C_ENGINE } from './r47/spec-c';
+import { catalogueHint, fragmentHint, progressiveHint, hintGain, hintCapacity } from './hints';
+import { exceedsTechnicalLimit, hasFragmentHints, inspectPuzzleExpression, puzzleValue } from './r47/answer';
+import { mathBuildOffers } from './r48/choices';
+import { buildChapter, isBuildMilestone } from './r48/windows';
 import { DEFAULT_CONFIG, phaseAt, random, totalStages } from './model';
 import type { Config, Run, Puzzle } from './model';
 import { applyOffer, draft } from './rewards';
@@ -15,11 +16,12 @@ export type Action =
   | { type: 'submit'; expression: string }
   | { type: 'hint' }
   | { type: 'choose'; offer: string | null }
+  | { type: 'choose-build'; id: string }
   | { type: 'finish' }
   | { type: 'continue' };
 
 export function newRun(seed = 1, config: Config = DEFAULT_CONFIG): Run {
-  if (!Number.isFinite(seed) || config.lives < 1 || config.hints < 0 || config.ordinaryPerAct < 1
+  if (!Number.isFinite(seed) || config.lives < 1 || config.hints < 0 || config.hints > hintCapacity(config) || config.ordinaryPerAct < 1
     || !Number.isInteger(config.ordinaryPerAct) || config.bossPhases.some(n => !Number.isInteger(n) || n < 1)
     || config.minimumTargets < 2 || config.minimumSeconds <= 0 || config.maximumSeconds < config.minimumSeconds
     || config.seconds.some(n => !Number.isFinite(n) || n <= 0)) throw new Error('invalid-run-config');
@@ -60,7 +62,7 @@ function succeed(run: Run, stars: number, operands: number, generator: RogueGene
     run.score += run.config.bossRewards[phase.act - 1];
     const bossPoints = run.config.bossRewards[phase.act - 1];
     if (run.config.r47?.bossHintRecharge) {
-      const restored = Number(run.hints < run.config.hints);
+      const restored = hintGain(run.config, run.hints);
       run.hints += restored;
       event(run, 'boss-defeated', { act: phase.act, points: bossPoints, hintRecharge: restored });
     } else event(run, 'boss-defeated', { act: phase.act, points: bossPoints });
@@ -100,11 +102,22 @@ export function transition(previous: Run, action: Action, generator: RogueGenera
     return run;
   }
   if (action.type === 'start' && run.status === 'ready') {
+    const phase = phaseAt(run.stage, run.config);
+    if (run.config.r48 && isBuildMilestone(phase) && run.config.r48.selectedAt !== run.stage) {
+      const { selected, seed } = mathBuildOffers(buildChapter(phase), run.config.r48.buildId, run.seed,
+        run.previousBuildOffers);
+      if (run.config.rotateBuildOffers) run.previousBuildOffers = selected.map(({ id }) => id);
+      run.seed = seed;
+      run.buildOffers = selected;
+      run.status = 'build-choice';
+      event(run, 'build-offered', selected);
+      return run;
+    }
     const [value, seed] = random(run.seed);
     if (!run.config.r47) run.seed = seed;
     const recent = recentPuzzles(run);
     const result = generator.generate(
-      run.config, run.effects, phaseAt(run.stage, run.config),
+      run.config, run.effects, phase,
       value, run.nextSeconds, run.lastTarget, recent,
     );
     if (!result.puzzle) {
@@ -122,10 +135,19 @@ export function transition(previous: Run, action: Action, generator: RogueGenera
     event(run, 'puzzle', { ...result.puzzle, effects: run.effects.map(effect => ({ ...effect })), lives: run.lives, hints: run.hints, diagnostics: result.diagnostics });
     return run;
   }
+  if (action.type === 'choose-build' && run.status === 'build-choice' && run.config.r48) {
+    const choice = run.buildOffers?.find(({ id }) => id === action.id);
+    if (!choice) throw new Error('unknown-math-build-offer');
+    run.config = { ...run.config, r48: { ...run.config.r48, buildId: choice.id, selectedAt: run.stage } };
+    run.buildOffers = [];
+    run.status = 'ready';
+    event(run, 'build-chosen', choice);
+    return run;
+  }
   if (action.type === 'hint' && run.status === 'playing') {
     if (run.hints <= 0) throw new Error('no-hints');
     const puzzle = run.current!;
-    const information = run.config.r47?.engine === R47C_ENGINE ? fragmentHint(puzzle, run.hintsUsed)
+    const information = hasFragmentHints(run.config.r47?.engine) ? fragmentHint(puzzle, run.hintsUsed)
       : run.config.r47?.progressiveHints ? catalogueHint(puzzle, run.hintsUsed) : progressiveHint(puzzle, run.hintsUsed);
     if (!information) return run;
     run.hints--; run.hintsUsed++;

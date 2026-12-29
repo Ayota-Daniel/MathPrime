@@ -9,13 +9,19 @@ import { decodedShardBytes, encodedCatalogueBytes, MAX_ESTIMATED_BYTES } from '.
 import type { Catalogue, CataloguePool, CatalogueRow } from './catalogue-types';
 import { buildObligations, catalogueRules, encounterKey, mandatoryBossRules, phaseKey, R47_ENGINE, R47_SEARCH } from './spec';
 import { encounterKeyC, R47C_ENGINE } from './spec-c';
+import { mathCataloguePayload } from '../r48/catalogue-data';
+import { MAX_MATH_CATALOGUE_BYTES } from '../r48/catalogue-spec';
+import { mathPoolReference } from '../r48/choices';
+import { mathBuildById, R48_BUILD_REGISTRY, R48_CATALOGUE } from '../r48/registry';
+import { excludedMathCards } from '../r48/windows';
 
 const MAX_SHARDS = 2;
 const encodedBytes = encodedCatalogueBytes(cataloguePayload, catalogueKeys.length) + encodedCatalogueBytes(payloadC, keysC.length);
+const mathBytes = encodedCatalogueBytes(mathCataloguePayload, Object.keys(mathCataloguePayload).length);
 const keys = new Set(catalogueKeys);
 // The decoded catalogue is immutable. Replay and foreground sessions share
 // the same cache and memory budget, including during archive replacement.
-const shards = new Map<string, { bytes: number; data: Catalogue | CataloguePool }>();
+const shards = new Map<string, { bytes: number; data: unknown }>();
 let retainedBytes = encodedBytes;
 let peakBytes = encodedBytes;
 
@@ -37,56 +43,81 @@ export class CatalogueGenerator implements RogueGenerator {
   diagnostics() {
     const sorted = [...this.samples].sort((a, b) => a - b);
     const percentile = (fraction: number) => sorted[Math.ceil(sorted.length * fraction) - 1] ?? 0;
+    const math = this.engine === R48_CATALOGUE;
     return { engine: this.engine, selections: this.selections, decodes: this.decodeCount, evictions: this.evictions,
-      estimatedBytes: retainedBytes, peakEstimatedBytes: peakBytes, limitBytes: MAX_ESTIMATED_BYTES,
+      estimatedBytes: retainedBytes + (math ? mathBytes : 0), peakEstimatedBytes: peakBytes + (math ? mathBytes : 0),
+      limitBytes: math ? MAX_MATH_CATALOGUE_BYTES : MAX_ESTIMATED_BYTES,
       samples: sorted.length, p50Ms: percentile(0.5), p95Ms: percentile(0.95), p99Ms: percentile(0.99), maxMs: percentile(1) };
   }
 
   private load(phase: Phase, encounter: string, revisionC: boolean): CataloguePool | undefined {
     const key = revisionC ? catalogueIndex[encounter] : phaseKey(phase);
     const cacheKey = revisionC ? `c:${key}` : key;
-    const getPool = (data: Catalogue | CataloguePool): CataloguePool | undefined =>
-      revisionC ? data as CataloguePool : (data as Catalogue)[encounter];
+    const data = this.decode(cacheKey, (revisionC ? payloadC : cataloguePayload)[key]);
+    return revisionC ? data as CataloguePool | undefined : (data as Catalogue | undefined)?.[encounter];
+  }
+
+  private decode(cacheKey: string, raw?: string): unknown {
     const existing = shards.get(cacheKey);
     if (existing) {
       shards.delete(cacheKey);
       shards.set(cacheKey, existing);
-      return getPool(existing.data);
+      return existing.data;
     }
-    const raw = (revisionC ? payloadC : cataloguePayload)[key];
     if (!raw) return;
     const bytes = decodedShardBytes(raw);
-    if (encodedBytes + bytes > MAX_ESTIMATED_BYTES) return;
-    while (shards.size >= MAX_SHARDS || retainedBytes + bytes > MAX_ESTIMATED_BYTES) {
+    const limit = Math.min(MAX_ESTIMATED_BYTES, MAX_MATH_CATALOGUE_BYTES - mathBytes);
+    if (encodedBytes + bytes > limit) return;
+    while (shards.size >= MAX_SHARDS || retainedBytes + bytes > limit) {
       const oldest = shards.keys().next().value!;
       retainedBytes -= shards.get(oldest)!.bytes;
       shards.delete(oldest);
       this.evictions++;
     }
-    const data = JSON.parse(raw) as Catalogue | CataloguePool;
+    const data: unknown = JSON.parse(raw);
     shards.set(cacheKey, { bytes, data });
     this.decodeCount++;
     retainedBytes += bytes;
     peakBytes = Math.max(peakBytes, retainedBytes);
-    return getPool(data);
+    return data;
   }
 
   covers(config: Config, effects: Effect[], phase: Phase): boolean {
     const engine = config.r47?.engine;
     const rules = catalogueRules(config, effects, phase);
-    return (engine === R47_ENGINE || engine === R47C_ENGINE) && config.minimumTargets <= 2 &&
+    const fixedDomain = config.minimumTargets <= 2 &&
       config.search.maxOperands === R47_SEARCH.maxOperands && config.search.magnitude === R47_SEARCH.magnitude &&
       config.search.maxTarget === R47_SEARCH.maxTarget && config.rules.numbers.join(',') === '3,5,7' &&
       config.rules.operations.join(',') === '+,-,*' &&
-      Object.entries(config.rules.minimumOccurrences).every(([digit, count]) => digit === '7' || count === 0) &&
+      Object.entries(config.rules.minimumOccurrences).every(([digit, count]) => digit === '7' || count === 0);
+    if (!fixedDomain) return false;
+    if (engine === R48_CATALOGUE) {
+      return config.r48?.registry === R48_BUILD_REGISTRY && buildObligations(rules).length === 0 &&
+        !effects.some(({ id }) => excludedMathCards.has(id)) && Boolean(mathPoolReference(config, phase));
+    }
+    return (engine === R47_ENGINE || engine === R47C_ENGINE) &&
       (engine === R47C_ENGINE ? catalogueIndex[encounterKeyC(phase, rules)] !== undefined : keys.has(encounterKey(phase, rules)));
+  }
+
+  private findPool(config: Config, effects: Effect[], phase: Phase, rules: Config['rules']) {
+    if (!this.covers(config, effects, phase)) return null;
+    if (config.r48) {
+      const reference = mathPoolReference(config, phase)!;
+      const rows = this.decode(`math:${reference.key}`, reference.raw) as CatalogueRow[] | undefined;
+      if (!rows) return null;
+      const pool: CataloguePool = { rows, family: reference.variant.name, experimental: reference.variant.experimental,
+        raw: rows.length, admissible: rows.length, states: 0, rejected: [] };
+      return { pool, key: reference.key };
+    }
+    const revisionC = config.r47?.engine === R47C_ENGINE;
+    const key = revisionC ? encounterKeyC(phase, rules) : encounterKey(phase, rules);
+    const pool = this.load(phase, key, revisionC);
+    return pool ? { pool, key } : null;
   }
 
   pool(config: Config, effects: Effect[], phase: Phase): Pool {
     const rules = catalogueRules(config, effects, phase);
-    const revisionC = config.r47?.engine === R47C_ENGINE;
-    const key = revisionC ? encounterKeyC(phase, rules) : encounterKey(phase, rules);
-    const pool = this.covers(config, effects, phase) ? this.load(phase, key, revisionC) : undefined;
+    const pool = this.findPool(config, effects, phase, rules)?.pool;
     if (!pool) return { candidates: [], rules, states: 0, diagnostics: ['catalogue-unavailable'] };
     return { rules, states: pool.states, rawCandidates: pool.raw, variant: pool.family, diagnostics: [...pool.rejected],
       candidates: pool.rows.map((row) => ({ target: row[0], solution: solution(row) })) };
@@ -120,15 +151,17 @@ export class CatalogueGenerator implements RogueGenerator {
   private select(config: Config, effects: Effect[], phase: Phase, random: number, carry: number,
     previous: number | null, recent: RecentEncounter[]): { puzzle: Puzzle | null; diagnostics: string[] } {
     const rules = catalogueRules(config, effects, phase);
-    const revisionC = config.r47?.engine === R47C_ENGINE;
-    const key = revisionC ? encounterKeyC(phase, rules) : encounterKey(phase, rules);
-    const pool = this.covers(config, effects, phase) ? this.load(phase, key, revisionC) : undefined;
-    if (!pool || !(random >= 0 && random < 1)) return { puzzle: null, diagnostics: ['catalogue-unavailable'] };
+    const found = this.findPool(config, effects, phase, rules);
+    if (!found || !(random >= 0 && random < 1)) return { puzzle: null, diagnostics: ['catalogue-unavailable'] };
+    const { pool, key } = found;
+    const weighted = config.r47?.engine !== R47_ENGINE;
     const diagnostics = [...pool.rejected];
-    const choices = preferVariety(pool.rows, previous, recent, diagnostics, revisionC);
-    const row = revisionC ? weightedChoice(choices, recent, random) : choices[Math.floor(random * choices.length)];
+    const choices = preferVariety(pool.rows, previous, recent, diagnostics, weighted);
+    const row = weighted ? weightedChoice(choices, recent, random) : choices[Math.floor(random * choices.length)];
     if (!row) return { puzzle: null, diagnostics: [...diagnostics, 'no-new-target'] };
-    const constraints = [...buildObligations(rules), ...mandatoryBossRules(phase).map((rule) => ({ source: 'boss' as const, rule })),
+    const build = config.r48?.buildId ? mathBuildById.get(config.r48.buildId) : undefined;
+    const obligations = build ? build.clauses.map((rule) => ({ source: 'build' as const, buildId: build.id, rule })) : buildObligations(rules);
+    const constraints = [...obligations, ...mandatoryBossRules(phase).map((rule) => ({ source: 'boss' as const, rule })),
       ...pool.experimental.map((rule) => ({ source: 'encounter' as const, rule }))];
     const seconds = puzzleSeconds(config, effects, phase, carry);
     const witness = solution(row);
@@ -140,7 +173,7 @@ export class CatalogueGenerator implements RogueGenerator {
       obligationDiagnostics: [], variant: pool.family,
       generation: { profile: 'r4.7', rawCandidates: pool.raw, selectedCandidates: choices.length,
         progressionFallback: pool.rejected.length > 0, notes: [`admissible:${pool.admissible}`, ...diagnostics] },
-      r47: { key: `${key}/${row[0]}`, engine: revisionC ? R47C_ENGINE : R47_ENGINE, magnitude: config.search.magnitude, maxOperands: config.search.maxOperands,
+      r47: { key: `${key}/${row[0]}`, engine: config.r47!.engine, magnitude: config.search.magnitude, maxOperands: config.search.maxOperands,
         constraints, optimalSequences: row[2], multiplications: [row[3], row[4]] },
     } };
   }

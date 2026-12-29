@@ -1,0 +1,210 @@
+{
+  "campaigns": 1000,
+  "longSurvivalCampaigns": 100,
+  "survivalEncountersRequired": 100,
+  "blocking": 0,
+  "policies": {
+    "random": {
+      "campaigns": 275,
+      "victories": 275,
+      "longSurvivals": 25,
+      "buildChanges": 837,
+      "encounterVariants": [
+        "Contrat et boss",
+        "comparaison des signes",
+        "multiplications mesurées",
+        "ordre des opérations",
+        "soustractions bornées",
+        "écho des chiffres"
+      ]
+    },
+    "keep": {
+      "campaigns": 275,
+      "victories": 275,
+      "longSurvivals": 25,
+      "buildChanges": 529,
+      "encounterVariants": [
+        "Contrat et boss",
+        "comparaison des signes",
+        "multiplications mesurées",
+        "ordre des opérations",
+        "soustractions bornées",
+        "écho des chiffres"
+      ]
+    },
+    "evolve": {
+      "campaigns": 275,
+      "victories": 275,
+      "longSurvivals": 25,
+      "buildChanges": 865,
+      "encounterVariants": [
+        "Contrat et boss",
+        "comparaison des signes",
+        "multiplications mesurées",
+        "ordre des opérations",
+        "soustractions bornées",
+        "écho des chiffres"
+      ]
+    },
+    "replace": {
+      "campaigns": 275,
+      "victories": 275,
+      "longSurvivals": 25,
+      "buildChanges": 1000,
+      "encounterVariants": [
+        "Contrat et boss",
+        "comparaison des signes",
+        "multiplications mesurées",
+        "ordre des opérations",
+        "soustractions bornées",
+        "écho des chiffres"
+      ]
+    }
+  },
+  "phases": {
+    "I": {
+      "encounters": 5500,
+      "lengths": {
+        "3": 391,
+        "4": 1841,
+        "5": 3268
+      },
+      "targets": 132,
+      "shapes": 56,
+      "forms": 346
+    },
+    "II": {
+      "encounters": 5500,
+      "lengths": {
+        "5": 1283,
+        "6": 4217
+      },
+      "targets": 148,
+      "shapes": 106,
+      "forms": 615
+    },
+    "III": {
+      "encounters": 6600,
+      "lengths": {
+        "5": 1089,
+        "6": 3806,
+        "7": 1705
+      },
+      "targets": 150,
+      "shapes": 236,
+      "forms": 1145
+    },
+    "S": {
+      "encounters": 300,
+      "lengths": {
+        "6": 142,
+        "7": 77,
+        "8": 81
+      },
+      "targets": 119,
+      "shapes": 117,
+      "forms": 262
+    },
+    "S+": {
+      "encounters": 9700,
+      "lengths": {
+        "7": 5691,
+        "8": 4009
+      },
+      "targets": 132,
+      "shapes": 121,
+      "forms": 361
+    }
+  },
+  "offered": {
+    "C1": 784,
+    "P1": 552,
+    "CH2": 542,
+    "P4": 358,
+    "A4": 435,
+    "O7": 329,
+    "CH5": 65,
+    "O5": 68,
+    "O2": 274,
+    "CH3": 596,
+    "Q1": 637,
+    "CH1": 529,
+    "Q2": 639,
+    "CH6": 1762,
+    "A1": 544,
+    "P2": 592,
+    "A3": 622,
+    "A2": 345,
+    "O3": 587,
+    "O4": 282,
+    "O8": 270,
+    "P3": 536,
+    "P6": 214,
+    "A6": 945,
+    "A5": 618,
+    "CH4": 405,
+    "Q3": 220,
+    "Q6": 104,
+    "C5": 773,
+    "Q5": 175,
+    "C3": 491,
+    "P5": 7
+  },
+  "chosen": {
+    "C1": 107,
+    "P4": 112,
+    "CH5": 19,
+    "O2": 79,
+    "CH1": 164,
+    "Q2": 240,
+    "A3": 245,
+    "A2": 117,
+    "O4": 94,
+    "A1": 181,
+    "O8": 81,
+    "Q1": 216,
+    "CH2": 213,
+    "CH6": 727,
+    "P3": 202,
+    "A4": 137,
+    "P6": 72,
+    "A6": 397,
+    "P2": 237,
+    "CH3": 199,
+    "P1": 212,
+    "O7": 96,
+    "CH4": 114,
+    "Q3": 71,
+    "O3": 162,
+    "Q5": 51,
+    "Q6": 32,
+    "O5": 15,
+    "A5": 258,
+    "C5": 246,
+    "C3": 2,
+    "P5": 2
+  },
+  "transitions": {
+    "start": 1100,
+    "replace": 2832,
+    "keep": 769,
+    "evolve": 399
+  },
+  "numberOfOffers": 5100,
+  "offersWithTwoFromSameFamily": 980,
+  "longRotation": {
+    "minBuilds": 5,
+    "minEncounterVariants": 6
+  },
+  "repeatedTargetsWithinSix": 0,
+  "repeatedShapesWithinSix": 3798,
+  "peakEstimatedCatalogueBytes": 1756448,
+  "peakNodeProcessRssBytes": 187437056,
+  "preparation": {
+    "count": 27600,
+    "p50Ms": 0.05538500000000113,
+    "p95Ms": 0.12159600000018145,
+    "p99Ms": 0.2820239999999785,
+    "maxMs": 1.9772389999998268
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "platform": "Pixel 4 XL émulé, x86_64",
+  "gates": [
+    [
+      1,
+      "Ouverture au trois"
+    ],
+    [
+      6,
+      "Priorité aux soustractions"
+    ],
+    [
+      11,
+      "Équilibre des signes"
+    ],
+    [
+      17,
+      "Soustraction unique, budgets doubles"
+    ],
+    [
+      20,
+      "Deux soustractions séparées"
+    ],
+    [
+      26,
+      "Cycle multiplication et addition"
+    ]
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "build": "P1",
+      "variant": "Contrat et boss",
+      "target": 135,
+      "operands": 10
+    },
+    {
+      "stage": 2,
+      "build": "P1",
+      "variant": "Contrat et boss",
+      "target": 114,
+      "operands": 5
+    },
+    {
+      "stage": 3,
+      "build": "P1",
+      "variant": "Contrat et boss",
+      "target": 74,
+      "operands": 5
+    },
+    {
+      "stage": 4,
+      "build": "P1",
+      "variant": "Contrat et boss",
+      "target": 100,
+      "operands": 4
+    },
+    {
+      "stage": 5,
+      "build": "P1",
+      "variant": "Contrat et boss",
+      "target": 30,
+      "operands": 4
+    },
+    {
+      "stage": 6,
+      "build": "Q3",
+      "variant": "Contrat et boss",
+      "target": 128,
+      "operands": 5
+    },
+    {
+      "stage": 7,
+      "build": "Q3",
+      "variant": "Contrat et boss",
+      "target": 113,
+      "operands": 5
+    },
+    {
+      "stage": 8,
+      "build": "Q3",
+      "variant": "Contrat et boss",
+      "target": 64,
+      "operands": 6
+    },
+    {
+      "stage": 9,
+      "build": "Q3",
+      "variant": "Contrat et boss",
+      "target": 108,
+      "operands": 6
+    },
+    {
+      "stage": 10,
+      "build": "Q3",
+      "variant": "Contrat et boss",
+      "target": 121,
+      "operands": 6
+    },
+    {
+      "stage": 11,
+      "build": "Q6",
+      "variant": "Contrat et boss",
+      "target": 65,
+      "operands": 5
+    },
+    {
+      "stage": 12,
+      "build": "Q6",
+      "variant": "Contrat et boss",
+      "target": 71,
+      "operands": 5
+    },
+    {
+      "stage": 13,
+      "build": "Q6",
+      "variant": "Contrat et boss",
+      "target": 93,
+      "operands": 5
+    },
+    {
+      "stage": 14,
+      "build": "Q6",
+      "variant": "Contrat et boss",
+      "target": 139,
+      "operands": 6
+    },
+    {
+      "stage": 15,
+      "build": "Q6",
+      "variant": "Contrat et boss",
+      "target": 97,
+      "operands": 6
+    },
+    {
+      "stage": 16,
+      "build": "Q6",
+      "variant": "Contrat et boss",
+      "target": 95,
+      "operands": 6
+    },
+    {
+      "stage": 17,
+      "build": "O7",
+      "variant": "Contrat et boss",
+      "target": 62,
+      "operands": 6
+    },
+    {
+      "stage": 18,
+      "build": "O7",
+      "variant": "multiplications mesurées",
+      "target": 150,
+      "operands": 6
+    },
+    {
+      "stage": 19,
+      "build": "O7",
+      "variant": "Contrat et boss",
+      "target": 112,
+      "operands": 6
+    },
+    {
+      "stage": 20,
+      "build": "A5",
+      "variant": "multiplications mesurées",
+      "target": 67,
+      "operands": 7
+    },
+    {
+      "stage": 21,
+      "build": "A5",
+      "variant": "Contrat et boss",
+      "target": 85,
+      "operands": 7
+    },
+    {
+      "stage": 22,
+      "build": "A5",
+      "variant": "ordre des opérations",
+      "target": 28,
+      "operands": 7
+    },
+    {
+      "stage": 23,
+      "build": "A5",
+      "variant": "écho des chiffres",
+      "target": 113,
+      "operands": 8
+    },
+    {
+      "stage": 24,
+      "build": "A5",
+      "variant": "multiplications mesurées",
+      "target": 29,
+      "operands": 7
+    },
+    {
+      "stage": 25,
+      "build": "A5",
+      "variant": "Contrat et boss",
+      "target": 96,
+      "operands": 8
+    },
+    {
+      "stage": 26,
+      "build": "C1",
+      "variant": "Contrat et boss",
+      "target": 62,
+      "operands": 7
+    },
+    {
+      "stage": 27,
+      "build": "C1",
+      "variant": "Contrat et boss",
+      "target": 104,
+      "operands": 7
+    }
+  ],
+  "recharges": [
+    [
+      5,
+      true
+    ],
+    [
+      10,
+      true
+    ],
+    [
+      16,
+      true
+    ]
+  ],
+  "hints": [
+    "Début de la solution : 3×3…",
+    "Début de la solution : 3×3×3…",
+    "Solution optimale : 3×3×3×5"
+  ],
+  "choicesRestored": true,
+  "clockResumed": true,
+  "victoryArchived": true,
+  "offline": true,
+  "clockBefore": 95,
+  "clockAfter": 77,
+  "cursor": true
+}

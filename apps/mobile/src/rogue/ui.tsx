@@ -63,6 +63,7 @@ export function Button({
         compact && styles.compact,
         wide && { minWidth: rogue.touch },
         disabled && styles.disabled,
+        primary && disabled && { borderBottomWidth: 4 },
       ]}
     >
       {danger && !disabled && <Flag size={17} color={c.danger} />}
@@ -255,9 +256,10 @@ const styles = themed(() => StyleSheet.create({
 }));
 
 /** Compteurs du run : une icône et un nombre, lisibles même avec beaucoup de vies ou d'indices. */
-export function Counters({ lives, hints, score }: { lives: number; hints: number; score: number }) {
+export function Counters({ lives, hints, score, capacity, compact }: { lives: number; hints: number; score: number; capacity?: number; compact?: boolean }) {
   const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
-  const tile = [styles.counter, !comfortable && { minHeight: 52 }];
+  const tile = [styles.counter, !comfortable && { minHeight: 52 }, compact && !comfortable && { minHeight: 38 }];
+  const hintLabel = `${hints} indice${hints > 1 ? "s" : ""}${capacity ? ` sur ${capacity}` : ""}`;
   return (
     <View style={[styles.row, { gap: 8 }]}>
       <View style={tile} accessible accessibilityLabel={`${lives} vie${lives > 1 ? "s" : ""}`}>
@@ -265,28 +267,28 @@ export function Counters({ lives, hints, score }: { lives: number; hints: number
           <Heart size={20} color={c.danger} fill={c.danger} />
           <Text style={styles.counterNumber}>{lives}</Text>
         </View>
-        <Text style={styles.counterLabel}>Vies</Text>
+        {(!compact || comfortable) && <Text style={styles.counterLabel}>Vies</Text>}
       </View>
-      <View style={tile} accessible accessibilityLabel={`${hints} indice${hints > 1 ? "s" : ""}`}>
+      <View style={tile} accessible accessibilityLabel={hintLabel}>
         <View style={styles.counterValue}>
           <Lightbulb size={20} color={c.gold} />
-          <Text style={styles.counterNumber}>{hints}</Text>
+          <Text style={styles.counterNumber}>{hints}{capacity && `/${capacity}`}</Text>
         </View>
-        <Text style={styles.counterLabel}>Indices</Text>
+        {(!compact || comfortable) && <Text style={styles.counterLabel}>Indices</Text>}
       </View>
       <View style={tile} accessible accessibilityLabel={`${score} points`}>
         <Text style={[styles.counterNumber, { color: c.coral }]}>{score}</Text>
-        <Text style={styles.counterLabel}>points</Text>
+        {(!compact || comfortable) && <Text style={styles.counterLabel}>points</Text>}
       </View>
     </View>
   );
 }
 
 /** Avancement dans l'étape : segments faits (couleur d'action), en cours (clair), à venir (contour). */
-export function Segments({ done, total, label }: { done: number; total: number; label: string }) {
+export function Segments({ done, total, label, compact }: { done: number; total: number; label: string; compact?: boolean }) {
   return (
     <View accessible accessibilityLabel={label} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-      {Array.from({ length: Math.max(0, total) }, (_, i) => (
+      {!compact && Array.from({ length: Math.max(0, total) }, (_, i) => (
         <View
           key={i}
           style={[
@@ -299,7 +301,7 @@ export function Segments({ done, total, label }: { done: number; total: number; 
           ]}
         />
       ))}
-      <Text style={[styles.counterLabel, { marginLeft: total > 0 ? 6 : 0, flexShrink: 1 }]}>{label}</Text>
+      <Text style={[styles.counterLabel, { marginLeft: total > 0 && !compact ? 6 : 0, flexShrink: 1 }]}>{label}</Text>
     </View>
   );
 }

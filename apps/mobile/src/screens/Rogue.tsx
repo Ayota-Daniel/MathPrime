@@ -35,6 +35,7 @@ import {
 import { NativeExtras, NativeDiagnostics } from "../rogue/Extras";
 import { s } from "../rogue/styles";
 import { NativePlaytestExport } from "../rogue/PlaytestExport";
+import { NativeBuildOptions } from "../rogue/BuildOptions";
 
 type Confirm = {
   title: string;
@@ -63,8 +64,10 @@ export function Rogue({
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const playing = view.screen === "playing";
   const inRun = view.screen !== "home";
-  const compact = playing || view.screen === "reward";
-  const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
+
+  const { height, width, fontScale } = useWindowDimensions();
+  const comfortable = height >= rogue.roomyHeight;
+  const compactProgress = playing && width / fontScale < 340;
   const content = useRef<ComponentRef<typeof ScrollView>>(null);
   const current = useRef({ busy, view });
   current.current = { busy, view };
@@ -141,19 +144,50 @@ export function Rogue({
   }
   useEffect(() => {
     setDetails(false);
-    if (view.screen !== "playing") Keyboard.dismiss();
+    if (view.screen === "playing") return;
+    Keyboard.dismiss();
     const frame = requestAnimationFrame(() => {
       content.current?.scrollTo({ y: 0, animated: false });
     });
     return () => cancelAnimationFrame(frame);
   }, [view.screen, view.stage]);
+  const feedback = (
+    <>
+      {(!view.hydrated || busy) && (
+        <ActivityIndicator
+          color={RC.gold}
+          accessibilityLabel="Chargement de la session"
+        />
+      )}
+      {(error ||
+        view.storageError ||
+        (view.message && !view.diagnostics.length)) && (
+        <Text accessibilityRole="alert" style={s.error}>
+          {error || view.storageError || view.message}
+        </Text>
+      )}
+      {view.storageError && (
+        <Button
+          label="Réessayer la sauvegarde"
+          onPress={() => {
+            void perform({ type: "retry" });
+          }}
+          disabled={busy}
+        />
+      )}
+      <NativeDiagnostics errors={view.diagnostics} />
+      {view.storageNotice && (
+        <Text style={s.note}>{view.storageNotice}</Text>
+      )}
+    </>
+  );
   return (
     <SafeAreaView style={[s.safe, inRun && s.night]} edges={["top", "bottom"]}>
       <Backdrop dark={inRun} />
       <StatusBar style={inRun ? "light" : "dark"} />
-      <View style={s.header}>
-        <Text accessibilityRole="header" style={[s.brand, inRun && s.onNight, { flex: 1 }]}>
-          {view.playtestR47 ? "Rogue · R4.7" : playing ? "Rogue" : "MathPrime · Rogue"}
+      <View style={[s.header, playing && { paddingTop: 4 }]}>
+        <Text accessibilityRole="header" style={[s.brand, inRun && s.onNight, { flex: 1 }]} numberOfLines={1} adjustsFontSizeToFit>
+          {view.playtestR48R ? "Rogue · R4.8B-R" : view.playtestR48 ? "Rogue · R4.8B" : view.playtestR47 ? "Rogue · R4.7" : playing ? "Rogue" : "MathPrime · Rogue"}
         </Text>
         {playing && (
           <Button label="Détails" compact onPress={() => setDetails(true)} />
@@ -163,14 +197,14 @@ export function Rogue({
         </View>
       </View>
       {view.screen !== "home" && (
-        <View style={[s.hud, { gap: comfortable ? 12 : 8 }]}>
-          <Counters lives={view.lives} hints={view.hints} score={view.score} />
+        <View style={[s.hud, playing && s.compactHud, { gap: comfortable ? 12 : 4 }]}>
+          <Counters lives={view.lives} compact={playing} hints={view.hints} capacity={view.hintCapacity} score={view.score} />
           <View style={s.between}>
             <View style={{ flex: 1 }}>
-              <Segments {...stageProgress(view)} />
+              <Segments {...stageProgress(view)} compact={compactProgress} />
             </View>
-            <Text style={s.caption}>
-              {view.successes}/{view.total} réussites
+            <Text style={s.caption} accessibilityLabel={`${view.successes}/${view.total} réussites`}>
+              {view.successes}/{view.total}{!compactProgress && " réussites"}
             </Text>
           </View>
           {!playing && (
@@ -182,112 +216,101 @@ export function Rogue({
           )}
         </View>
       )}
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-      >
-        <ScrollView
-          ref={content}
-          removeClippedSubviews={false}
-          keyboardShouldPersistTaps="always"
-          keyboardDismissMode="none"
-          automaticallyAdjustKeyboardInsets
-          contentContainerStyle={playing ? s.compactContent : s.content}
+      {playing && view.puzzle ? (
+        <View style={[s.compactContent, { flex: 1 }]}>
+          <NativePuzzle
+            view={view}
+            disabled={disabled}
+            send={send}
+            feedback={feedback}
+            onHint={() => send({ type: "hint" })}
+          />
+        </View>
+      ) : (
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
         >
-          {(!view.hydrated || busy) && (
-            <ActivityIndicator
-              color={RC.gold}
-              accessibilityLabel="Chargement de la session"
-            />
-          )}
-          {(error ||
-            view.storageError ||
-            (view.message && !view.diagnostics.length)) && (
-            <Text accessibilityRole="alert" style={s.error}>
-              {error || view.storageError || view.message}
-            </Text>
-          )}
-          {view.storageError && (
-            <Button
-              label="Réessayer la sauvegarde"
-              onPress={() => {
-                void perform({ type: "retry" });
-              }}
-              disabled={busy}
-            />
-          )}
-          <NativeDiagnostics errors={view.diagnostics} />
-          {view.storageNotice && (
-            <Text style={s.note}>{view.storageNotice}</Text>
-          )}
-          {view.screen === "home" && view.hydrated && (
-            <>
-              <NativeExtras
-                entries={view.history}
+          <ScrollView
+            ref={content}
+            showsVerticalScrollIndicator={false}
+            removeClippedSubviews={false}
+            keyboardShouldPersistTaps="always"
+            keyboardDismissMode="none"
+            automaticallyAdjustKeyboardInsets
+            contentContainerStyle={s.content}
+          >
+            {feedback}
+            {view.screen === "home" && view.hydrated && (
+              <>
+                <NativeExtras
+                  entries={view.history}
+                  disabled={disabled}
+                  onDelete={(id) => send({ type: "delete-archive", id })}
+                />
+                <NativeHome view={view} disabled={disabled} send={send} />
+              </>
+            )}
+            {view.screen === "preparation" && view.puzzle && (
+              <NativePuzzle
+                view={view}
                 disabled={disabled}
-                onDelete={(id) => send({ type: "delete-archive", id })}
+                send={send}
+                onHint={() => send({ type: "hint" })}
               />
-              <NativeHome view={view} disabled={disabled} send={send} />
-            </>
-          )}
-          {["preparation", "playing"].includes(view.screen) && view.puzzle && (
-            <NativePuzzle
-              view={view}
-              disabled={disabled}
-              send={send}
-              onHint={() => {
-                send({ type: "hint" });
-                setDetails(true);
-              }}
-            />
-          )}
-          {view.screen === "result" && (
-            <NativeResult view={view} disabled={disabled} send={send} />
-          )}
-          {view.screen === "reward" && (
-            <NativeRewards view={view} disabled={disabled} send={send} />
-          )}
-          {view.screen === "victory" && (
-            <NativeVictory view={view} disabled={disabled} send={send} />
-          )}
-          {view.screen === "ended" && (
-            <NativeSummary
-              view={view}
-              disabled={disabled}
-              send={send}
-              onMenu={back}
-            />
-          )}
-          {__DEV__ && view.hasSaved && ["home", "ended"].includes(view.screen) && (
-            <NativePlaytestExport
-              report={controller.exportPlaytest}
-              disabled={disabled}
-            />
-          )}
-          {view.screen !== "home" && !playing && (
-            <NativeBuild view={view} disabled={disabled} send={send} />
-          )}
-          {view.playtestR47 && inRun && !playing && (
-            <Button label="Partager les mesures R4.7" onPress={() => void shareDiagnostics()} disabled={disabled} />
-          )}
-          {controller.isActive() && !playing && (
-            <Button
-              label="Abandonner la run"
-              variant="danger"
-              disabled={busy}
-              onPress={abandon}
-            />
-          )}
-          {!playing && (
-            <Text
-              style={[s.caption, !inRun && { color: RC.mutedLight }]}
-            >
-              Sauvegarde locale · Aucun classement Rogue · Temps hors
-              application compté pendant le puzzle
-            </Text>
-          )}
-        </ScrollView>
-      </KeyboardAvoidingView>
+            )}
+            {view.screen === "result" && (
+              <NativeResult view={view} disabled={disabled} send={send} />
+            )}
+            {view.screen === "reward" && (
+              <NativeRewards view={view} disabled={disabled} send={send} />
+            )}
+            {view.screen === "build-choice" && (
+              <NativeBuildOptions view={view} disabled={disabled} choose={(id) => send({ type: "choose-build", id })} />
+            )}
+            {view.screen === "victory" && (
+              <NativeVictory view={view} disabled={disabled} send={send} />
+            )}
+            {view.screen === "ended" && (
+              <NativeSummary
+                view={view}
+                disabled={disabled}
+                send={send}
+                onMenu={back}
+              />
+            )}
+            {__DEV__ && view.hasSaved && ["home", "ended"].includes(view.screen) && (
+              <NativePlaytestExport
+                report={controller.exportPlaytest}
+                disabled={disabled}
+              />
+            )}
+            {view.screen !== "home" && !playing && (
+              <NativeBuild view={view} disabled={disabled} send={send} />
+            )}
+            {view.playtestR47 && inRun && !playing && view.screen !== "build-choice" && (
+              <Button label={view.playtestR48R ? "Partager les mesures R4.8B-R" : view.playtestR48 ? "Partager les mesures R4.8B" : "Partager les mesures R4.7"}
+                onPress={() => void shareDiagnostics()} disabled={disabled} />
+            )}
+            {controller.isActive() && !playing && (
+              <Button
+                label="Abandonner la run"
+                variant="danger"
+                disabled={busy}
+                onPress={abandon}
+              />
+            )}
+            {!playing && (
+              <Text
+                style={[s.caption, !inRun && { color: RC.mutedLight }]}
+              >
+                Sauvegarde locale · Aucun classement Rogue · Temps hors
+                application compté pendant le puzzle
+              </Text>
+            )}
+          </ScrollView>
+        </KeyboardAvoidingView>
+      )}
       <RogueDetails
         visible={details}
         close={() => setDetails(false)}

@@ -1,7 +1,8 @@
+import { hintGainLabel } from "./hints";
 import { CARDS, MAJOR_UPGRADES, multiplicationBudget } from "./cards";
 import type { CardId, Difficulty, Rules } from "./model";
 
-export function presentCard(id: CardId, level = 1, rules?: Rules) {
+export function presentCard(id: CardId, level = 1, rules?: Rules, gain?: number, potential = false) {
   const terms =
     level > 1 && id in MAJOR_UPGRADES
       ? MAJOR_UPGRADES[id as keyof typeof MAJOR_UPGRADES]
@@ -10,6 +11,7 @@ export function presentCard(id: CardId, level = 1, rules?: Rules) {
     name: CARDS[id].name,
     level,
     ...terms,
+    advantage: id === "T5" && gain !== undefined ? `${potential ? "Jusqu’à " : ""}${hintGainLabel(gain)} immédiatement` : terms.advantage,
     drawback:
       id === "D2"
         ? level > 1
