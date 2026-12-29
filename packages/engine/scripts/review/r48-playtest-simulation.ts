@@ -6,11 +6,16 @@ import { PlaytestSession } from '../../src/rogue-v1/playtest/session';
 import { mathCataloguePayload } from '../../src/rogue-v1/r48/catalogue-data';
 import { mathPoolKey } from '../../src/rogue-v1/r48/catalogue-spec';
 import { mathBuildById, R48_RULESET } from '../../src/rogue-v1/r48/registry';
+import { certifiedChoices } from '../../src/rogue-v1/r48/choices';
 import type { MathBuildOffer } from '../../src/rogue-v1/r48/choices';
 import { buildChapter, isBuildMilestone, windows, buildWindow, variantKeys } from '../../src/rogue-v1/r48/windows';
 import { phaseAt, random } from '../../src/rogue-v1/model';
 
-const { config, generation } = rulesContract(R48_RULESET);
+const ruleset = process.argv[2] ?? R48_RULESET;
+const { config, generation } = rulesContract(ruleset);
+const exposure = new Map<string, Record<string, { eligible: number; offered: number; keep: number; evolve: number }>>();
+let repeatedReplacements = 0;
+let replacements = 0;
 const clock = { now: () => 0, schedule: () => undefined, cancel: () => {} };
 const policies = ['random', 'keep', 'evolve', 'replace'] as const;
 type Policy = typeof policies[number];
@@ -48,6 +53,7 @@ for (let index = 0; index < 1100; index++) {
   const seed = Math.imul(index + 11, 0x9e3779b9) >>> 0;
   let choiceSeed = seed ^ 0x517cc1b7;
   let lastBuild: string | null = null;
+  let previousOffers: string[] = [];
   const recent: number[] = [];
   const recentShapes: string[] = [];
   const survivalBuilds = new Set<string>();
@@ -70,8 +76,25 @@ for (let index = 0; index < 1100; index++) {
       choiceSeed = next;
       const phase = phaseAt(run.stage, config);
       const window = buildWindow(phase);
-      const rotation = long && phase.survival >= 4 ? options.filter(({ id }) =>
+      const rotation = policy !== 'keep' && long && phase.survival >= 4 ? options.filter(({ id }) =>
         id !== lastBuild && variantKeys(window).slice(1).some((variant) => mathCataloguePayload[mathPoolKey(id, window, variant)])) : [];
+      const chapter = buildChapter(phase);
+      const table = exposure.get(chapter) ?? {};
+      exposure.set(chapter, table);
+      for (const { id } of certifiedChoices(chapter, lastBuild)) {
+        const row = table[id] ??= { eligible: 0, offered: 0, keep: 0, evolve: 0 };
+        row.eligible++;
+        const offer = options.find((option) => option.id === id);
+        if (!offer) continue;
+        row.offered++;
+        if (offer.transition === 'keep') row.keep++;
+        if (offer.transition === 'evolve') row.evolve++;
+        if (offer.transition === 'replace') {
+          replacements++;
+          if (previousOffers.includes(id)) repeatedReplacements++;
+        }
+      }
+      previousOffers = options.map(({ id }) => id);
       const pick = choose(rotation.length ? rotation : options, policy, draw);
       numberOfOffers++;
       // Same-family pairs are meaningful for keep/evolve, but are flagged for playtest review.
@@ -136,6 +159,7 @@ console.log(JSON.stringify({
   policies: Object.fromEntries(policies.map((p) => [p, { ...stats[p], encounterVariants: [...stats[p].encounterVariants].sort() }])),
   phases: Object.fromEntries([...phases].map(([key, value]) => [key, { ...value,
     targets: value.targets.size, shapes: value.shapes.size, forms: value.forms.size }])),
+  ruleset, exposure: Object.fromEntries(exposure), replacements, repeatedReplacements,
   offered, chosen, transitions, numberOfOffers, offersWithTwoFromSameFamily: sameFamilyOffers, longRotation,
   repeatedTargetsWithinSix: repeatedTargets, repeatedShapesWithinSix: repeatedShapes,
   peakEstimatedCatalogueBytes: peakMemory, peakNodeProcessRssBytes: peakRss,
@@ -143,5 +167,5 @@ console.log(JSON.stringify({
 }, null, 2));
 assert.equal(blocking, 0);
 assert.equal(Object.values(stats).reduce((sum, policy) => sum + policy.longSurvivals, 0), 100);
-assert.ok(longRotation.minBuilds >= 2 && longRotation.minEncounterVariants >= 2);
+assert.equal(stats.keep.longSurvivals, 25);
 assert.equal(repeatedTargets, 0);

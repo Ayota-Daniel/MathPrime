@@ -38,6 +38,7 @@ export function RogueDetails({
             <Button label="Fermer" onPress={close} />
           </View>
           <ScrollView
+            showsVerticalScrollIndicator={false}
             removeClippedSubviews={false}
             contentContainerStyle={{ gap: 12 }}
           >

@@ -64,7 +64,7 @@ export function Rogue({
   const [confirm, setConfirm] = useState<Confirm | null>(null);
   const playing = view.screen === "playing";
   const inRun = view.screen !== "home";
-  const compact = playing || view.screen === "reward";
+
   const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
   const content = useRef<ComponentRef<typeof ScrollView>>(null);
   const current = useRef({ busy, view });
@@ -142,19 +142,50 @@ export function Rogue({
   }
   useEffect(() => {
     setDetails(false);
-    if (view.screen !== "playing") Keyboard.dismiss();
+    if (view.screen === "playing") return;
+    Keyboard.dismiss();
     const frame = requestAnimationFrame(() => {
       content.current?.scrollTo({ y: 0, animated: false });
     });
     return () => cancelAnimationFrame(frame);
   }, [view.screen, view.stage]);
+  const feedback = (
+    <>
+      {(!view.hydrated || busy) && (
+        <ActivityIndicator
+          color={RC.gold}
+          accessibilityLabel="Chargement de la session"
+        />
+      )}
+      {(error ||
+        view.storageError ||
+        (view.message && !view.diagnostics.length)) && (
+        <Text accessibilityRole="alert" style={s.error}>
+          {error || view.storageError || view.message}
+        </Text>
+      )}
+      {view.storageError && (
+        <Button
+          label="Réessayer la sauvegarde"
+          onPress={() => {
+            void perform({ type: "retry" });
+          }}
+          disabled={busy}
+        />
+      )}
+      <NativeDiagnostics errors={view.diagnostics} />
+      {view.storageNotice && (
+        <Text style={s.note}>{view.storageNotice}</Text>
+      )}
+    </>
+  );
   return (
     <SafeAreaView style={[s.safe, inRun && s.night]} edges={["top", "bottom"]}>
       <Backdrop dark={inRun} />
       <StatusBar style={inRun ? "light" : "dark"} />
       <View style={s.header}>
-        <Text accessibilityRole="header" style={[s.brand, inRun && s.onNight, { flex: 1 }]}>
-          {view.playtestR48 ? "Rogue · R4.8B" : view.playtestR47 ? "Rogue · R4.7" : playing ? "Rogue" : "MathPrime · Rogue"}
+        <Text accessibilityRole="header" style={[s.brand, inRun && s.onNight, { flex: 1 }]} numberOfLines={1} adjustsFontSizeToFit>
+          {view.playtestR48R ? "Rogue · R4.8B-R" : view.playtestR48 ? "Rogue · R4.8B" : view.playtestR47 ? "Rogue · R4.7" : playing ? "Rogue" : "MathPrime · Rogue"}
         </Text>
         {playing && (
           <Button label="Détails" compact onPress={() => setDetails(true)} />
@@ -164,8 +195,8 @@ export function Rogue({
         </View>
       </View>
       {view.screen !== "home" && (
-        <View style={[s.hud, { gap: comfortable ? 12 : 8 }]}>
-          <Counters lives={view.lives} hints={view.hints} score={view.score} />
+        <View style={[s.hud, playing && s.compactHud, { gap: comfortable ? 12 : 4 }]}>
+          <Counters lives={view.lives} hints={view.hints} capacity={view.hintCapacity} score={view.score} />
           <View style={s.between}>
             <View style={{ flex: 1 }}>
               <Segments {...stageProgress(view)} />
@@ -189,38 +220,14 @@ export function Rogue({
       >
         <ScrollView
           ref={content}
+          showsVerticalScrollIndicator={false}
           removeClippedSubviews={false}
           keyboardShouldPersistTaps="always"
           keyboardDismissMode="none"
-          automaticallyAdjustKeyboardInsets
-          contentContainerStyle={playing ? s.compactContent : s.content}
+          automaticallyAdjustKeyboardInsets={!playing}
+          contentContainerStyle={playing ? [s.compactContent, { flexGrow: 1 }] : s.content}
         >
-          {(!view.hydrated || busy) && (
-            <ActivityIndicator
-              color={RC.gold}
-              accessibilityLabel="Chargement de la session"
-            />
-          )}
-          {(error ||
-            view.storageError ||
-            (view.message && !view.diagnostics.length)) && (
-            <Text accessibilityRole="alert" style={s.error}>
-              {error || view.storageError || view.message}
-            </Text>
-          )}
-          {view.storageError && (
-            <Button
-              label="Réessayer la sauvegarde"
-              onPress={() => {
-                void perform({ type: "retry" });
-              }}
-              disabled={busy}
-            />
-          )}
-          <NativeDiagnostics errors={view.diagnostics} />
-          {view.storageNotice && (
-            <Text style={s.note}>{view.storageNotice}</Text>
-          )}
+          {!playing && feedback}
           {view.screen === "home" && view.hydrated && (
             <>
               <NativeExtras
@@ -236,10 +243,8 @@ export function Rogue({
               view={view}
               disabled={disabled}
               send={send}
-              onHint={() => {
-                send({ type: "hint" });
-                setDetails(true);
-              }}
+              feedback={playing ? feedback : undefined}
+              onHint={() => send({ type: "hint" })}
             />
           )}
           {view.screen === "result" && (
@@ -272,7 +277,7 @@ export function Rogue({
             <NativeBuild view={view} disabled={disabled} send={send} />
           )}
           {view.playtestR47 && inRun && !playing && view.screen !== "build-choice" && (
-            <Button label={view.playtestR48 ? "Partager les mesures R4.8B" : "Partager les mesures R4.7"}
+            <Button label={view.playtestR48R ? "Partager les mesures R4.8B-R" : view.playtestR48 ? "Partager les mesures R4.8B" : "Partager les mesures R4.7"}
               onPress={() => void shareDiagnostics()} disabled={disabled} />
           )}
           {controller.isActive() && !playing && (

@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { effectiveConstraints } from '../../src/rogue-v1/r47/answer';
+import type { EncounterConstraint } from '../../src/rogue-v1/r47/spec';
 import { oracleAccepts } from '../../test/math-oracle';
 import { enumerateUniverse, optimum } from '../../test/r47-oracle';
 import type { CatalogueRow } from '../../src/rogue-v1/r47/catalogue-types';
@@ -12,6 +14,9 @@ const data = enumerateUniverse();
 const seen = new Set<string>();
 const reachableBuilds = new Set<string>();
 let witnesses = 0;
+let originalClauses = 0;
+let displayedClauses = 0;
+let simplifiedPools = 0;
 for (const chapter of Object.keys(chapters) as BuildChapter[]) {
   const available = mathCatalogueGates[chapter];
   assert.ok(available.length >= 3);
@@ -35,6 +40,16 @@ for (const chapter of Object.keys(chapters) as BuildChapter[]) {
         const boss = bossClauses(window);
         const extra = encounterVariants[variant].experimental;
         const constraints = [...boss, ...build.clauses, ...extra];
+        const origins: EncounterConstraint[] = [
+          ...build.clauses.map(rule => ({ source: 'build' as const, buildId: id, rule })),
+          ...boss.map(rule => ({ source: 'boss' as const, rule })),
+          ...extra.map(rule => ({ source: 'encounter' as const, rule })),
+        ];
+        const displayed = effectiveConstraints(origins).map(({ rule }) => rule);
+        originalClauses += constraints.length;
+        displayedClauses += displayed.length;
+        const changed = JSON.stringify(origins.map(({ rule }) => rule)) !== JSON.stringify(displayed);
+        if (changed) simplifiedPools++;
         for (const [target, expression, count, mulMin, mulMax] of rows) {
           const label = `${key}/${target}`;
           assert.notEqual(target, build.exampleTarget, label);
@@ -44,6 +59,7 @@ for (const chapter of Object.keys(chapters) as BuildChapter[]) {
           }), target, label);
           const oracle = optimum(data, target, constraints, max);
           assert.ok(oracle, label);
+          if (changed) assert.deepEqual(optimum(data, target, displayed, max), oracle, label);
           assert.equal(oracle.operands, (expression.length + 1) / 2, label);
           assert.ok(oracle.operands >= min, label);
           assert.equal(oracle.count, BigInt(count), label);
@@ -62,4 +78,4 @@ for (const chapter of Object.keys(chapters) as BuildChapter[]) {
 }
 assert.equal(seen.size, Object.keys(mathCataloguePayload).length);
 assert.equal(reachableBuilds.size, MATH_BUILDS.length);
-console.log(JSON.stringify({ expressionsEnumerated: data.enumerated, builds: reachableBuilds.size, pools: seen.size, witnesses, discrepancies: 0 }));
+console.log(JSON.stringify({ expressionsEnumerated: data.enumerated, builds: reachableBuilds.size, pools: seen.size, witnesses, originalClauses, displayedClauses, simplifiedPools, discrepancies: 0 }));

@@ -2,6 +2,8 @@ import { atLeast, atMost, compare, exactly } from '../../math/constraints';
 import type { Constraint } from '../../math/constraints';
 
 export const R48_RULESET = 'rogue-v1-r4.8-1';
+export const R48R_RULESET = 'rogue-v1-r4.8-2';
+export const isMathRuleset = (value: unknown) => value === R48_RULESET || value === R48R_RULESET;
 export const R48_CATALOGUE = 'r4.7a-exact/builds-1';
 export const R48_BUILD_REGISTRY = 'mathematical-builds-1';
 

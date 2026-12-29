@@ -1,3 +1,4 @@
+import { hintGain } from "./hints";
 import { acquire, BALANCE, CARDS, eligibility } from './cards';
 import { phaseAt, random, totalStages } from './model';
 import type { CardId, Effect, Offer, Resources, Run } from './model';
@@ -72,6 +73,9 @@ export function draft(run: Run, major: boolean, generator: RogueGenerator): { of
     }
     if ((run.purchases[id] ?? 0) >= BALANCE.maximumPurchases) errors.push('purchase-limit');
     if (!errors.length) errors = futureErrors(run, applyOffer(run, offer).effects, generator);
+    if (!errors.length && id === 'T5' && run.config.hintEconomy) {
+      offer.hintGain = hintGain(run.config, run.hints);
+    }
     if (errors.length) rejected.push({ id: offer.id, reasons: errors });
     else candidates.push(offer);
   }

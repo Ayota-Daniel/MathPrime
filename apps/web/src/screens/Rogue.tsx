@@ -131,7 +131,7 @@ export function Rogue() {
               <Swords size={22} aria-hidden="true" />
             )}
           </span>
-          <span>{view.playtestR48 ? "Rogue · R4.8B" : view.playtestR47 ? "Rogue · R4.7" : hasRun ? "Rogue" : "MathPrime"}</span>
+          <span>{view.playtestR48R ? "Rogue · R4.8B-R" : view.playtestR48 ? "Rogue · R4.8B" : view.playtestR47 ? "Rogue · R4.7" : hasRun ? "Rogue" : "MathPrime"}</span>
         </Link>
         {controller.isActive() ? (
           <button
@@ -177,7 +177,7 @@ export function Rogue() {
         {view.storageNotice && <p role="status">{view.storageNotice}</p>}
         {view.playtestR47 && hasRun && view.screen !== "playing" && view.screen !== "build-choice" && (
           <Button onClick={downloadDiagnostics}>
-            Télécharger les mesures {view.playtestR48 ? "R4.8B" : "R4.7"}
+            Télécharger les mesures {view.playtestR48R ? "R4.8B-R" : view.playtestR48 ? "R4.8B" : "R4.7"}
           </Button>
         )}
         <div
@@ -248,6 +248,7 @@ export function Rogue() {
           {hasRun && view.screen !== "playing" && (
             <aside className="rogue-sidebar">
               <ActiveEffects
+                hintGain={view.hintRecharge}
                 effects={view.effects}
                 rules={view.puzzle?.rules}
               />

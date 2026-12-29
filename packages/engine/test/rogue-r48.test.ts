@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { rulesContract } from '../src/rogue-v1/contracts';
+import { acquire, eligibility, puzzleScore } from '../src/rogue-v1/cards';
+import { presentCard } from '../src/rogue-v1/card-presentation';
+import { hintGain, hintCapacity } from '../src/rogue-v1/hints';
+import { draft, applyOffer } from '../src/rogue-v1/rewards';
+import { holds } from './r47-oracle';
+import { rulesContract, R48R_RULESET, playtestRuleset } from '../src/rogue-v1/contracts';
 import { CatalogueGenerator } from '../src/rogue-v1/r47/catalogue';
-import { constraintStatus, inspectPuzzleExpression } from '../src/rogue-v1/r47/answer';
+import { constraintStatus, effectiveConstraints, inspectPuzzleExpression } from '../src/rogue-v1/r47/answer';
 import { R48_CATALOGUE, R48_RULESET, MATH_BUILDS, mathBuildById } from '../src/rogue-v1/r48/registry';
 import { certifiedChoices, mathBuildOffers } from '../src/rogue-v1/r48/choices';
 import { buildChapter, chapters, isBuildMilestone, windows, buildWindow } from '../src/rogue-v1/r48/windows';
@@ -152,8 +157,9 @@ test('R4.8B, R4.7C and public saves and archives occupy independent stores', asy
     exclusive: <T>(work: () => Promise<T>) => work(),
   };
   const repositories = [new RogueSaveRepository(adapter), new RogueSaveRepository(r47PlaytestStorage(adapter, true)),
-    new RogueSaveRepository(r48PlaytestStorage(adapter))];
-  const rulesets = [ROGUE_RULESET, R47C_RULESET, R48_RULESET];
+    new RogueSaveRepository(r48PlaytestStorage(adapter)),
+    new RogueSaveRepository(r48PlaytestStorage(adapter, R48R_RULESET))];
+  const rulesets = [ROGUE_RULESET, R47C_RULESET, R48_RULESET, R48R_RULESET];
   for (const [index, repository] of repositories.entries()) {
     assert.equal(await repository.load(), null);
     const { session } = fixture(rulesets[index]);
@@ -161,6 +167,109 @@ test('R4.8B, R4.7C and public saves and archives occupy independent stores', asy
     assert.equal(validateRogueSave(save).status, 'valid');
     await repository.write(save);
   }
-  assert.equal(data.size, 3);
+  assert.equal(data.size, 4);
   for (const [index, repository] of repositories.entries()) assert.equal((await repository.load() as { ruleset: string }).ruleset, rulesets[index]);
+});
+
+test('R4.8B-R separates initial hints, storage capacity and the actual T5 gain', () => {
+  const { config } = rulesContract(R48R_RULESET);
+  assert.equal(playtestRuleset('r4.8b-r'), R48R_RULESET);
+  assert.equal(playtestRuleset('r4.8b'), R48_RULESET);
+  assert.equal(playtestRuleset(undefined), undefined);
+  assert.equal(config.hints, 3);
+  assert.equal(hintCapacity(config), 5);
+  for (const hints of [0, 1, 2, 3, 4, 5]) {
+    const resources = { hints, lives: 3, effects: [] };
+    const gain = Math.min(2, 5 - hints);
+    assert.equal(hintGain(config, hints), gain);
+    if (!gain) {
+      assert.deepEqual(eligibility('T5', resources, config), ['hints-full']);
+      continue;
+    }
+    const result = acquire('T5', resources, config);
+    assert.equal(result.hints, hints + gain);
+    assert.equal(result.effects[0].remaining, 2);
+    const card = presentCard('T5', 1, undefined, gain);
+    assert.equal(card.advantage, gain === 1 ? '+1 indice immédiatement' : '+2 indices immédiatement');
+    assert.equal(card.drawback, '−10 s sur 2 tentatives');
+  }
+  const generator = new CatalogueGenerator(() => 0, R48_CATALOGUE);
+  const run = fixture(R48R_RULESET).session.game.run;
+  for (const hints of [3, 4, 5]) {
+    const offers = Array.from({ length: 32 }, (_, seed) => draft({ ...run, hints, seed }, false, generator).offers);
+    const t5 = offers.flat().find(({ card }) => card === 'T5');
+    if (hints === 5) {
+      assert.equal(t5, undefined);
+    } else {
+      assert.equal(t5?.hintGain, 5 - hints);
+      assert.equal(applyOffer({ ...run, hints }, t5!).hints, 5);
+    }
+  }
+  for (const index of [1, 2, 3]) {
+    const base = puzzleScore(config, [], 3, 0, 1);
+    assert.equal(puzzleScore(config, [], 3, index, 1), Math.round(base * (1 - 0.15 * index)));
+  }
+});
+
+test('both revisions replay paid hints, refused fourth hints and boss recharge independently', () => {
+  for (const ruleset of [R48_RULESET, R48R_RULESET]) {
+    const { session, env } = fixture(ruleset);
+    const revised = ruleset === R48R_RULESET;
+    for (let stage = 0; stage < 16; stage++) {
+      if (session.game.screen === 'build-choice') {
+        const save = session.capture();
+        assert.deepEqual(DurableSession.restore(save, env, () => {}).checkpoint(), save.checkpoint);
+        session.command(`batir ${session.game.run.buildOffers![0].id}`);
+      }
+      session.command('demarrer');
+      if (stage === 5 && revised) {
+        for (let i = 0; i < 3; i++) session.command('indice');
+        const before = session.checkpoint();
+        assert.equal(before.hints, 2);
+        assert.equal(before.revealedHints!.length, 3);
+        session.command('indice');
+        assert.equal(session.game.run.hints, 2);
+        assert.deepEqual(session.checkpoint().revealedHints, before.revealedHints);
+        assert.deepEqual(DurableSession.restore(session.capture(), env, () => {}).checkpoint(), session.checkpoint());
+      }
+      session.command(`soumettre ${session.game.run.current!.expression}`);
+      session.command('suivant');
+      if (session.game.screen === 'reward') session.command('choisir 0');
+    }
+    const charges = session.game.run.events.filter(e => e.type === 'boss-defeated')
+      .map(e => (e.detail as { hintRecharge: number }).hintRecharge);
+    assert.deepEqual(charges, revised ? [2, 2, 1] : [0, 0, 0]);
+    const save = session.capture();
+    assert.equal(validateRogueSave(save).status, 'valid');
+    assert.deepEqual(DurableSession.restore(save, env, () => {}).checkpoint(), save.checkpoint);
+    assert.equal(validateRogueSave({ ...save, ruleset: revised ? R48_RULESET : R48R_RULESET }).status, 'invalid');
+  }
+});
+
+test('bounds, last operator and cyclic alternation preserve the accepted language', () => {
+  type Clauses = Parameters<typeof effectiveConstraints>[0];
+  const clauses: Clauses = [
+    { source: 'build', rule: { type: 'count', symbol: '-', min: 1 } },
+    { source: 'boss', rule: { type: 'count', symbol: '-', min: 2 } },
+    { source: 'encounter', rule: { type: 'count', symbol: '-', min: 2 } },
+    { source: 'boss', rule: { type: 'last-operator', operator: '-' } },
+    { source: 'build', rule: { type: 'operator-cycle', pattern: ['+', '-'] } },
+    { source: 'encounter', rule: { type: 'no-adjacent-equal-operators' } },
+  ];
+  const cases: Clauses[] = [clauses, clauses.slice(3).concat(clauses[0]), [
+    clauses[3], clauses[5],
+    { source: 'build', rule: { type: 'operator-cycle', pattern: ['-', '+', '-'] } },
+  ]];
+  for (const [index, input] of cases.entries()) {
+    const effective = effectiveConstraints(input);
+    assert.equal(effective.length, index === 1 ? 2 : 3);
+    for (let n = 0; n <= 8; n++) {
+      for (let code = 0; code < 3 ** n; code++) {
+        const o = Array.from({ length: n }, (_, i) => ['+', '-', '*'][Math.floor(code / 3 ** i) % 3]);
+        const expr = { d: Array(n + 1).fill(3), o };
+        assert.equal(effective.every(({ rule }) => holds(rule, expr)), input.every(({ rule }) => holds(rule, expr)));
+      }
+    }
+  }
+  assert.equal(effectiveConstraints(clauses)[0].origins.length, 3);
 });

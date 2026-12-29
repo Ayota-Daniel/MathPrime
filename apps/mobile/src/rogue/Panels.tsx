@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Text, View, TextInput, useWindowDimensions } from "react-native";
 import { NativeDiagnostics } from "./Extras";
 import {
-  CARDS,
+  hintGainLabel,
   presentCard,
   offeredMultiplicationLimit,
 } from "@shortest/engine/rogue-v1";
@@ -43,7 +44,7 @@ export function NativeHome({ view, disabled, send }: PanelProps) {
         <Text style={s.kicker}>ROGUE V1</Text>
         <Text style={s.heroTitle}>Chaque choix compte.</Text>
         <Text style={s.heroText}>
-          3 vies, 3 indices, 3 actes. Atteignez les cibles et construisez votre
+          3 vies, 3 indices{view.hintCapacity && ` (maximum ${view.hintCapacity})`}, 3 actes. Atteignez les cibles et construisez votre
           build pour vaincre les trois boss.
         </Text>
       </View>
@@ -82,7 +83,7 @@ export function NativeHome({ view, disabled, send }: PanelProps) {
           onPress={() => send({ type: "new", seed: __DEV__ && !view.playtestR47 ? Number(seed) : undefined })}
         />
         <Text style={s.caption}>
-          Le premier choix de carte arrive après deux puzzles. Sauvegarde
+          {view.playtestR48 ? "Choisissez votre contrat dès le départ. La première récompense secondaire arrive après deux puzzles." : "Le premier choix de carte arrive après deux puzzles."} Sauvegarde
           automatique sur cet appareil ; le temps continue hors de l’application
           pendant un puzzle.
         </Text>
@@ -96,7 +97,8 @@ export function NativePuzzle({
   disabled,
   send,
   onHint,
-}: PanelProps & { onHint: () => void }) {
+  feedback,
+}: PanelProps & { onHint: () => void; feedback?: ReactNode }) {
   const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
   const puzzle = view.puzzle!;
   const preparing = puzzle.state === "preparation";
@@ -109,10 +111,10 @@ export function NativePuzzle({
   if (!preparing) {
     const frac = puzzle.seconds > 0 ? Math.max(0, Math.min(1, view.remaining / puzzle.seconds)) : 0;
     const critical = view.remaining <= 5;
-    const chips = compactConstraints(view);
+
     return (
-      <View style={{ gap: comfortable ? 12 : 8 }}>
-        <View style={s.targetCard}>
+      <View style={{ flex: 1, minHeight: comfortable ? 500 : 384, gap: comfortable ? 12 : 6 }}>
+        <View style={s.targetTimer}>
           <Text style={s.label}>CIBLE</Text>
           <Text style={[s.liveTarget, comfortable && { fontSize: 64, lineHeight: 70 }]}>
             {puzzle.target}
@@ -121,7 +123,7 @@ export function NativePuzzle({
             accessible
             accessibilityRole="timer"
             accessibilityLabel={`${view.remaining} secondes restantes`}
-            style={s.timeRow}
+            style={[s.timeRow, { flex: 1, marginTop: 0, marginLeft: 12 }]}
           >
             <View style={s.timeTrack}>
               <View
@@ -137,21 +139,13 @@ export function NativePuzzle({
             </Text>
           </View>
         </View>
-        <View style={s.chips}>
-          <Text style={s.chip}>Sans parenthèses</Text>
-          <Text style={s.chip}>× avant + et −</Text>
-          {chips.map((label) => (
-            <Text key={label} style={[s.chip, s.chipRule]}>
-              {label}
-            </Text>
-          ))}
-        </View>
         <RogueInput
           key={`${view.seed}-${view.stage}`}
           view={view}
           busy={disabled}
           send={send}
           onHint={onHint}
+          feedback={feedback}
         />
       </View>
     );
@@ -238,21 +232,6 @@ export function NativePuzzle({
   );
 }
 
-function compactConstraints(view: RogueView): string[] {
-  const puzzle = view.puzzle!;
-  if (puzzle.constraints) return puzzle.minimumStars > 1 ? [`Minimum ${puzzle.minimumStars} étoiles`] : [];
-  const rules = puzzle.rules;
-  const labels = Object.entries(rules.minimumOccurrences)
-    .filter(([, count]) => count > 0)
-    .map(([digit, count]) => `${digit} : au moins ${count}`);
-  if (rules.requireSubtraction) labels.push("Soustraction requise");
-  if (rules.maxMultiplications !== null)
-    labels.push(`× : maximum ${rules.maxMultiplications}`);
-  if (puzzle.minimumStars > 1)
-    labels.push(`Minimum ${puzzle.minimumStars} étoiles`);
-  return labels;
-}
-
 export function NativeResult({ view, disabled, send }: PanelProps) {
   const result = view.result!;
   const resultNext =
@@ -310,7 +289,7 @@ export function NativeResult({ view, disabled, send }: PanelProps) {
         </Text>
       )}
       {result.bossHintRecharge !== undefined && (
-        <Text style={s.note}>{result.bossHintRecharge ? "Réserve rechargée : +1 indice." : "Réserve d’indices déjà pleine."}</Text>
+        <Text style={s.note}>{result.bossHintRecharge ? `Réserve rechargée · ${hintGainLabel(result.bossHintRecharge)}` : "Réserve d’indices déjà pleine."}</Text>
       )}
       {result.bossReward !== null && (
         <Text style={s.body}>
@@ -506,7 +485,7 @@ export function NativeBuild({ view, disabled, send }: PanelProps) {
         <Text style={s.caption}>Aucune carte active.</Text>
       )}
       {view.effects.map((effect) => {
-        const card = presentCard(effect.id, effect.level, view.puzzle?.rules);
+        const card = presentCard(effect.id, effect.level, view.puzzle?.rules, view.hintRecharge, true);
         return (
           <View key={effect.id} style={s.effect}>
             <Text style={s.bold}>

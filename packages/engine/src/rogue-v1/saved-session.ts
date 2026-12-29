@@ -2,11 +2,11 @@ import { phaseAt } from "./model";
 import type { Clock } from "./playtest/session";
 import { PlaytestSession } from "./playtest/session";
 import { hasFragmentHints, MAX_ROGUE_EXPRESSION_LENGTH } from "./r47/answer";
-import { mathBuildById, R48_RULESET } from "./r48/registry";
+import { mathBuildById, isMathRuleset } from "./r48/registry";
 
 export const ROGUE_SAVE_KEY = "shortest:rogue:session";
 export const ROGUE_SAVE_VERSION = 2;
-export { ROGUE_RULESET, LEGACY_ROGUE_RULESET, R47_RULESET, R47C_RULESET, R48_RULESET, playtestRuleset } from "./contracts";
+export { ROGUE_RULESET, LEGACY_ROGUE_RULESET, R47_RULESET, R47C_RULESET, R48_RULESET, R48R_RULESET, playtestRuleset } from "./contracts";
 import { ROGUE_RULESET, rulesContract, supportedRuleset } from "./contracts";
 export interface JournalEntry {
   at: number;
@@ -104,7 +104,7 @@ export class DurableSession {
     const recordable = !oversized && (
       /^(demarrer|suivant|indice|temps|terminer|survie|quitter|choisir [0-3]|soumettre [1-9](?:[+*\-][1-9])*)$/.test(
         canonical,
-      ) || (this.ruleset === R48_RULESET && isBuildCommand(canonical)));
+      ) || (isMathRuleset(this.ruleset) && isBuildCommand(canonical)));
     this.commandAt = this.time();
     try {
       this.append(recordable ? canonical : "temps");
@@ -313,7 +313,7 @@ export function validateRogueSave(input: unknown): SaveValidation {
       typeof entry.command !== "string" ||
       entry.command.length > 180 ||
       !(/^(demarrer|suivant|indice|temps|terminer|survie|quitter|choisir [0-3]|soumettre [1-9+*\-×− ]+)$/.test(entry.command) ||
-        (save.ruleset === R48_RULESET && isBuildCommand(entry.command)))
+        (isMathRuleset(save.ruleset) && isBuildCommand(entry.command)))
     )
       return { status: "invalid", reason: "journal" };
     previous = entry.at;

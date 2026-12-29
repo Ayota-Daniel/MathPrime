@@ -178,7 +178,10 @@ export const s = themed(() => StyleSheet.create({
     fontSize: 12.5,
     overflow: "hidden",
   },
-  chipRule: { borderColor: c.warning, borderWidth: 1.5, color: c.warning },
+  ruleChip: {
+    flexDirection: "row", alignItems: "center", maxWidth: "100%",
+    paddingVertical: 3, paddingHorizontal: 6, gap: 3, backgroundColor: c.panel,
+  },
   liveTarget: {
     color: c.ivory,
     fontFamily: rogue.font.display,

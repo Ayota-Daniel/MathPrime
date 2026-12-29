@@ -1,5 +1,5 @@
 import { developmentStorage, r47PlaytestStorage, r48PlaytestStorage } from "@shortest/engine/rogue-v1/storage";
-import { playtestRuleset, R47C_RULESET, R48_RULESET } from "@shortest/engine/rogue-v1/persistence";
+import { playtestRuleset, R47C_RULESET, R48_RULESET, R48R_RULESET } from "@shortest/engine/rogue-v1/persistence";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { RogueWebController } from "./controller";
 import type { WebAction } from "./controller";
@@ -9,7 +9,7 @@ import { audio } from "../lib/audio";
 
 export function useRogueSession() {
   const playtest = playtestRuleset(import.meta.env.VITE_ROGUE_PLAYTEST);
-  const storage = playtest === R48_RULESET ? r48PlaytestStorage(rogueWebStorage)
+  const storage = playtest === R48_RULESET || playtest === R48R_RULESET ? r48PlaytestStorage(rogueWebStorage, playtest)
     : playtest ? r47PlaytestStorage(rogueWebStorage, playtest === R47C_RULESET)
       : import.meta.env?.DEV ? developmentStorage(rogueWebStorage) : rogueWebStorage;
   const [controller] = useState(

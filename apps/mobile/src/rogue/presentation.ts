@@ -20,7 +20,7 @@ export function offerDescription(offer: Offer, effects: Effect[]) {
       ? (effects.find((effect) => effect.id === offer.card)?.level ?? 1) + 1
       : 1;
   return {
-    ...cardDescription(offer.card, level),
+    ...presentCard(offer.card, level, undefined, offer.hintGain),
     operation:
       offer.kind === "upgrade"
         ? "Améliorer"

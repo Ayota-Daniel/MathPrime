@@ -255,9 +255,10 @@ const styles = themed(() => StyleSheet.create({
 }));
 
 /** Compteurs du run : une icône et un nombre, lisibles même avec beaucoup de vies ou d'indices. */
-export function Counters({ lives, hints, score }: { lives: number; hints: number; score: number }) {
+export function Counters({ lives, hints, score, capacity }: { lives: number; hints: number; score: number; capacity?: number }) {
   const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
   const tile = [styles.counter, !comfortable && { minHeight: 52 }];
+  const hintLabel = `${hints} indice${hints > 1 ? "s" : ""}${capacity ? ` sur ${capacity}` : ""}`;
   return (
     <View style={[styles.row, { gap: 8 }]}>
       <View style={tile} accessible accessibilityLabel={`${lives} vie${lives > 1 ? "s" : ""}`}>
@@ -267,10 +268,10 @@ export function Counters({ lives, hints, score }: { lives: number; hints: number
         </View>
         <Text style={styles.counterLabel}>Vies</Text>
       </View>
-      <View style={tile} accessible accessibilityLabel={`${hints} indice${hints > 1 ? "s" : ""}`}>
+      <View style={tile} accessible accessibilityLabel={hintLabel}>
         <View style={styles.counterValue}>
           <Lightbulb size={20} color={c.gold} />
-          <Text style={styles.counterNumber}>{hints}</Text>
+          <Text style={styles.counterNumber}>{hints}{capacity && `/${capacity}`}</Text>
         </View>
         <Text style={styles.counterLabel}>Indices</Text>
       </View>

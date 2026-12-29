@@ -24,8 +24,8 @@ export function r47PlaytestStorage(adapter: RogueStorage, revisionC = false): Ro
   return prefixedStorage(adapter, revisionC ? "playtest-r47c" : "playtest-r47");
 }
 
-export function r48PlaytestStorage(adapter: RogueStorage): RogueStorage {
-  return prefixedStorage(adapter, `playtest-${R48_RULESET}`);
+export function r48PlaytestStorage(adapter: RogueStorage, ruleset = R48_RULESET): RogueStorage {
+  return prefixedStorage(adapter, `playtest-${ruleset}`);
 }
 
 function prefixedStorage(adapter: RogueStorage, prefix: string): RogueStorage {

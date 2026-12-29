@@ -10,7 +10,7 @@ import {
   Swords,
   Trophy,
 } from "lucide-react";
-import { CARDS } from "@shortest/engine/rogue-v1";
+import { CARDS, hintGainLabel } from "@shortest/engine/rogue-v1";
 import type { CardId } from "@shortest/engine/rogue-v1";
 import type { RogueView, WebAction } from "../../rogue/controller";
 import { Button } from "../ui";
@@ -63,7 +63,7 @@ export function RogueWelcome({
                 <Heart size={17} aria-hidden="true" />3 vies
               </span>
               <span>
-                <Lightbulb size={17} aria-hidden="true" />3 indices
+                <Lightbulb size={17} aria-hidden="true" />3 indices{view?.hintCapacity && ` (maximum ${view.hintCapacity})`}
               </span>
               <span>
                 <Flag size={17} aria-hidden="true" />3 actes
@@ -135,21 +135,20 @@ export function RogueWelcome({
       </div>
       <div className="rogue-draft-grid">
         {(["D1", "T1", "T4"] as CardId[]).map((id) => (
-          <RogueCard key={id} id={id} />
+          <RogueCard key={id} id={id} hintGain={view?.hintRecharge} />
         ))}
       </div>
       <details className="rogue-catalog">
         <summary>Explorer les 12 cartes</summary>
         <div className="rogue-draft-grid">
           {(Object.keys(CARDS) as CardId[]).map((id) => (
-            <RogueCard key={id} id={id} />
+            <RogueCard key={id} id={id} hintGain={view?.hintRecharge} />
           ))}
         </div>
       </details>
       <p className="rogue-footnote">
         Sauvegarde automatique sur cet appareil. Le temps continue hors de
-        l’application pendant un puzzle. Le premier choix de carte arrive après
-        deux puzzles.
+        l’application pendant un puzzle. {view?.playtestR48 ? "Choisissez votre contrat dès le départ. La première récompense secondaire arrive après deux puzzles." : "Le premier choix de carte arrive après deux puzzles."}
       </p>
     </>
   );
@@ -244,7 +243,7 @@ export function RogueResult({ view, busy, send }: Actions) {
         </p>
       )}
       {result.bossHintRecharge !== undefined && (
-        <p>{result.bossHintRecharge ? "Réserve rechargée : +1 indice." : "Réserve d’indices déjà pleine."}</p>
+        <p>{result.bossHintRecharge ? `Réserve rechargée · ${hintGainLabel(result.bossHintRecharge)}` : "Réserve d’indices déjà pleine."}</p>
       )}
       {result.bossReward !== null && (
         <p>

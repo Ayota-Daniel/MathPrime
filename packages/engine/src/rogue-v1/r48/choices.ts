@@ -17,7 +17,7 @@ export function certifiedChoices(chapter: BuildChapter, previous: string | null)
   }));
 }
 
-export function mathBuildOffers(chapter: BuildChapter, previous: string | null, initialSeed: number) {
+export function mathBuildOffers(chapter: BuildChapter, previous: string | null, initialSeed: number, previousOffers?: readonly string[]) {
   const candidates = certifiedChoices(chapter, previous);
   let seed = initialSeed;
   for (let i = candidates.length - 1; i > 0; i--) {
@@ -25,6 +25,11 @@ export function mathBuildOffers(chapter: BuildChapter, previous: string | null, 
     seed = next;
     const j = Math.floor(draw * (i + 1));
     [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+  }
+  // The shuffled order breaks ties. Only the revised ruleset supplies offer history.
+  if (previousOffers) {
+    const recent = new Set(previousOffers);
+    candidates.sort((a, b) => Number(recent.has(a.id)) - Number(recent.has(b.id)));
   }
   const selected: MathBuildOffer[] = [];
   const families = new Set<string>();

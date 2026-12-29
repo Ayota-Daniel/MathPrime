@@ -22,6 +22,8 @@ export interface Config {
   r48?: { registry: string; buildId: string | null; selectedAt: number | null };
   lives: number;
   hints: number;
+  rotateBuildOffers?: boolean;
+  hintEconomy?: { capacity: number; recharge: number };
   ordinaryPerAct: number;
   bossPhases: [number, number, number];
   seconds: [number, number, number, number, number];
@@ -84,7 +86,7 @@ export interface Puzzle extends Solution {
   variant: string;
 }
 export interface Phase { act: number; boss: boolean; index: number; difficulty: Difficulty; survival: number; }
-export interface Offer { id: string; card: CardId; kind: 'add' | 'upgrade' | 'replace'; replaces?: CardId; }
+export interface Offer { id: string; card: CardId; kind: 'add' | 'upgrade' | 'replace'; replaces?: CardId; hintGain?: number; }
 export type Status = 'ready' | 'build-choice' | 'playing' | 'reward' | 'victory' | 'ended' | 'blocked';
 export interface Run extends Resources {
   config: Config;
@@ -103,6 +105,7 @@ export interface Run extends Resources {
   lastTarget: number | null;
   offers: Offer[];
   buildOffers?: MathBuildOffer[];
+  previousBuildOffers?: string[];
   purchases: Partial<Record<CardId, number>>;
   endCause: string | null;
   events: { type: string; stage: number; detail: unknown }[];

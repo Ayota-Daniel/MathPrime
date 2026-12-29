@@ -2,7 +2,7 @@ import { BALANCE, expire, puzzleScore, starsFor } from './cards';
 import { Generator } from './generator';
 import type { RogueGenerator } from './generator';
 import { RECENT_ENCOUNTERS } from './difficulty';
-import { catalogueHint, fragmentHint, progressiveHint } from './hints';
+import { catalogueHint, fragmentHint, progressiveHint, hintGain, hintCapacity } from './hints';
 import { exceedsTechnicalLimit, hasFragmentHints, inspectPuzzleExpression, puzzleValue } from './r47/answer';
 import { mathBuildOffers } from './r48/choices';
 import { buildChapter, isBuildMilestone } from './r48/windows';
@@ -21,7 +21,7 @@ export type Action =
   | { type: 'continue' };
 
 export function newRun(seed = 1, config: Config = DEFAULT_CONFIG): Run {
-  if (!Number.isFinite(seed) || config.lives < 1 || config.hints < 0 || config.ordinaryPerAct < 1
+  if (!Number.isFinite(seed) || config.lives < 1 || config.hints < 0 || config.hints > hintCapacity(config) || config.ordinaryPerAct < 1
     || !Number.isInteger(config.ordinaryPerAct) || config.bossPhases.some(n => !Number.isInteger(n) || n < 1)
     || config.minimumTargets < 2 || config.minimumSeconds <= 0 || config.maximumSeconds < config.minimumSeconds
     || config.seconds.some(n => !Number.isFinite(n) || n <= 0)) throw new Error('invalid-run-config');
@@ -62,7 +62,7 @@ function succeed(run: Run, stars: number, operands: number, generator: RogueGene
     run.score += run.config.bossRewards[phase.act - 1];
     const bossPoints = run.config.bossRewards[phase.act - 1];
     if (run.config.r47?.bossHintRecharge) {
-      const restored = Number(run.hints < run.config.hints);
+      const restored = hintGain(run.config, run.hints);
       run.hints += restored;
       event(run, 'boss-defeated', { act: phase.act, points: bossPoints, hintRecharge: restored });
     } else event(run, 'boss-defeated', { act: phase.act, points: bossPoints });
@@ -104,7 +104,9 @@ export function transition(previous: Run, action: Action, generator: RogueGenera
   if (action.type === 'start' && run.status === 'ready') {
     const phase = phaseAt(run.stage, run.config);
     if (run.config.r48 && isBuildMilestone(phase) && run.config.r48.selectedAt !== run.stage) {
-      const { selected, seed } = mathBuildOffers(buildChapter(phase), run.config.r48.buildId, run.seed);
+      const { selected, seed } = mathBuildOffers(buildChapter(phase), run.config.r48.buildId, run.seed,
+        run.previousBuildOffers);
+      if (run.config.rotateBuildOffers) run.previousBuildOffers = selected.map(({ id }) => id);
       run.seed = seed;
       run.buildOffers = selected;
       run.status = 'build-choice';

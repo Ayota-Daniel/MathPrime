@@ -30,10 +30,10 @@ export function RogueCounters({ view }: { view: RogueView }) {
         </b>
         <small aria-hidden="true">Vies</small>
       </div>
-      <div aria-label={`${view.hints} indices restants`}>
+      <div aria-label={`${view.hints} indices restants${view.hintCapacity ? ` sur ${view.hintCapacity}` : ""}`}>
         <b>
           <Lightbulb size={20} aria-hidden="true" className="rogue-bulb" />
-          {view.hints}
+          {view.hints}{view.hintCapacity && `/${view.hintCapacity}`}
         </b>
         <small aria-hidden="true">Indices</small>
       </div>

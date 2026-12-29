@@ -1,9 +1,9 @@
 import { humanPlaytestReport } from "./human-playtest";
 import type { HumanFeedback } from "./human-playtest";
-import { isCatalogueRuleset, LEGACY_ROGUE_RULESET, R48_RULESET, ROGUE_RULESET } from "./contracts";
+import { rulesContract, isCatalogueRuleset, LEGACY_ROGUE_RULESET, R48R_RULESET, ROGUE_RULESET } from "./contracts";
 import type { EncounterConstraint } from "./r47/spec";
 import { constraintStatus, describeConstraint, hasFragmentHints, MAX_ROGUE_EXPRESSION_LENGTH, preservesProofLimit } from "./r47/answer";
-import { mathBuildById } from "./r48/registry";
+import { mathBuildById, isMathRuleset } from "./r48/registry";
 import type { MathBuildOffer } from "./r48/choices";
 import { fragmentHint } from "./hints";
 import { archiveRun, appendArchives, isConcluded } from "./run-history";
@@ -74,6 +74,9 @@ export interface RogueResultView {
 export interface RogueView {
   playtestR47?: boolean;
   playtestR48?: boolean;
+  playtestR48R?: boolean;
+  hintCapacity?: number;
+  hintRecharge?: number;
   buildOptions?: BuildOption[];
   activeBuildName?: string;
   history: RunArchive[];
@@ -122,6 +125,7 @@ export interface BuildOption extends MathBuildOffer {
 export const buildTransitionLabels: Record<MathBuildOffer["transition"], string> = {
   start: "Adopter", keep: "Conserver", evolve: "Faire évoluer", replace: "Remplacer",
 };
+const revisedHints = rulesContract(R48R_RULESET).config.hintEconomy!;
 const EMPTY_VIEW: RogueView = {
   history: [],
   diagnostics: [],
@@ -717,10 +721,11 @@ export class RogueController {
       nextSeconds: run.nextSeconds,
     };
   }
-  private playtestFlags(): Pick<RogueView, "playtestR47" | "playtestR48"> {
+  private playtestFlags(): Pick<RogueView, "playtestR47" | "playtestR48" | "playtestR48R" | "hintCapacity" | "hintRecharge"> {
     return {
       ...(isCatalogueRuleset(this.newRuleset) && { playtestR47: true }),
-      ...(this.newRuleset === R48_RULESET && { playtestR48: true }),
+      ...(isMathRuleset(this.newRuleset) && { playtestR48: true }),
+      ...(this.newRuleset === R48R_RULESET && { playtestR48R: true, hintCapacity: revisedHints.capacity, hintRecharge: revisedHints.recharge }),
     };
   }
   private projectPuzzle(): RoguePuzzleView | null {

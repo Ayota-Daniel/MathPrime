@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ComponentRef, ReactNode } from "react";
 import {
+  ScrollView,
   TextInput,
   Text,
   View,
@@ -28,6 +29,7 @@ export function NativeExpressionInput({
   onEdit,
   practice = false,
   hintButton,
+  feedback,
   encounter,
 }: {
   rules: Rules;
@@ -36,9 +38,11 @@ export function NativeExpressionInput({
   onEdit?: (expression: string) => void;
   practice?: boolean;
   hintButton?: ReactNode;
+  feedback?: ReactNode;
   encounter?: NonNullable<RogueView["puzzle"]>;
 }) {
-  const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
+  const { height, fontScale } = useWindowDimensions();
+  const comfortable = height >= rogue.roomyHeight;
   useEffect(() => {
     Keyboard.dismiss();
   }, []);
@@ -80,11 +84,13 @@ export function NativeExpressionInput({
     });
   }
   return (
-    <View style={{ gap: comfortable ? 10 : 6 }}>
+    <View style={[{ gap: comfortable ? 10 : 6 }, encounter && styles.editor]}>
       <TextInput
         ref={input}
         accessibilityLabel="Votre expression"
         value={text}
+        multiline={false}
+        maxFontSizeMultiplier={1.35}
         showSoftInputOnFocus={false}
         contextMenuHidden
         onChangeText={rejectExternalEdit}
@@ -106,15 +112,20 @@ export function NativeExpressionInput({
           if (text && !busy) onSubmit(text);
         }}
       />
-      {encounter && text.length >= MAX_ROGUE_EXPRESSION_LENGTH - 1 && (
-        <Text accessibilityLiveRegion="polite" style={styles.muted}>
-          Limite de saisie atteinte. Vous pouvez encore corriger ou valider votre expression.
-        </Text>
-      )}
-      <View style={styles.between}>
-        <Text style={[styles.muted, { flex: 1 }]}>
-          vaut <Text style={styles.value}>{value}</Text>
-        </Text>
+      <View style={[styles.between, { height: Math.max(44, 26 * fontScale + 10) }]}>
+        <View style={styles.result}>
+          <Text style={styles.muted} maxFontSizeMultiplier={1.25}>vaut</Text>
+          <Text
+            style={styles.value}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.65}
+            maxFontSizeMultiplier={1.35}
+            accessibilityLabel={`Résultat ${value}`}
+          >
+            {value}
+          </Text>
+        </View>
         <View style={styles.row}>
           {(
             [
@@ -179,15 +190,40 @@ export function NativeExpressionInput({
           curseur ; Sélectionner étend le segment à corriger.
         </Text>
       )}
-      {encounter?.constraints && (
-        <View style={s.chips}>
-          {constraintStatus(normalized, encounter.constraints).map(({ label, satisfied }) => (
-            <Text key={label} style={s.chipRule}>{satisfied === null ? "·" : satisfied ? "✓" : "○"} {label}</Text>
-          ))}
-          {encounter.maximumOperands && (
-            <Text style={s.chipRule}>Maximum {encounter.maximumOperands} chiffres</Text>
+      {encounter && (
+        <ScrollView
+          style={styles.rules}
+          contentContainerStyle={styles.ruleContent}
+          nestedScrollEnabled
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="always"
+        >
+          {feedback}
+          {text.length >= MAX_ROGUE_EXPRESSION_LENGTH - 1 && (
+            <Text accessibilityLiveRegion="polite" style={styles.muted}>
+              Limite de saisie atteinte. Vous pouvez encore corriger ou valider votre expression.
+            </Text>
           )}
-        </View>
+          <View style={s.chips}>
+            {encounter.constraints ? (
+              constraintStatus(normalized, encounter.constraints, true).map(({ label, satisfied }) => (
+                <RuleChip key={label} label={label} satisfied={satisfied} />
+              ))
+            ) : (
+              <>
+                <Text style={s.chip}>Sans parenthèses</Text>
+                <Text style={s.chip}>× avant + et −</Text>
+                {Object.entries(rules.minimumOccurrences).map(([digit, count]) => count > 0 && (
+                  <RuleChip key={digit} label={`Nb ${digit} ≥ ${count}`} />
+                ))}
+                {rules.requireSubtraction && <RuleChip label="Soustraction requise" />}
+                {rules.maxMultiplications !== null && <RuleChip label={`Nb × ≤ ${rules.maxMultiplications}`} />}
+              </>
+            )}
+            {encounter.maximumOperands && <RuleChip label={`Max. ${encounter.maximumOperands} chiffres`} />}
+            {encounter.minimumStars > 1 && <RuleChip label={`Minimum ${encounter.minimumStars} étoiles`} />}
+          </View>
+        </ScrollView>
       )}
       <View
         collapsable={false}
@@ -249,22 +285,45 @@ export function NativeExpressionInput({
     </View>
   );
 }
+function RuleChip({ label, satisfied = null }: { label: string; satisfied?: boolean | null }) {
+  const state = satisfied === null ? "Indéterminé" : satisfied ? "Satisfait" : "Non satisfait";
+  const color = satisfied === null ? RC.muted : satisfied ? RC.success : RC.warning;
+  return (
+    <View accessible accessibilityLabel={`${label} · ${state}`} style={[s.chip, s.ruleChip, { borderColor: color }]}>
+      <Text style={[styles.marker, { color }]}>{satisfied === null ? "·" : satisfied ? "✓" : "○"}</Text>
+      <Text style={styles.ruleLabel}>{label}</Text>
+    </View>
+  );
+}
+
 export function RogueInput({
   view,
   busy,
   send,
   onHint,
+  feedback,
 }: {
   view: RogueView;
   busy: boolean;
   send: (action: RogueAction) => void;
   onHint: () => void;
+  feedback?: ReactNode;
 }) {
   return (
     <NativeExpressionInput
       rules={view.puzzle!.rules}
       encounter={view.puzzle!}
       busy={busy}
+      feedback={
+        <>
+          {view.hintMessages.length > 0 && (
+            <Text accessibilityLiveRegion="polite" style={styles.fragment}>
+              {view.hintMessages[view.hintMessages.length - 1]}
+            </Text>
+          )}
+          {feedback}
+        </>
+      }
       onSubmit={(expression) => send({ type: "submit", expression })}
       hintButton={
         <Button
@@ -285,7 +344,14 @@ const styles = themed(() => StyleSheet.create({
   row: { flexDirection: "row", gap: 6 },
   keys: { flexDirection: "row", gap: 10 },
   between: { flexDirection: "row", alignItems: "center", gap: 8 },
-  value: { color: RC.ivory, fontFamily: rogue.font.display },
+  editor: { flex: 1 },
+  result: { flex: 1, flexDirection: "row", alignItems: "center", gap: 5, height: 44 },
+  value: { flex: 1, color: RC.ivory, fontFamily: rogue.font.display, fontSize: 20 },
+  rules: { flex: 1, minHeight: 40 },
+  ruleContent: { gap: 4, paddingVertical: 2 },
+  marker: { width: 16, textAlign: "center", fontSize: 14, fontFamily: rogue.font.strong },
+  ruleLabel: { flexShrink: 1, color: RC.ivory, fontSize: 13, fontFamily: rogue.font.strong },
+  fragment: { color: RC.gold, fontSize: 15, fontFamily: rogue.font.strong },
   input: {
     borderBottomWidth: 3,
     borderColor: RC.coral,
