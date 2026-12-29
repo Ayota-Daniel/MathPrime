@@ -122,7 +122,7 @@ export function NativePuzzle({
         feedback={feedback}
         target={(
           <View style={s.targetTimer}>
-            <Text style={s.label}>CIBLE</Text>
+            <Text style={[s.label, { marginRight: 8 }]}>CIBLE</Text>
             <Text style={[s.liveTarget, comfortable ? { fontSize: 64, lineHeight: 70 } : { fontSize: 36, lineHeight: 40 }]}>
               {puzzle.target}
             </Text>

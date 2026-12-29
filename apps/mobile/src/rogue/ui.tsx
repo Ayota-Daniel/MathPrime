@@ -63,6 +63,7 @@ export function Button({
         compact && styles.compact,
         wide && { minWidth: rogue.touch },
         disabled && styles.disabled,
+        primary && disabled && { borderBottomWidth: 4 },
       ]}
     >
       {danger && !disabled && <Flag size={17} color={c.danger} />}
@@ -284,10 +285,10 @@ export function Counters({ lives, hints, score, capacity, compact }: { lives: nu
 }
 
 /** Avancement dans l'étape : segments faits (couleur d'action), en cours (clair), à venir (contour). */
-export function Segments({ done, total, label }: { done: number; total: number; label: string }) {
+export function Segments({ done, total, label, compact }: { done: number; total: number; label: string; compact?: boolean }) {
   return (
     <View accessible accessibilityLabel={label} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-      {Array.from({ length: Math.max(0, total) }, (_, i) => (
+      {!compact && Array.from({ length: Math.max(0, total) }, (_, i) => (
         <View
           key={i}
           style={[
@@ -300,7 +301,7 @@ export function Segments({ done, total, label }: { done: number; total: number; 
           ]}
         />
       ))}
-      <Text style={[styles.counterLabel, { marginLeft: total > 0 ? 6 : 0, flexShrink: 1 }]}>{label}</Text>
+      <Text style={[styles.counterLabel, { marginLeft: total > 0 && !compact ? 6 : 0, flexShrink: 1 }]}>{label}</Text>
     </View>
   );
 }

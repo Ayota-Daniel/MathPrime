@@ -65,7 +65,9 @@ export function Rogue({
   const playing = view.screen === "playing";
   const inRun = view.screen !== "home";
 
-  const comfortable = useWindowDimensions().height >= rogue.roomyHeight;
+  const { height, width, fontScale } = useWindowDimensions();
+  const comfortable = height >= rogue.roomyHeight;
+  const compactProgress = playing && width / fontScale < 340;
   const content = useRef<ComponentRef<typeof ScrollView>>(null);
   const current = useRef({ busy, view });
   current.current = { busy, view };
@@ -199,10 +201,10 @@ export function Rogue({
           <Counters lives={view.lives} compact={playing} hints={view.hints} capacity={view.hintCapacity} score={view.score} />
           <View style={s.between}>
             <View style={{ flex: 1 }}>
-              <Segments {...stageProgress(view)} />
+              <Segments {...stageProgress(view)} compact={compactProgress} />
             </View>
-            <Text style={s.caption}>
-              {view.successes}/{view.total} réussites
+            <Text style={s.caption} accessibilityLabel={`${view.successes}/${view.total} réussites`}>
+              {view.successes}/{view.total}{!compactProgress && " réussites"}
             </Text>
           </View>
           {!playing && (
